@@ -1,0 +1,1476 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSAppleEventsUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فقط لفتح الصفحات التي اخترتها وإغلاقها ونقل التطبيقات التي تلغي تثبيتها إلى سلة المهملات. لا أحد يرى صفحاتك، ولا حتى المطوّر."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Само за да отваря и затваря страниците, които сте избрали, и да мести в Кошчето приложенията, които деинсталирате. Страниците ви не вижда никой, нито разработчикът."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Només per obrir i tancar les pàgines que has triat i moure a la Paperera les apps que desinstal·les. Ningú no veu les teves pàgines, tampoc el desenvolupador."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jen aby otevírala a zavírala stránky, které jste vybrali, a přesouvala do koše aplikace, které odinstalujete. Vaše stránky nevidí nikdo, ani vývojář."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kun for at åbne og lukke de sider, du har valgt, og lægge apps, du afinstallerer, i papirkurven. Ingen ser dine sider, heller ikke udvikleren."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur um die von dir gewählten Seiten zu öffnen und zu schließen und Apps, die du deinstallierst, in den Papierkorb zu legen. Deine Seiten sieht niemand, auch der Entwickler nicht."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μόνο για να ανοίγει και να κλείνει τις σελίδες που επιλέξατε και να μεταφέρει στον Κάδο τις εφαρμογές που απεγκαθιστάτε. Κανείς δεν βλέπει τις σελίδες σας, ούτε ο προγραμματιστής."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only to open and close the web pages you have chosen and to move the apps you uninstall to the Trash. Nobody sees your pages, the developer included."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo para abrir y cerrar las páginas que has elegido y mover a la Papelera las apps que desinstalas. Nadie ve tus páginas, tampoco el desarrollador."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo para abrir y cerrar las páginas que elegiste y mover a la Papelera las apps que desinstalas. Nadie ve tus páginas, tampoco el desarrollador."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainult teie valitud lehtede avamiseks ja sulgemiseks ning desinstallitud rakenduste prügikasti viimiseks. Teie lehti ei näe keegi, ka arendaja mitte."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vain avaamaan ja sulkemaan valitsemasi sivut ja siirtämään poistamasi apit roskakoriin. Kukaan ei näe sivujasi, ei edes kehittäjä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uniquement pour ouvrir et fermer les pages que vous avez choisies et placer dans la corbeille les apps que vous désinstallez. Personne ne voit vos pages, pas même le développeur."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רק כדי לפתוח ולסגור את העמודים שנבחרו ולהעביר לפח את היישומים שמוסרים. אף אחד לא רואה את העמודים שלך, גם לא המפתח."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "केवल आपके चुने हुए पेज खोलने और बंद करने और आपके हटाए गए ऐप्स को रद्दी में डालने के लिए। आपके पेज कोई नहीं देखता, डेवलपर भी नहीं।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samo da otvori i zatvori stranice koje ste odabrali i premjesti u Smeće aplikacije koje deinstalirate. Vaše stranice ne vidi nitko, pa ni programer."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Csak azért, hogy megnyissa és bezárja az Ön által kiválasztott oldalakat, és a Kukába helyezze az eltávolított appokat. Az oldalait senki sem látja, a fejlesztő sem."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya untuk membuka dan menutup halaman yang Anda pilih serta memindahkan app yang Anda hapus ke Tong Sampah. Tidak ada yang melihat halaman Anda, termasuk pengembang."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo per aprire e chiudere le pagine che hai scelto e spostare nel Cestino le app che disinstalli. Nessuno vede le tue pagine, nemmeno lo sviluppatore."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選んだページを開閉し、アンインストールするアプリをゴミ箱に入れるためだけに使います。ページの内容は開発者を含め誰にも見えません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 페이지를 열고 닫고, 제거하는 앱을 휴지통으로 옮기는 데에만 사용합니다. 페이지는 개발자를 포함해 아무도 볼 수 없습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik tam, kad atidarytų ir uždarytų jūsų pasirinktus puslapius ir perkeltų į šiukšlinę programas, kurias pašalinate. Jūsų puslapių nemato niekas, net kūrėjas."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tikai lai atvērtu un aizvērtu jūsu izvēlētās lapas un pārvietotu uz atkritni lietotnes, ko atinstalējat. Jūsu lapas neredz neviens, arī izstrādātājs ne."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya untuk membuka dan menutup halaman yang anda pilih serta mengalihkan app yang anda nyahpasang ke Tong Sampah. Tiada sesiapa melihat halaman anda, termasuk pembangun."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bare for å åpne og lukke sidene du har valgt og legge apper du avinstallerer i papirkurven. Ingen ser sidene dine, heller ikke utvikleren."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen om de pagina’s die je hebt gekozen te openen en te sluiten en apps die je verwijdert in de prullenmand te leggen. Niemand ziet je pagina’s, ook de ontwikkelaar niet."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko po to, by otwierać i zamykać wybrane przez ciebie strony i przenosić do Kosza odinstalowywane aplikacje. Nikt nie widzi twoich stron, nawet twórca."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só para abrir e fechar as páginas que você escolheu e mover para o Lixo os apps que você desinstala. Ninguém vê as suas páginas, nem o desenvolvedor."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apenas para abrir e fechar as páginas que escolheu e mover para o Lixo as aplicações que desinstala. Ninguém vê as suas páginas, nem o programador."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numai pentru a deschide și închide paginile alese de dvs. și a muta în Coș aplicațiile pe care le dezinstalați. Nimeni nu vă vede paginile, nici dezvoltatorul."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только чтобы открывать и закрывать выбранные тобой страницы и переносить в Корзину программы, которые ты удаляешь. Твоих страниц не видит никто, и разработчик тоже."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iba aby otvárala a zatvárala stránky, ktoré ste vybrali, a presúvala do Koša apky, ktoré odinštalujete. Vaše stránky nevidí nikto, ani vývojár."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samo da odpre in zapre strani, ki ste jih izbrali, in aplikacije, ki jih odstranite, premakne v smetnjak. Vaših strani ne vidi nihče, niti razvijalec."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bara för att öppna och stänga sidorna du har valt och lägga appar du avinstallerar i papperskorgen. Ingen ser dina sidor, inte heller utvecklaren."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้เพื่อเปิดและปิดหน้าเว็บที่คุณเลือก และย้ายแอปที่คุณถอนการติดตั้งไปที่ถังขยะเท่านั้น ไม่มีใครเห็นหน้าเว็บของคุณ รวมถึงผู้พัฒนา"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca seçtiğiniz sayfaları açıp kapatmak ve kaldırdığınız uygulamaları Çöp Sepeti’ne taşımak için. Sayfalarınızı kimse görmez, geliştirici de."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лише щоб відкривати й закривати вибрані тобою сторінки та переносити у Смітник програми, які ти видаляєш. Твоїх сторінок не бачить ніхто, розробник теж."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ để mở và đóng các trang bạn đã chọn và chuyển các ứng dụng bạn gỡ vào Thùng rác. Không ai thấy các trang của bạn, kể cả nhà phát triển."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅用于打开和关闭你选取的页面，以及将你卸载的 App 移到废纸篓。没有人能看到你的页面，开发者也不能。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅用於打開和關閉你選擇的頁面，以及將你解除安裝的 App 移到垃圾桶。沒有人能看到你的頁面，開發者也不能。"
+          }
+        }
+      }
+    },
+    "NSDesktopFolderUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمنح Square Away مجلداتك العرض الذي اخترته. ولا يقرأ الملفات الموجودة فيها."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away дава на папките изгледа, който сте избрали. Файловете в тях не се четат."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dona a les teves carpetes la visualització que has triat. No llegeix els fitxers que hi ha."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dává složkám zobrazení, které jste zvolili. Soubory v nich nečte."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away giver dine mapper den visning, du har valgt. Arkiverne i dem læses ikke."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away gibt deinen Ordnern die gewählte Darstellung. Die Dateien darin liest die App nicht."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Square Away δίνει στους φακέλους σας την προβολή που επιλέξατε. Δεν διαβάζει τα αρχεία που περιέχουν."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away gives your folders the view you have chosen. It does not read the files in them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away da a tus carpetas la vista que has elegido. No lee los archivos que contienen."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away da a tus carpetas la vista que elegiste. No lee los archivos que contienen."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away annab teie kaustadele valitud vaate. Neis olevaid faile see ei loe."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away antaa kansioillesi valitsemasi näkymän. Se ei lue niissä olevia tiedostoja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away donne à vos dossiers la présentation choisie. L’app ne lit pas les fichiers qu’ils contiennent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away נותן לתיקיות את התצוגה שנבחרה. הוא לא קורא את הקבצים שבהן."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away आपके फ़ोल्डर को आपका चुना हुआ दृश्य देता है। उनके अंदर की फ़ाइलें यह नहीं पढ़ता।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away mapama daje prikaz koji ste odabrali. Datoteke u njima ne čita."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Square Away az Ön által választott nézetet adja a mappáknak. A bennük lévő fájlokat nem olvassa."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away memberi folder Anda tampilan yang Anda pilih. App ini tidak membaca file di dalamnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dà alle tue cartelle la vista che hai scelto. Non legge i file che contengono."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Awayは、選んだ表示をフォルダに設定します。中のファイルは読みません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away는 폴더에 선택한 보기를 적용합니다. 폴더 안의 파일은 읽지 않습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Square Away“ suteikia aplankams jūsų pasirinktą rodinį. Juose esančių failų programa neskaito."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away piešķir jūsu mapēm izvēlēto skatu. Tajās esošos failus tā nelasa."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away memberikan folder anda paparan yang anda pilih. App ini tidak membaca fail di dalamnya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away gir mappene dine visningen du har valgt. Filene i dem blir ikke lest."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away geeft je mappen de weergave die je hebt gekozen. De app leest de bestanden erin niet."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away nadaje folderom wybrany przez ciebie widok. Nie czyta plików, które w nich są."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Square Away dá às suas pastas a visualização que você escolheu. Ele não lê os arquivos que estão nelas."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Square Away dá às suas pastas a apresentação que escolheu. Não lê os ficheiros que elas contêm."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dă dosarelor prezentarea pe care ați ales‑o. Nu citește fișierele din ele."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away задаёт папкам выбранный тобой вид. Файлы в них программа не читает."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dáva priečinkom zobrazenie, ktoré ste si vybrali. Súbory v nich nečíta."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away daje mapam prikaz, ki ste ga izbrali. Datotek v njih ne bere."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away ger dina mappar den visning du har valt. Filerna i dem läses inte."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away ใช้มุมมองที่คุณเลือกกับโฟลเดอร์ และไม่อ่านไฟล์ข้างใน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away klasörlerinize seçtiğiniz görünümü verir. İçlerindeki dosyaları okumaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away надає текам вибраний тобою вигляд. Файлів у них програма не читає."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away áp dụng cách hiển thị bạn đã chọn cho các thư mục. Ứng dụng không đọc các tệp bên trong."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away 会为文件夹设置你选择的显示方式，不会读取其中的文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away 會為檔案夾設定你選擇的顯示方式，不會讀取其中的檔案。"
+          }
+        }
+      }
+    },
+    "NSDocumentsFolderUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمنح Square Away مجلداتك العرض الذي اخترته. ولا يقرأ الملفات الموجودة فيها."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away дава на папките изгледа, който сте избрали. Файловете в тях не се четат."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dona a les teves carpetes la visualització que has triat. No llegeix els fitxers que hi ha."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dává složkám zobrazení, které jste zvolili. Soubory v nich nečte."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away giver dine mapper den visning, du har valgt. Arkiverne i dem læses ikke."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away gibt deinen Ordnern die gewählte Darstellung. Die Dateien darin liest die App nicht."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Square Away δίνει στους φακέλους σας την προβολή που επιλέξατε. Δεν διαβάζει τα αρχεία που περιέχουν."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away gives your folders the view you have chosen. It does not read the files in them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away da a tus carpetas la vista que has elegido. No lee los archivos que contienen."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away da a tus carpetas la vista que elegiste. No lee los archivos que contienen."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away annab teie kaustadele valitud vaate. Neis olevaid faile see ei loe."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away antaa kansioillesi valitsemasi näkymän. Se ei lue niissä olevia tiedostoja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away donne à vos dossiers la présentation choisie. L’app ne lit pas les fichiers qu’ils contiennent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away נותן לתיקיות את התצוגה שנבחרה. הוא לא קורא את הקבצים שבהן."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away आपके फ़ोल्डर को आपका चुना हुआ दृश्य देता है। उनके अंदर की फ़ाइलें यह नहीं पढ़ता।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away mapama daje prikaz koji ste odabrali. Datoteke u njima ne čita."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Square Away az Ön által választott nézetet adja a mappáknak. A bennük lévő fájlokat nem olvassa."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away memberi folder Anda tampilan yang Anda pilih. App ini tidak membaca file di dalamnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dà alle tue cartelle la vista che hai scelto. Non legge i file che contengono."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Awayは、選んだ表示をフォルダに設定します。中のファイルは読みません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away는 폴더에 선택한 보기를 적용합니다. 폴더 안의 파일은 읽지 않습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Square Away“ suteikia aplankams jūsų pasirinktą rodinį. Juose esančių failų programa neskaito."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away piešķir jūsu mapēm izvēlēto skatu. Tajās esošos failus tā nelasa."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away memberikan folder anda paparan yang anda pilih. App ini tidak membaca fail di dalamnya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away gir mappene dine visningen du har valgt. Filene i dem blir ikke lest."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away geeft je mappen de weergave die je hebt gekozen. De app leest de bestanden erin niet."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away nadaje folderom wybrany przez ciebie widok. Nie czyta plików, które w nich są."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Square Away dá às suas pastas a visualização que você escolheu. Ele não lê os arquivos que estão nelas."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Square Away dá às suas pastas a apresentação que escolheu. Não lê os ficheiros que elas contêm."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dă dosarelor prezentarea pe care ați ales‑o. Nu citește fișierele din ele."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away задаёт папкам выбранный тобой вид. Файлы в них программа не читает."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dáva priečinkom zobrazenie, ktoré ste si vybrali. Súbory v nich nečíta."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away daje mapam prikaz, ki ste ga izbrali. Datotek v njih ne bere."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away ger dina mappar den visning du har valt. Filerna i dem läses inte."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away ใช้มุมมองที่คุณเลือกกับโฟลเดอร์ และไม่อ่านไฟล์ข้างใน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away klasörlerinize seçtiğiniz görünümü verir. İçlerindeki dosyaları okumaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away надає текам вибраний тобою вигляд. Файлів у них програма не читає."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away áp dụng cách hiển thị bạn đã chọn cho các thư mục. Ứng dụng không đọc các tệp bên trong."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away 会为文件夹设置你选择的显示方式，不会读取其中的文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away 會為檔案夾設定你選擇的顯示方式，不會讀取其中的檔案。"
+          }
+        }
+      }
+    },
+    "NSDownloadsFolderUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمنح Square Away مجلداتك العرض الذي اخترته. ولا يقرأ الملفات الموجودة فيها."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away дава на папките изгледа, който сте избрали. Файловете в тях не се четат."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dona a les teves carpetes la visualització que has triat. No llegeix els fitxers que hi ha."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dává složkám zobrazení, které jste zvolili. Soubory v nich nečte."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away giver dine mapper den visning, du har valgt. Arkiverne i dem læses ikke."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away gibt deinen Ordnern die gewählte Darstellung. Die Dateien darin liest die App nicht."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Square Away δίνει στους φακέλους σας την προβολή που επιλέξατε. Δεν διαβάζει τα αρχεία που περιέχουν."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away gives your folders the view you have chosen. It does not read the files in them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away da a tus carpetas la vista que has elegido. No lee los archivos que contienen."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away da a tus carpetas la vista que elegiste. No lee los archivos que contienen."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away annab teie kaustadele valitud vaate. Neis olevaid faile see ei loe."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away antaa kansioillesi valitsemasi näkymän. Se ei lue niissä olevia tiedostoja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away donne à vos dossiers la présentation choisie. L’app ne lit pas les fichiers qu’ils contiennent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away נותן לתיקיות את התצוגה שנבחרה. הוא לא קורא את הקבצים שבהן."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away आपके फ़ोल्डर को आपका चुना हुआ दृश्य देता है। उनके अंदर की फ़ाइलें यह नहीं पढ़ता।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away mapama daje prikaz koji ste odabrali. Datoteke u njima ne čita."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Square Away az Ön által választott nézetet adja a mappáknak. A bennük lévő fájlokat nem olvassa."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away memberi folder Anda tampilan yang Anda pilih. App ini tidak membaca file di dalamnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dà alle tue cartelle la vista che hai scelto. Non legge i file che contengono."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Awayは、選んだ表示をフォルダに設定します。中のファイルは読みません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away는 폴더에 선택한 보기를 적용합니다. 폴더 안의 파일은 읽지 않습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Square Away“ suteikia aplankams jūsų pasirinktą rodinį. Juose esančių failų programa neskaito."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away piešķir jūsu mapēm izvēlēto skatu. Tajās esošos failus tā nelasa."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away memberikan folder anda paparan yang anda pilih. App ini tidak membaca fail di dalamnya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away gir mappene dine visningen du har valgt. Filene i dem blir ikke lest."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away geeft je mappen de weergave die je hebt gekozen. De app leest de bestanden erin niet."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away nadaje folderom wybrany przez ciebie widok. Nie czyta plików, które w nich są."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Square Away dá às suas pastas a visualização que você escolheu. Ele não lê os arquivos que estão nelas."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Square Away dá às suas pastas a apresentação que escolheu. Não lê os ficheiros que elas contêm."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dă dosarelor prezentarea pe care ați ales‑o. Nu citește fișierele din ele."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away задаёт папкам выбранный тобой вид. Файлы в них программа не читает."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dáva priečinkom zobrazenie, ktoré ste si vybrali. Súbory v nich nečíta."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away daje mapam prikaz, ki ste ga izbrali. Datotek v njih ne bere."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away ger dina mappar den visning du har valt. Filerna i dem läses inte."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away ใช้มุมมองที่คุณเลือกกับโฟลเดอร์ และไม่อ่านไฟล์ข้างใน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away klasörlerinize seçtiğiniz görünümü verir. İçlerindeki dosyaları okumaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away надає текам вибраний тобою вигляд. Файлів у них програма не читає."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away áp dụng cách hiển thị bạn đã chọn cho các thư mục. Ứng dụng không đọc các tệp bên trong."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away 会为文件夹设置你选择的显示方式，不会读取其中的文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away 會為檔案夾設定你選擇的顯示方式，不會讀取其中的檔案。"
+          }
+        }
+      }
+    },
+    "NSFileProviderDomainUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمنح Square Away مجلداتك العرض الذي اخترته. ولا يقرأ الملفات الموجودة فيها."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away дава на папките изгледа, който сте избрали. Файловете в тях не се четат."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dona a les teves carpetes la visualització que has triat. No llegeix els fitxers que hi ha."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dává složkám zobrazení, které jste zvolili. Soubory v nich nečte."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away giver dine mapper den visning, du har valgt. Arkiverne i dem læses ikke."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away gibt deinen Ordnern die gewählte Darstellung. Die Dateien darin liest die App nicht."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Square Away δίνει στους φακέλους σας την προβολή που επιλέξατε. Δεν διαβάζει τα αρχεία που περιέχουν."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away gives your folders the view you have chosen. It does not read the files in them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away da a tus carpetas la vista que has elegido. No lee los archivos que contienen."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away da a tus carpetas la vista que elegiste. No lee los archivos que contienen."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away annab teie kaustadele valitud vaate. Neis olevaid faile see ei loe."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away antaa kansioillesi valitsemasi näkymän. Se ei lue niissä olevia tiedostoja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away donne à vos dossiers la présentation choisie. L’app ne lit pas les fichiers qu’ils contiennent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away נותן לתיקיות את התצוגה שנבחרה. הוא לא קורא את הקבצים שבהן."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away आपके फ़ोल्डर को आपका चुना हुआ दृश्य देता है। उनके अंदर की फ़ाइलें यह नहीं पढ़ता।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away mapama daje prikaz koji ste odabrali. Datoteke u njima ne čita."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Square Away az Ön által választott nézetet adja a mappáknak. A bennük lévő fájlokat nem olvassa."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away memberi folder Anda tampilan yang Anda pilih. App ini tidak membaca file di dalamnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dà alle tue cartelle la vista che hai scelto. Non legge i file che contengono."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Awayは、選んだ表示をフォルダに設定します。中のファイルは読みません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away는 폴더에 선택한 보기를 적용합니다. 폴더 안의 파일은 읽지 않습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Square Away“ suteikia aplankams jūsų pasirinktą rodinį. Juose esančių failų programa neskaito."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away piešķir jūsu mapēm izvēlēto skatu. Tajās esošos failus tā nelasa."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away memberikan folder anda paparan yang anda pilih. App ini tidak membaca fail di dalamnya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away gir mappene dine visningen du har valgt. Filene i dem blir ikke lest."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away geeft je mappen de weergave die je hebt gekozen. De app leest de bestanden erin niet."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away nadaje folderom wybrany przez ciebie widok. Nie czyta plików, które w nich są."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Square Away dá às suas pastas a visualização que você escolheu. Ele não lê os arquivos que estão nelas."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Square Away dá às suas pastas a apresentação que escolheu. Não lê os ficheiros que elas contêm."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dă dosarelor prezentarea pe care ați ales‑o. Nu citește fișierele din ele."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away задаёт папкам выбранный тобой вид. Файлы в них программа не читает."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dáva priečinkom zobrazenie, ktoré ste si vybrali. Súbory v nich nečíta."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away daje mapam prikaz, ki ste ga izbrali. Datotek v njih ne bere."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away ger dina mappar den visning du har valt. Filerna i dem läses inte."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away ใช้มุมมองที่คุณเลือกกับโฟลเดอร์ และไม่อ่านไฟล์ข้างใน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away klasörlerinize seçtiğiniz görünümü verir. İçlerindeki dosyaları okumaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away надає текам вибраний тобою вигляд. Файлів у них програма не читає."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away áp dụng cách hiển thị bạn đã chọn cho các thư mục. Ứng dụng không đọc các tệp bên trong."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away 会为文件夹设置你选择的显示方式，不会读取其中的文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away 會為檔案夾設定你選擇的顯示方式，不會讀取其中的檔案。"
+          }
+        }
+      }
+    },
+    "NSRemovableVolumesUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمنح Square Away مجلداتك العرض الذي اخترته. ولا يقرأ الملفات الموجودة فيها."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away дава на папките изгледа, който сте избрали. Файловете в тях не се четат."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dona a les teves carpetes la visualització que has triat. No llegeix els fitxers que hi ha."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dává složkám zobrazení, které jste zvolili. Soubory v nich nečte."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away giver dine mapper den visning, du har valgt. Arkiverne i dem læses ikke."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away gibt deinen Ordnern die gewählte Darstellung. Die Dateien darin liest die App nicht."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Square Away δίνει στους φακέλους σας την προβολή που επιλέξατε. Δεν διαβάζει τα αρχεία που περιέχουν."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away gives your folders the view you have chosen. It does not read the files in them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away da a tus carpetas la vista que has elegido. No lee los archivos que contienen."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away da a tus carpetas la vista que elegiste. No lee los archivos que contienen."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away annab teie kaustadele valitud vaate. Neis olevaid faile see ei loe."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away antaa kansioillesi valitsemasi näkymän. Se ei lue niissä olevia tiedostoja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away donne à vos dossiers la présentation choisie. L’app ne lit pas les fichiers qu’ils contiennent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away נותן לתיקיות את התצוגה שנבחרה. הוא לא קורא את הקבצים שבהן."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away आपके फ़ोल्डर को आपका चुना हुआ दृश्य देता है। उनके अंदर की फ़ाइलें यह नहीं पढ़ता।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away mapama daje prikaz koji ste odabrali. Datoteke u njima ne čita."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Square Away az Ön által választott nézetet adja a mappáknak. A bennük lévő fájlokat nem olvassa."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away memberi folder Anda tampilan yang Anda pilih. App ini tidak membaca file di dalamnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dà alle tue cartelle la vista che hai scelto. Non legge i file che contengono."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Awayは、選んだ表示をフォルダに設定します。中のファイルは読みません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away는 폴더에 선택한 보기를 적용합니다. 폴더 안의 파일은 읽지 않습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Square Away“ suteikia aplankams jūsų pasirinktą rodinį. Juose esančių failų programa neskaito."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away piešķir jūsu mapēm izvēlēto skatu. Tajās esošos failus tā nelasa."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away memberikan folder anda paparan yang anda pilih. App ini tidak membaca fail di dalamnya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away gir mappene dine visningen du har valgt. Filene i dem blir ikke lest."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away geeft je mappen de weergave die je hebt gekozen. De app leest de bestanden erin niet."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away nadaje folderom wybrany przez ciebie widok. Nie czyta plików, które w nich są."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Square Away dá às suas pastas a visualização que você escolheu. Ele não lê os arquivos que estão nelas."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Square Away dá às suas pastas a apresentação que escolheu. Não lê os ficheiros que elas contêm."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dă dosarelor prezentarea pe care ați ales‑o. Nu citește fișierele din ele."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away задаёт папкам выбранный тобой вид. Файлы в них программа не читает."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away dáva priečinkom zobrazenie, ktoré ste si vybrali. Súbory v nich nečíta."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away daje mapam prikaz, ki ste ga izbrali. Datotek v njih ne bere."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away ger dina mappar den visning du har valt. Filerna i dem läses inte."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away ใช้มุมมองที่คุณเลือกกับโฟลเดอร์ และไม่อ่านไฟล์ข้างใน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away klasörlerinize seçtiğiniz görünümü verir. İçlerindeki dosyaları okumaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away надає текам вибраний тобою вигляд. Файлів у них програма не читає."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away áp dụng cách hiển thị bạn đã chọn cho các thư mục. Ứng dụng không đọc các tệp bên trong."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away 会为文件夹设置你选择的显示方式，不会读取其中的文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square Away 會為檔案夾設定你選擇的顯示方式，不會讀取其中的檔案。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
