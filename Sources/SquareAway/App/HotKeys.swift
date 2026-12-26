@@ -7,13 +7,14 @@ import Carbon.HIToolbox
 enum HotKeys {
     /// What has a key of its own besides the sets and the pairs.
     enum Command: String, CaseIterable {
-        case hide, bringBack, arrange, swap
+        case hide, bringBack, arrange, move, swap
 
         var standard: UInt32 {
             switch self {
             case .hide: return UInt32(kVK_ANSI_H)
             case .bringBack: return UInt32(kVK_ANSI_B)
             case .arrange: return UInt32(kVK_ANSI_A)
+            case .move: return UInt32(kVK_ANSI_M)
             case .swap: return UInt32(kVK_ANSI_S)
             }
         }

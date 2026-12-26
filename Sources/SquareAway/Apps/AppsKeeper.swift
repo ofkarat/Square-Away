@@ -37,11 +37,17 @@ final class AppsKeeper: ObservableObject {
                 MainActor.assumeIsolated {
                     self?.lookAtOpen()
                     guard let id else { return }
-                    if name == NSWorkspace.didLaunchApplicationNotification { self?.onEvent(.opened, id) } else if name == NSWorkspace.didTerminateApplicationNotification { self?.onEvent(.quit, id) }
+                    if name == NSWorkspace.didLaunchApplicationNotification { self?.tell(.opened, id) } else if name == NSWorkspace.didTerminateApplicationNotification { self?.tell(.quit, id) }
                 }
             })
         }
         lookAtOpen()
+    }
+
+    /// A browser that is asked for one more window starts once more for a moment. While another copy is at work, that is neither opening nor quitting.
+    private func tell(_ kind: RuleEvent.Kind, _ id: String) {
+        let copies = NSRunningApplication.runningApplications(withBundleIdentifier: id).filter { !$0.isTerminated }.count
+        if copies <= (kind == .opened ? 1 : 0) { onEvent(kind, id) }
     }
 
     // MARK: Looking
@@ -135,7 +141,8 @@ final class AppsKeeper: ObservableObject {
         }
     }
 
-    func name(_ id: String) -> String? { installed.first { $0.id == id }?.name }
+    /// The list is read only for the pages that need it: an open program tells its name itself.
+    func name(_ id: String) -> String? { installed.first { $0.id == id }?.name ?? Self.programs.first { $0.bundleIdentifier == id }?.localizedName }
 
     /// Puts programs out of sight like Command-H does. macOS needs no permission for this. Nil: all of them.
     func hide(only: Set<String>? = nil, except kept: Set<String> = []) -> Int {
@@ -183,7 +190,7 @@ final class AppsKeeper: ObservableObject {
         let how = NSWorkspace.OpenConfiguration()
         how.activates = inFront
         how.addsToRecentItems = false
-        return (try? await NSWorkspace.shared.openApplication(at: url, configuration: how)) != nil
+        return await NSWorkspace.shared.opens(in: url, how)
     }
 
     /// The programs with windows on this desktop, from the front to the back, Square Away aside.
@@ -214,14 +221,14 @@ final class AppsKeeper: ObservableObject {
     }
 
     /// Asks programs to quit like the "Quit" command does. Those that still wait for an answer, usually about an unsaved document, are named.
-    func close(_ apps: [AppRef]) async -> (done: Int, waiting: [String]) {
+    func close(_ apps: [AppRef], isQuiet: Bool = false) async -> (done: Int, waiting: [String]) {
         let ids = Set(apps.map(\.id))
         let programs = Self.programs.filter { ids.contains($0.bundleIdentifier ?? "") && $0.bundleIdentifier != Self.own && $0.bundleIdentifier != Self.finder }
         guard !DryRun.isOn else { return (programs.count, []) }
         for program in programs { program.terminate() }
         for _ in 0..<80 where programs.contains(where: { !$0.isTerminated }) { try? await Task.sleep(nanoseconds: 100_000_000) }
         let left = programs.filter { !$0.isTerminated }.map { $0.localizedName ?? $0.bundleIdentifier ?? "?" }
-        journal(J("Closed programs: %1$ld, still open: %2$ld", programs.count - left.count, left.count))
+        if !isQuiet { journal(J("Closed programs: %1$ld, still open: %2$ld", programs.count - left.count, left.count)) }
         lookAtOpen()
         return (programs.count - left.count, left)
     }

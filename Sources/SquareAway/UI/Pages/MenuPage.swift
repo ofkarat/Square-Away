@@ -105,6 +105,7 @@ extension PanelBlock {
         case .open: return L("Open apps")
         case .sets: return L("Sets")
         case .windows: return L("Arrange windows")
+        case .displays: return L("Displays")
         case .layouts: return L("Saved layouts")
         case .folders: return L("Tidy all folders")
         case .closing: return L("Quit all apps")
@@ -119,6 +120,7 @@ extension PanelBlock {
         case .open: return "square.grid.2x2"
         case .sets: return "square.stack.3d.up"
         case .windows: return "rectangle.3.group"
+        case .displays: return "display.2"
         case .layouts: return "arrow.uturn.backward"
         case .folders: return "folder"
         case .closing: return "xmark.square"

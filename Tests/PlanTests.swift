@@ -54,7 +54,9 @@ import AppKit
         planner.set(second.id, isOn: false); now += 6; planner.happened(.displayRemoved); equal(done.count, 3)
         equal(Planner(defaults: defaults) { now }.tasks, planner.tasks, "kept for the next launch")
         let old = try JSONDecoder().decode([PlannedTask].self, from: Data(#"[{"id":"6B1B36C5-7B0A-4C07-9E1B-5A1D0F7C2C11","action":"minimize","apps":[],"date":0,"repetition":"daily","isOn":true}]"#.utf8))
-        equal(old.first?.action, .hide); expect(old.first?.event == nil, "a task of version 2.0")
+        equal(old.first?.action, .hide); expect(old.first?.event == nil && old.first?.display == nil, "a task of version 2.0")
+        var film = PlannedTask(action: .open, apps: [], pages: [PageRef(address: "example.com")], display: .connected, date: now, event: RuleEvent(kind: .displayAdded))
+        planner.add(film); equal(Planner(defaults: defaults) { now }.tasks.last, film); film.display = .named(id: "1-2-3", name: "TV"); planner.replace(film); equal(Planner(defaults: defaults) { now }.tasks.last?.display, film.display)
         defaults.removePersistentDomain(forName: "com.ofkarat.squareaway.tests.plan")
     }
 }

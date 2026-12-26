@@ -43,6 +43,1171 @@
  },
  "versions": [
   {
+   "version": "3.4",
+   "stories": {
+    "en": {
+     "intro": "Two windows stood where nobody had put them and said it was because of their size. I do not take that excuse any more.",
+     "points": [
+      {
+       "title": "A place is a place.",
+       "text": "Some windows never change their size, the one of Calculator for example. Now they stand where you put them all the same: the top is the top, the right is the right, exactly as macOS does it with its own keys. With full access macOS even does it itself: pull such a window away, and it has its old size again."
+      },
+      {
+       "title": "From door to door.",
+       "text": "With all apps open at once the Dock is not as large as usual, and the windows go by it. Now I can visit them one after another: open, put in place, quit, next door. Every window remembers its spot, and the Dock notices nothing."
+      },
+      {
+       "title": "A page for your displays.",
+       "text": "It shows what is open on which display. Click an app or drag it over, and its windows move house, without boxes and without a van. An app can also have a display of its own, and ⌃⌥⌘M takes the window in front to the other one in a single jump."
+      },
+      {
+       "title": "The cinema opens by itself.",
+       "text": "A rule can open a page on the display you have just connected. Plug in the TV, and the browser is waiting there already. The popcorn is still up to you."
+      },
+      {
+       "title": "Films know the way.",
+       "text": "Press the full-screen button of a film on the Mac, and it plays on the connected display. After it the window comes home by itself and does not even slam the door. The switch for it is in “Displays”. This needs full access, and I tell nobody what you watch."
+      },
+      {
+       "title": "I name names.",
+       "text": "When windows did not go where they were told, I only counted them. Now I say which apps they belong to. That is not telling tales, that is bookkeeping."
+      }
+     ]
+    },
+    "uk": {
+     "intro": "Два вікна стояли не там, де їм сказали, і казали, що це через розмір. Такої відмовки я більше не приймаю.",
+     "points": [
+      {
+       "title": "Місце є місце.",
+       "text": "Деякі вікна ніколи не змінюють розмір, наприклад вікно Калькулятора. Тепер вони все одно стають туди, куди ти їх поставив: згори означає згори, праворуч означає праворуч, точно як це робить macOS своїми клавішами. З повним доступом macOS робить це навіть сама: потягни таке вікно вбік, і до нього повернеться попередній розмір."
+      },
+      {
+       "title": "Від дверей до дверей.",
+       "text": "Коли відкрито одразу всі програми, Dock не такий, як зазвичай, а вікна стають за ним. Тепер я можу обійти їх по черзі: відкрити, поставити на місце, закрити й подзвонити в наступні двері. Кожне вікно запам’ятає своє місце, а Dock нічого не помітить."
+      },
+      {
+       "title": "Розділ для екранів.",
+       "text": "Він показує, що на якому екрані відкрито. Натисни на програму або перетягни її, і її вікна переїдуть, без коробок і вантажників. Програма може мати й свій екран, а ⌃⌥⌘M переносить переднє вікно на інший екран одним стрибком."
+      },
+      {
+       "title": "Кінотеатр відкривається сам.",
+       "text": "Правило вміє відкривати сторінку на моніторі, який ти щойно під’єднав. Під’єднай телевізор, і браузер уже чекає на ньому. Попкорн поки що за тобою."
+      },
+      {
+       "title": "Фільми знають дорогу.",
+       "text": "Натисни у фільмі на Маку кнопку повного екрана, і він піде на під’єднаному моніторі. Після нього вікно саме повернеться додому й навіть дверима не грюкне. Вмикається це в розділі «Екрани». Для цього потрібен повний доступ, а що ти дивишся, я нікому не розповім."
+      },
+      {
+       "title": "Називаю поіменно.",
+       "text": "Коли вікна не ставали куди сказано, я їх лише рахував. Тепер кажу, чиї вони. Це не доноси, це облік."
+      }
+     ]
+    },
+    "ru": {
+     "intro": "Два окна стояли не там, где им велели, и говорили, что это из-за размера. Такую отговорку я больше не принимаю.",
+     "points": [
+      {
+       "title": "Место есть место.",
+       "text": "Некоторые окна никогда не меняют размер, например окно Калькулятора. Теперь они всё равно встают туда, куда ты их поставил: сверху значит сверху, справа значит справа, точно как это делает macOS своими клавишами. С полным доступом macOS делает это даже сама: потяни такое окно в сторону, и к нему вернётся прежний размер."
+      },
+      {
+       "title": "От двери к двери.",
+       "text": "Когда открыты сразу все программы, Dock не такой, как обычно, а окна встают по нему. Теперь я могу обойти их по очереди: открыть, поставить на место, закрыть и позвонить в следующую дверь. Каждое окно запомнит своё место, а Dock ничего не заметит."
+      },
+      {
+       "title": "Раздел для экранов.",
+       "text": "Он показывает, что на каком экране открыто. Нажми на программу или перетащи её, и её окна переедут, без коробок и грузчиков. У программы может быть и свой экран, а ⌃⌥⌘M переносит переднее окно на другой экран одним прыжком."
+      },
+      {
+       "title": "Кинотеатр открывается сам.",
+       "text": "Правило умеет открывать страницу на мониторе, который ты только что подключил. Подключи телевизор, и браузер уже ждёт на нём. Попкорн пока за тобой."
+      },
+      {
+       "title": "Фильмы знают дорогу.",
+       "text": "Нажми в фильме на Маке кнопку полного экрана, и он пойдёт на подключённом мониторе. После него окно само вернётся домой и даже дверью не хлопнет. Включается это в разделе «Экраны». Для этого нужен полный доступ, а что ты смотришь, я никому не расскажу."
+      },
+      {
+       "title": "Называю поимённо.",
+       "text": "Когда окна не вставали куда велено, я их только считал. Теперь говорю, чьи они. Это не ябедничество, это учёт."
+      }
+     ]
+    },
+    "de": {
+     "intro": "Zwei Fenster standen, wo niemand sie hingestellt hatte, und schoben es auf ihre Größe. Diese Ausrede lasse ich nicht mehr gelten.",
+     "points": [
+      {
+       "title": "Ein Platz ist ein Platz.",
+       "text": "Manche Fenster ändern ihre Größe nie, das vom Rechner zum Beispiel. Jetzt stehen sie trotzdem dort, wo du sie haben willst: Oben ist oben, rechts ist rechts, genau wie macOS es mit seinen eigenen Tasten macht. Mit vollem Zugriff macht macOS es sogar selbst: Zieh so ein Fenster weg, und es hat wieder seine alte Größe."
+      },
+      {
+       "title": "Von Tür zu Tür.",
+       "text": "Sind alle Apps auf einmal geöffnet, ist das Dock nicht so groß wie sonst, und die Fenster richten sich danach. Jetzt kann ich sie nacheinander besuchen: öffnen, hinstellen, beenden, nächste Tür. Jedes Fenster merkt sich seinen Platz, und das Dock bekommt nichts mit."
+      },
+      {
+       "title": "Eine Seite für deine Bildschirme.",
+       "text": "Sie zeigt, was auf welchem Bildschirm geöffnet ist. Klicke auf eine App oder ziehe sie hinüber, und ihre Fenster ziehen um, ohne Kartons und ohne Umzugswagen. Eine App kann auch einen eigenen Bildschirm haben, und ⌃⌥⌘M bringt das vordere Fenster mit einem einzigen Sprung auf den anderen."
+      },
+      {
+       "title": "Das Kino öffnet von selbst.",
+       "text": "Eine Regel kann eine Seite auf dem Bildschirm öffnen, den du gerade angeschlossen hast. Schließ den Fernseher an, und der Browser wartet dort schon. Für das Popcorn bist weiter du zuständig."
+      },
+      {
+       "title": "Filme kennen den Weg.",
+       "text": "Klicke bei einem Film auf dem Mac auf Vollbild, und er läuft auf dem angeschlossenen Bildschirm. Danach kommt das Fenster von selbst nach Hause und knallt nicht einmal mit der Tür. Eingeschaltet wird das unter „Bildschirme“. Das braucht vollen Zugriff, und was du schaust, erzähle ich niemandem."
+      },
+      {
+       "title": "Ich nenne Namen.",
+       "text": "Wenn Fenster nicht gehorcht haben, habe ich sie bisher nur gezählt. Jetzt sage ich, zu welchen Apps sie gehören. Das ist kein Petzen, das ist Buchhaltung."
+      }
+     ]
+    },
+    "fr": {
+     "intro": "Deux fenêtres se tenaient là où personne ne les avait mises et disaient que c’était à cause de leur taille. Je n’accepte plus cette excuse.",
+     "points": [
+      {
+       "title": "Une place est une place.",
+       "text": "Certaines fenêtres ne changent jamais de taille, celle de Calculette par exemple. Maintenant, elles se mettent quand même là où vous les avez placées : en haut, c’est en haut, à droite, c’est à droite, exactement comme macOS le fait avec ses propres touches. Avec l’accès complet, macOS le fait même lui‑même : tirez une telle fenêtre sur le côté, et elle retrouve son ancienne taille."
+      },
+      {
+       "title": "De porte en porte.",
+       "text": "Quand toutes les apps sont ouvertes en même temps, le Dock n’a pas sa taille habituelle, et les fenêtres se règlent sur lui. Maintenant, je peux leur rendre visite l’une après l’autre : ouvrir, mettre en place, quitter, porte suivante. Chaque fenêtre retient sa place, et le Dock ne remarque rien."
+      },
+      {
+       "title": "Une page pour vos écrans.",
+       "text": "Elle montre ce qui est ouvert sur quel écran. Cliquez sur une app ou faites‑la glisser, et ses fenêtres déménagent, sans cartons ni camion. Une app peut aussi avoir son propre écran, et ⌃⌥⌘M envoie d’un bond la fenêtre de devant sur l’autre écran."
+      },
+      {
+       "title": "Le cinéma ouvre tout seul.",
+       "text": "Une règle peut ouvrir une page sur l’écran que vous venez de connecter. Branchez la télé, et le navigateur y attend déjà. Le pop-corn reste à votre charge."
+      },
+      {
+       "title": "Les films connaissent le chemin.",
+       "text": "Cliquez sur le bouton plein écran d’un film sur le Mac, et il passe sur l’écran connecté. Ensuite, la fenêtre rentre toute seule à la maison et ne claque même pas la porte. Cela s’active dans « Écrans ». Il faut pour cela l’accès complet, et je ne dis à personne ce que vous regardez."
+      },
+      {
+       "title": "Je donne des noms.",
+       "text": "Quand des fenêtres n’obéissaient pas, je me contentais de les compter. Maintenant, je dis à quelles apps elles sont. Ce n’est pas rapporter, c’est de la comptabilité."
+      }
+     ]
+    },
+    "es": {
+     "intro": "Dos ventanas estaban donde nadie las había puesto y decían que era por su tamaño. Esa excusa ya no cuela.",
+     "points": [
+      {
+       "title": "Un sitio es un sitio.",
+       "text": "Algunas ventanas nunca cambian de tamaño, la de Calculadora, por ejemplo. Ahora se ponen igualmente donde les has dicho: arriba es arriba y a la derecha es a la derecha, justo como lo hace macOS con sus propias teclas. Con acceso total, macOS lo hace incluso él mismo: aparta una de esas ventanas, y recupera su tamaño de antes."
+      },
+      {
+       "title": "De puerta en puerta.",
+       "text": "Con todas las apps abiertas a la vez, el Dock no tiene el tamaño de siempre, y las ventanas se guían por él. Ahora puedo visitarlas una tras otra: abrir, poner en su sitio, cerrar, siguiente puerta. Cada ventana recuerda su sitio, y el Dock ni se entera."
+      },
+      {
+       "title": "Una página para tus pantallas.",
+       "text": "Muestra qué está abierto en cada pantalla. Haz clic en una app o arrástrala, y sus ventanas se mudan, sin cajas ni furgoneta. Una app también puede tener su propia pantalla, y ⌃⌥⌘M lleva de un salto la ventana de delante a la otra."
+      },
+      {
+       "title": "El cine abre solo.",
+       "text": "Una regla puede abrir una página en la pantalla que acabas de conectar. Enchufa la tele, y el navegador ya está esperando en ella. Las palomitas siguen siendo cosa tuya."
+      },
+      {
+       "title": "Las películas conocen el camino.",
+       "text": "Pulsa el botón de pantalla completa de una película en el Mac, y se verá en la pantalla conectada. Después, la ventana vuelve sola a casa y ni siquiera da un portazo. Se activa en «Pantallas». Esto necesita acceso total, y no le cuento a nadie lo que ves."
+      },
+      {
+       "title": "Doy nombres.",
+       "text": "Cuando las ventanas no hacían caso, solo las contaba. Ahora digo de qué apps son. No es chivarse, es llevar las cuentas."
+      }
+     ]
+    },
+    "es-419": {
+     "intro": "Dos ventanas estaban donde nadie las había puesto y decían que era por su tamaño. Ya no acepto esa excusa.",
+     "points": [
+      {
+       "title": "Un lugar es un lugar.",
+       "text": "Algunas ventanas nunca cambian de tamaño, la de Calculadora, por ejemplo. Ahora se ponen de todos modos donde les dijiste: arriba es arriba y a la derecha es a la derecha, tal como lo hace macOS con sus propias teclas. Con acceso total, macOS lo hace incluso él mismo: aparta una de esas ventanas, y recupera su tamaño anterior."
+      },
+      {
+       "title": "De puerta en puerta.",
+       "text": "Con todas las apps abiertas a la vez, el Dock no tiene el tamaño de siempre, y las ventanas se guían por él. Ahora puedo visitarlas una tras otra: abrir, poner en su lugar, cerrar, siguiente puerta. Cada ventana recuerda su lugar, y el Dock ni se entera."
+      },
+      {
+       "title": "Una página para tus pantallas.",
+       "text": "Muestra qué está abierto en cada pantalla. Haz clic en una app o arrástrala, y sus ventanas se mudan, sin cajas ni camión. Una app también puede tener su propia pantalla, y ⌃⌥⌘M lleva de un salto la ventana de adelante a la otra."
+      },
+      {
+       "title": "El cine abre solo.",
+       "text": "Una regla puede abrir una página en la pantalla que acabas de conectar. Conecta la tele, y el navegador ya está esperando ahí. Las palomitas siguen siendo cosa tuya."
+      },
+      {
+       "title": "Las películas conocen el camino.",
+       "text": "Haz clic en el botón de pantalla completa de una película en el Mac, y se verá en la pantalla conectada. Después, la ventana vuelve sola a casa y ni siquiera da un portazo. Se activa en «Pantallas». Esto necesita acceso total, y no le cuento a nadie lo que ves."
+      },
+      {
+       "title": "Doy nombres.",
+       "text": "Cuando las ventanas no hacían caso, solo las contaba. Ahora digo de qué apps son. No es acusar, es llevar las cuentas."
+      }
+     ]
+    },
+    "it": {
+     "intro": "Due finestre stavano dove nessuno le aveva messe e dicevano che era colpa della loro misura. Questa scusa non la accetto più.",
+     "points": [
+      {
+       "title": "Un posto è un posto.",
+       "text": "Alcune finestre non cambiano mai dimensione, quella della Calcolatrice per esempio. Adesso si mettono lo stesso dove le hai mandate: in alto è in alto, a destra è a destra, proprio come fa macOS con i suoi tasti. Con l’accesso completo lo fa addirittura macOS: tira via una di queste finestre, e riprende la dimensione di prima."
+      },
+      {
+       "title": "Di porta in porta.",
+       "text": "Con tutte le app aperte insieme il Dock non è grande come al solito, e le finestre si regolano su di lui. Adesso posso far loro visita una dopo l’altra: aprire, mettere a posto, chiudere, porta accanto. Ogni finestra ricorda il suo posto, e il Dock non si accorge di niente."
+      },
+      {
+       "title": "Una pagina per i tuoi schermi.",
+       "text": "Mostra che cosa è aperto su ogni schermo. Fai clic su un’app o trascinala, e le sue finestre traslocano, senza scatoloni e senza furgone. Un’app può anche avere uno schermo tutto suo, e ⌃⌥⌘M porta con un salto la finestra davanti sull’altro."
+      },
+      {
+       "title": "Il cinema apre da solo.",
+       "text": "Una regola può aprire una pagina sul monitor che hai appena collegato. Collega la TV, e il browser è già lì che aspetta. Ai popcorn devi ancora pensare tu."
+      },
+      {
+       "title": "I film conoscono la strada.",
+       "text": "Premi il pulsante a schermo intero di un film sul Mac, e il film va sul monitor collegato. Poi la finestra torna a casa da sola e non sbatte nemmeno la porta. Si attiva in “Schermi”. Serve l’accesso completo, e non racconto a nessuno che cosa guardi."
+      },
+      {
+       "title": "Faccio i nomi.",
+       "text": "Quando le finestre non obbedivano, mi limitavo a contarle. Adesso dico di quali app sono. Non è fare la spia, è contabilità."
+      }
+     ]
+    },
+    "pt-BR": {
+     "intro": "Duas janelas estavam onde ninguém tinha mandado e diziam que era por causa do tamanho. Essa desculpa eu não aceito mais.",
+     "points": [
+      {
+       "title": "Lugar é lugar.",
+       "text": "Algumas janelas nunca mudam de tamanho, a da Calculadora, por exemplo. Agora elas ficam mesmo assim onde você mandou: em cima é em cima, à direita é à direita, exatamente como o macOS faz com as próprias teclas. Com acesso total, o próprio macOS faz isso: puxe uma dessas janelas para o lado, e ela volta ao tamanho de antes."
+      },
+      {
+       "title": "De porta em porta.",
+       "text": "Com todos os apps abertos ao mesmo tempo, o Dock não fica do tamanho de sempre, e as janelas se guiam por ele. Agora posso visitá-los um depois do outro: abrir, colocar no lugar, encerrar, próxima porta. Cada janela guarda o seu lugar, e o Dock nem percebe."
+      },
+      {
+       "title": "Uma página para as suas telas.",
+       "text": "Ela mostra o que está aberto em cada tela. Clique em um app ou arraste-o, e as janelas dele se mudam, sem caixas e sem caminhão. Um app também pode ter uma tela só dele, e ⌃⌥⌘M leva de um salto a janela da frente para a outra."
+      },
+      {
+       "title": "O cinema abre sozinho.",
+       "text": "Uma regra pode abrir uma página na tela que você acabou de conectar. Ligue a TV, e o navegador já está esperando nela. A pipoca continua por sua conta."
+      },
+      {
+       "title": "Os filmes sabem o caminho.",
+       "text": "Clique no botão de tela cheia de um filme no Mac, e ele passa na tela conectada. Depois, a janela volta sozinha para casa e nem bate a porta. Ative em “Telas”. Isso precisa de acesso total, e eu não conto a ninguém o que você vê."
+      },
+      {
+       "title": "Eu dou nomes.",
+       "text": "Quando as janelas não obedeciam, eu só contava quantas eram. Agora digo de quais apps são. Não é dedurar, é contabilidade."
+      }
+     ]
+    },
+    "pt-PT": {
+     "intro": "Duas janelas estavam onde ninguém as tinha posto e diziam que era por causa do tamanho. Essa desculpa já não aceito.",
+     "points": [
+      {
+       "title": "Um lugar é um lugar.",
+       "text": "Algumas janelas nunca mudam de tamanho, a da Calculadora, por exemplo. Agora ficam na mesma onde as pôs: em cima é em cima, à direita é à direita, tal como o macOS faz com as suas próprias teclas. Com acesso total, é o próprio macOS que o faz: puxe uma dessas janelas para o lado, e ela volta ao tamanho de antes."
+      },
+      {
+       "title": "De porta em porta.",
+       "text": "Com todas as aplicações abertas ao mesmo tempo, a Dock não tem o tamanho de sempre, e as janelas guiam-se por ela. Agora posso visitá-las uma após a outra: abrir, pôr no lugar, fechar, porta seguinte. Cada janela guarda o seu lugar, e a Dock nem dá por isso."
+      },
+      {
+       "title": "Uma página para os seus ecrãs.",
+       "text": "Mostra o que está aberto em cada ecrã. Clique numa aplicação ou arraste-a, e as janelas dela mudam de casa, sem caixotes e sem carrinha. Uma aplicação também pode ter um ecrã só seu, e ⌃⌥⌘M leva de um salto a janela da frente para o outro."
+      },
+      {
+       "title": "O cinema abre sozinho.",
+       "text": "Uma regra pode abrir uma página no ecrã que acabou de ligar. Ligue a TV, e o navegador já lá está à espera. As pipocas continuam por sua conta."
+      },
+      {
+       "title": "Os filmes sabem o caminho.",
+       "text": "Clique no botão de ecrã completo de um filme no Mac, e ele passa no ecrã ligado. Depois, a janela volta sozinha para casa e nem bate com a porta. Ativa-se em “Ecrãs”. Isto precisa de acesso total, e não conto a ninguém o que vê."
+      },
+      {
+       "title": "Eu digo nomes.",
+       "text": "Quando as janelas não obedeciam, limitava-me a contá-las. Agora digo de que aplicações são. Não é fazer queixa, é contabilidade."
+      }
+     ]
+    },
+    "nl": {
+     "intro": "Twee vensters stonden waar niemand ze had neergezet en zeiden dat het aan hun grootte lag. Dat smoesje neem ik niet meer aan.",
+     "points": [
+      {
+       "title": "Een plek is een plek.",
+       "text": "Sommige vensters veranderen nooit van grootte, dat van Rekenmachine bijvoorbeeld. Nu gaan ze toch staan waar je ze hebt neergezet: boven is boven, rechts is rechts, precies zoals macOS het met zijn eigen toetsen doet. Met volledige toegang doet macOS het zelfs zelf: trek zo’n venster weg, en het heeft zijn oude grootte weer."
+      },
+      {
+       "title": "Van deur tot deur.",
+       "text": "Als alle apps tegelijk open zijn, is het Dock niet zo groot als anders, en de vensters richten zich ernaar. Nu kan ik ze een voor een bezoeken: openen, neerzetten, stoppen, volgende deur. Elk venster onthoudt zijn plek, en het Dock merkt er niets van."
+      },
+      {
+       "title": "Een pagina voor je beeldschermen.",
+       "text": "Die laat zien wat op welk beeldscherm open is. Klik op een app of sleep hem erheen, en zijn vensters verhuizen, zonder dozen en zonder busje. Een app kan ook een eigen beeldscherm hebben, en ⌃⌥⌘M brengt het voorste venster in één sprong naar het andere."
+      },
+      {
+       "title": "De bioscoop gaat vanzelf open.",
+       "text": "Een regel kan een pagina openen op het beeldscherm dat je net hebt aangesloten. Sluit de tv aan, en de browser staat er al te wachten. De popcorn blijft jouw taak."
+      },
+      {
+       "title": "Films weten de weg.",
+       "text": "Klik bij een film op de Mac op de knop voor volledig scherm, en hij speelt op het aangesloten beeldscherm. Daarna komt het venster vanzelf thuis en slaat het niet eens met de deur. Je zet het aan bij ‘Beeldschermen’. Hiervoor is volledige toegang nodig, en ik vertel niemand wat je kijkt."
+      },
+      {
+       "title": "Ik noem namen.",
+       "text": "Als vensters niet luisterden, telde ik ze alleen. Nu zeg ik van welke apps ze zijn. Dat is geen klikken, dat is boekhouden."
+      }
+     ]
+    },
+    "pl": {
+     "intro": "Dwa okna stały tam, gdzie nikt ich nie postawił, i mówiły, że to przez rozmiar. Takiej wymówki już nie przyjmuję.",
+     "points": [
+      {
+       "title": "Miejsce to miejsce.",
+       "text": "Niektóre okna nigdy nie zmieniają rozmiaru, na przykład okno Kalkulatora. Teraz i tak stają tam, gdzie je postawisz: góra to góra, prawa to prawa, dokładnie tak, jak robi to macOS swoimi klawiszami. Z pełnym dostępem macOS robi to nawet sam: odciągnij takie okno, a wróci do dawnego rozmiaru."
+      },
+      {
+       "title": "Od drzwi do drzwi.",
+       "text": "Kiedy wszystkie aplikacje są otwarte naraz, Dock nie ma swojego zwykłego rozmiaru, a okna ustawiają się według niego. Teraz mogę je odwiedzić po kolei: otworzyć, postawić na miejscu, zamknąć i do następnych drzwi. Każde okno zapamięta swoje miejsce, a Dock niczego nie zauważy."
+      },
+      {
+       "title": "Strona dla twoich ekranów.",
+       "text": "Pokazuje, co jest otwarte na którym ekranie. Kliknij aplikację albo przeciągnij ją, a jej okna się przeprowadzą, bez kartonów i bez ciężarówki. Aplikacja może też mieć własny ekran, a ⌃⌥⌘M przenosi przednie okno na drugi ekran jednym skokiem."
+      },
+      {
+       "title": "Kino otwiera się samo.",
+       "text": "Reguła potrafi otworzyć stronę na monitorze, który właśnie został podłączony. Podłącz telewizor, a przeglądarka już tam czeka. Popcorn nadal po twojej stronie."
+      },
+      {
+       "title": "Filmy znają drogę.",
+       "text": "Kliknij przycisk pełnego ekranu w filmie na Macu, a film pójdzie na podłączonym monitorze. Potem okno samo wróci do domu i nawet nie trzaśnie drzwiami. Włącza się to w sekcji „Ekrany”. Potrzebny jest do tego pełny dostęp, a co oglądasz, nikomu nie powiem."
+      },
+      {
+       "title": "Podaję nazwiska.",
+       "text": "Kiedy okna nie słuchały, tylko je liczyłem. Teraz mówię, do których aplikacji należą. To nie donosicielstwo, to księgowość."
+      }
+     ]
+    },
+    "cs": {
+     "intro": "Dvě okna stála tam, kam je nikdo nepostavil, a vymlouvala se na svou velikost. Takovou výmluvu už neberu.",
+     "points": [
+      {
+       "title": "Místo je místo.",
+       "text": "Některá okna nikdy nemění velikost, třeba okno Kalkulačky. Teď se přesto postaví tam, kam jste je dali: nahoře je nahoře, vpravo je vpravo, přesně jak to dělá macOS svými klávesami. S úplným přístupem to macOS udělá dokonce sám: odtáhněte takové okno a má zase svou původní velikost."
+      },
+      {
+       "title": "Od dveří ke dveřím.",
+       "text": "Když jsou otevřené všechny aplikace najednou, Dock není tak velký jako obvykle a okna se řídí podle něj. Teď je můžu navštívit jednu po druhé: otevřít, dát na místo, ukončit, další dveře. Každé okno si zapamatuje své místo a Dock si ničeho nevšimne."
+      },
+      {
+       "title": "Stránka pro vaše monitory.",
+       "text": "Ukazuje, co je na kterém monitoru otevřené. Klikněte na aplikaci nebo ji přetáhněte a její okna se přestěhují, bez krabic a bez dodávky. Aplikace může mít i vlastní monitor a ⌃⌥⌘M přenese okno vpředu na ten druhý jedním skokem."
+      },
+      {
+       "title": "Kino se otevře samo.",
+       "text": "Pravidlo umí otevřít stránku na monitoru, který jste právě připojili. Připojte televizi a prohlížeč už tam čeká. Popcorn je pořád na vás."
+      },
+      {
+       "title": "Filmy znají cestu.",
+       "text": "Klikněte u filmu na Macu na tlačítko celé obrazovky a film poběží na připojeném monitoru. Potom se okno samo vrátí domů a ani nepráskne dveřmi. Zapíná se to na stránce „Monitory“. Je k tomu potřeba úplný přístup, a na co se díváte, nikomu neřeknu."
+      },
+      {
+       "title": "Jmenuji konkrétně.",
+       "text": "Když okna neposlechla, jen jsem je počítal. Teď řeknu, kterým aplikacím patří. To není žalování, to je účetnictví."
+      }
+     ]
+    },
+    "sk": {
+     "intro": "Dve okná stáli tam, kam ich nikto nepostavil, a vyhovárali sa na svoju veľkosť. Takú výhovorku už neberiem.",
+     "points": [
+      {
+       "title": "Miesto je miesto.",
+       "text": "Niektoré okná nikdy nemenia veľkosť, napríklad okno Kalkulačky. Teraz sa aj tak postavia tam, kam ste ich dali: hore je hore, vpravo je vpravo, presne ako to robí macOS svojimi klávesmi. S úplným prístupom to macOS urobí dokonca sám: odtiahnite také okno a má zase svoju pôvodnú veľkosť."
+      },
+      {
+       "title": "Od dverí k dverám.",
+       "text": "Keď sú otvorené všetky apky naraz, Dock nie je taký veľký ako zvyčajne a okná sa riadia podľa neho. Teraz ich môžem navštíviť jednu po druhej: otvoriť, dať na miesto, ukončiť, ďalšie dvere. Každé okno si zapamätá svoje miesto a Dock si nič nevšimne."
+      },
+      {
+       "title": "Stránka pre vaše monitory.",
+       "text": "Ukazuje, čo je na ktorom monitore otvorené. Kliknite na apku alebo ju potiahnite a jej okná sa presťahujú, bez škatúľ a bez dodávky. Apka môže mať aj vlastný monitor a ⌃⌥⌘M prenesie okno vpredu na ten druhý jedným skokom."
+      },
+      {
+       "title": "Kino sa otvorí samo.",
+       "text": "Pravidlo vie otvoriť stránku na monitore, ktorý ste práve pripojili. Pripojte televízor a prehliadač tam už čaká. Pukance sú stále na vás."
+      },
+      {
+       "title": "Filmy poznajú cestu.",
+       "text": "Kliknite pri filme na Macu na tlačidlo celej obrazovky a film pobeží na pripojenom monitore. Potom sa okno samo vráti domov a ani netresne dverami. Zapína sa to na stránke „Monitory“. Treba na to úplný prístup, a čo pozeráte, nikomu nepoviem."
+      },
+      {
+       "title": "Menujem konkrétne.",
+       "text": "Keď okná neposlúchli, iba som ich počítal. Teraz poviem, ktorým apkám patria. To nie je žalovanie, to je účtovníctvo."
+      }
+     ]
+    },
+    "sl": {
+     "intro": "Dve okni sta stali tam, kamor ju ni nihče postavil, in trdili, da je kriva velikost. Takega izgovora ne sprejemam več.",
+     "points": [
+      {
+       "title": "Mesto je mesto.",
+       "text": "Nekatera okna nikoli ne spremenijo velikosti, na primer okno Računala. Zdaj se vseeno postavijo tja, kamor ste jih dali: zgoraj je zgoraj, desno je desno, natanko tako, kot to naredi macOS s svojimi tipkami. S polnim dostopom to naredi celo sam macOS: povlecite tako okno stran in spet ima prejšnjo velikost."
+      },
+      {
+       "title": "Od vrat do vrat.",
+       "text": "Ko so odprte vse aplikacije hkrati, Dock ni tako velik kot običajno, okna pa se ravnajo po njem. Zdaj jih lahko obiščem eno za drugo: odprem, postavim na mesto, zaprem, naslednja vrata. Vsako okno si zapomni svoje mesto, Dock pa ničesar ne opazi."
+      },
+      {
+       "title": "Stran za vaše zaslone.",
+       "text": "Pokaže, kaj je odprto na katerem zaslonu. Kliknite aplikacijo ali jo povlecite in njena okna se preselijo, brez škatel in brez kombija. Aplikacija ima lahko tudi svoj zaslon, ⌃⌥⌘M pa sprednje okno z enim skokom prenese na drugega."
+      },
+      {
+       "title": "Kino se odpre samo.",
+       "text": "Pravilo zna odpreti stran na zaslonu, ki ste ga pravkar priklopili. Priklopite televizor in brskalnik tam že čaka. Za kokice ste še vedno zadolženi vi."
+      },
+      {
+       "title": "Filmi poznajo pot.",
+       "text": "Pri filmu na Macu kliknite gumb za cel zaslon in film teče na priklopljenem zaslonu. Potem se okno samo vrne domov in niti vrat ne zaloputne. To vklopite na strani „Zasloni“. Za to je potreben poln dostop, kaj gledate, pa ne povem nikomur."
+      },
+      {
+       "title": "Povem po imenu.",
+       "text": "Ko okna niso ubogala, sem jih samo štel. Zdaj povem, katerim aplikacijam pripadajo. To ni tožarjenje, to je knjigovodstvo."
+      }
+     ]
+    },
+    "hr": {
+     "intro": "Dva su prozora stajala gdje ih nitko nije postavio i govorila da je kriva veličina. Takav izgovor više ne prihvaćam.",
+     "points": [
+      {
+       "title": "Mjesto je mjesto.",
+       "text": "Neki prozori nikad ne mijenjaju veličinu, na primjer prozor Kalkulatora. Sad svejedno stanu tamo gdje ste ih stavili: gore je gore, desno je desno, točno kako to radi macOS svojim tipkama. S potpunim pristupom to čak radi sam macOS: povucite takav prozor u stranu i opet ima svoju staru veličinu."
+      },
+      {
+       "title": "Od vrata do vrata.",
+       "text": "Kad su sve aplikacije otvorene odjednom, Dock nije velik kao inače, a prozori se ravnaju po njemu. Sad ih mogu obići jednu po jednu: otvoriti, staviti na mjesto, zatvoriti, sljedeća vrata. Svaki prozor pamti svoje mjesto, a Dock ništa ne primijeti."
+      },
+      {
+       "title": "Stranica za vaše zaslone.",
+       "text": "Pokazuje što je otvoreno na kojem zaslonu. Kliknite aplikaciju ili je povucite i njezini se prozori sele, bez kutija i bez kombija. Aplikacija može imati i svoj zaslon, a ⌃⌥⌘M prednji prozor jednim skokom prenosi na drugi."
+      },
+      {
+       "title": "Kino se otvara samo.",
+       "text": "Pravilo zna otvoriti stranicu na zaslonu koji ste upravo priključili. Priključite televizor i preglednik već čeka na njemu. Kokice su i dalje vaša briga."
+      },
+      {
+       "title": "Filmovi znaju put.",
+       "text": "Kliknite gumb za cijeli zaslon u filmu na Macu i film ide na priključenom zaslonu. Nakon toga prozor se sam vraća kući i ne zalupi ni vratima. To se uključuje na stranici „Zasloni“. Za to treba potpuni pristup, a što gledate, ne govorim nikome."
+      },
+      {
+       "title": "Govorim imena.",
+       "text": "Kad prozori nisu slušali, samo sam ih brojio. Sad kažem kojim aplikacijama pripadaju. To nije tužakanje, to je knjigovodstvo."
+      }
+     ]
+    },
+    "hu": {
+     "intro": "Két ablak ott állt, ahová senki sem tette, és a méretére fogta. Ezt a kifogást többé nem fogadom el.",
+     "points": [
+      {
+       "title": "A hely az hely.",
+       "text": "Egyes ablakok sosem változtatják a méretüket, például a Számológépé. Most mégis oda állnak, ahová tette őket: a fent az fent, a jobbra az jobbra, pontosan úgy, ahogy a macOS csinálja a saját billentyűivel. Teljes hozzáféréssel ezt maga a macOS végzi: húzzon arrébb egy ilyen ablakot, és újra a régi mérete lesz."
+      },
+      {
+       "title": "Ajtóról ajtóra.",
+       "text": "Ha minden app egyszerre van nyitva, a Dock nem akkora, mint máskor, és az ablakok hozzá igazodnak. Most sorban meglátogathatom őket: megnyitom, a helyére teszem, kilépek, jöhet a következő ajtó. Minden ablak megjegyzi a helyét, a Dock pedig semmit sem vesz észre."
+      },
+      {
+       "title": "Egy oldal a kijelzőinek.",
+       "text": "Megmutatja, mi van megnyitva melyik kijelzőn. Kattintson egy appra, vagy húzza át, és az ablakai átköltöznek, dobozok és teherautó nélkül. Egy appnak saját kijelzője is lehet, a ⌃⌥⌘M pedig egyetlen ugrással átviszi az elöl lévő ablakot a másikra."
+      },
+      {
+       "title": "A mozi magától nyit.",
+       "text": "Egy szabály meg tud nyitni egy oldalt az éppen csatlakoztatott kijelzőn. Csatlakoztassa a tévét, és a böngésző már ott vár. A popcorn továbbra is az Ön dolga."
+      },
+      {
+       "title": "A filmek ismerik az utat.",
+       "text": "Kattintson a Macen egy film teljes képernyő gombjára, és a film a csatlakoztatott kijelzőn megy tovább. Utána az ablak magától hazatér, és még az ajtót sem csapja be. A „Kijelzők” oldalon kapcsolható be. Ehhez teljes hozzáférés kell, és senkinek sem mondom el, mit néz."
+      },
+      {
+       "title": "Néven nevezem őket.",
+       "text": "Ha az ablakok nem fogadtak szót, eddig csak megszámoltam őket. Most megmondom, melyik apphoz tartoznak. Ez nem árulkodás, ez könyvelés."
+      }
+     ]
+    },
+    "ro": {
+     "intro": "Două ferestre stăteau unde nu le pusese nimeni și spuneau că e din cauza mărimii. Scuza asta nu o mai accept.",
+     "points": [
+      {
+       "title": "Un loc e un loc.",
+       "text": "Unele ferestre nu își schimbă niciodată mărimea, de exemplu cea a Calculatorului. Acum stau totuși unde le‑ați pus: sus înseamnă sus, dreapta înseamnă dreapta, exact cum face macOS cu tastele lui. Cu acces complet, macOS o face chiar el însuși: trageți o astfel de fereastră într‑o parte și revine la mărimea dinainte."
+      },
+      {
+       "title": "Din ușă în ușă.",
+       "text": "Când toate aplicațiile sunt deschise deodată, Dock nu are mărimea lui obișnuită, iar ferestrele se iau după el. Acum le pot vizita una după alta: deschid, pun la loc, închid, următoarea ușă. Fiecare fereastră își ține minte locul, iar Dock nu observă nimic."
+      },
+      {
+       "title": "O pagină pentru ecranele dumneavoastră.",
+       "text": "Arată ce este deschis pe fiecare ecran. Faceți clic pe o aplicație sau trageți‑o, iar ferestrele ei se mută, fără cutii și fără camion. O aplicație poate avea și un ecran al ei, iar ⌃⌥⌘M duce dintr‑un salt fereastra din față pe celălalt."
+      },
+      {
+       "title": "Cinematograful se deschide singur.",
+       "text": "O regulă poate deschide o pagină pe ecranul pe care tocmai l‑ați conectat. Conectați televizorul, iar browserul așteaptă deja acolo. Floricelele rămân în grija dumneavoastră."
+      },
+      {
+       "title": "Filmele știu drumul.",
+       "text": "Faceți clic pe butonul de ecran complet al unui film de pe Mac, iar filmul rulează pe ecranul conectat. După aceea, fereastra vine singură acasă și nici măcar nu trântește ușa. Se activează în „Ecrane”. Pentru asta e nevoie de acces complet, iar ce priviți nu spun nimănui."
+      },
+      {
+       "title": "Spun nume.",
+       "text": "Când ferestrele nu ascultau, doar le număram. Acum spun de la ce aplicații sunt. Nu e pâră, e contabilitate."
+      }
+     ]
+    },
+    "bg": {
+     "intro": "Два прозореца стояха там, където никой не ги беше сложил, и казваха, че било заради размера. Това извинение вече не го приемам.",
+     "points": [
+      {
+       "title": "Мястото си е място.",
+       "text": "Някои прозорци никога не променят размера си, например този на Калкулатор. Сега все пак застават там, където сте ги сложили: горе е горе, вдясно е вдясно, точно както го прави macOS със своите клавиши. С пълен достъп macOS го прави дори самата: дръпнете такъв прозорец настрани и той пак има предишния си размер."
+      },
+      {
+       "title": "От врата на врата.",
+       "text": "Когато всички приложения са отворени наведнъж, Dock не е голям както обикновено, а прозорците се водят по него. Сега мога да ги обиколя едно по едно: отварям, слагам на място, затварям, следващата врата. Всеки прозорец помни мястото си, а Dock нищо не забелязва."
+      },
+      {
+       "title": "Страница за вашите екрани.",
+       "text": "Тя показва какво на кой екран е отворено. Щракнете върху приложение или го плъзнете и прозорците му се местят, без кашони и без камион. Приложението може да има и свой екран, а ⌃⌥⌘M пренася предния прозорец на другия с един скок."
+      },
+      {
+       "title": "Киното отваря само.",
+       "text": "Правило може да отвори страница на екрана, който току-що сте свързали. Свържете телевизора и браузърът вече чака там. Пуканките все още са ваша грижа."
+      },
+      {
+       "title": "Филмите знаят пътя.",
+       "text": "Щракнете върху бутона за цял екран на филм на Mac и той тръгва на свързания екран. После прозорецът сам се прибира у дома и дори не тръшва вратата. Включва се в „Екрани“. За това е нужен пълен достъп, а какво гледате, не казвам на никого."
+      },
+      {
+       "title": "Назовавам по име.",
+       "text": "Когато прозорците не слушаха, само ги броях. Сега казвам на кои приложения са. Това не е издайничество, това е счетоводство."
+      }
+     ]
+    },
+    "el": {
+     "intro": "Δύο παράθυρα στέκονταν εκεί όπου δεν τα είχε βάλει κανείς και έλεγαν ότι έφταιγε το μέγεθός τους. Αυτή τη δικαιολογία δεν τη δέχομαι πια.",
+     "points": [
+      {
+       "title": "Η θέση είναι θέση.",
+       "text": "Μερικά παράθυρα δεν αλλάζουν ποτέ μέγεθος, για παράδειγμα της Αριθμομηχανής. Τώρα στέκονται παρ’ όλα αυτά εκεί όπου τα βάλατε: πάνω σημαίνει πάνω, δεξιά σημαίνει δεξιά, ακριβώς όπως το κάνει το macOS με τα δικά του πλήκτρα. Με πλήρη πρόσβαση το κάνει μάλιστα το ίδιο το macOS: τραβήξτε ένα τέτοιο παράθυρο στο πλάι και ξαναπαίρνει το παλιό του μέγεθος."
+      },
+      {
+       "title": "Από πόρτα σε πόρτα.",
+       "text": "Όταν όλες οι εφαρμογές είναι ανοιχτές μαζί, το Dock δεν έχει το συνηθισμένο του μέγεθος και τα παράθυρα το ακολουθούν. Τώρα μπορώ να τις επισκεφτώ μία μία: άνοιγμα, στη θέση του, τερματισμός, επόμενη πόρτα. Κάθε παράθυρο θυμάται τη θέση του και το Dock δεν παίρνει είδηση."
+      },
+      {
+       "title": "Μια σελίδα για τις οθόνες σας.",
+       "text": "Δείχνει τι είναι ανοιχτό σε ποια οθόνη. Κάντε κλικ σε μια εφαρμογή ή σύρετέ την και τα παράθυρά της μετακομίζουν, χωρίς κούτες και χωρίς φορτηγό. Μια εφαρμογή μπορεί να έχει και δική της οθόνη, και το ⌃⌥⌘M πηγαίνει το μπροστινό παράθυρο στην άλλη με ένα άλμα."
+      },
+      {
+       "title": "Το σινεμά ανοίγει μόνο του.",
+       "text": "Ένας κανόνας μπορεί να ανοίξει μια σελίδα στην οθόνη που μόλις συνδέσατε. Συνδέστε την τηλεόραση και το πρόγραμμα περιήγησης περιμένει ήδη εκεί. Το ποπ κορν παραμένει δική σας δουλειά."
+      },
+      {
+       "title": "Οι ταινίες ξέρουν τον δρόμο.",
+       "text": "Κάντε κλικ στο κουμπί πλήρους οθόνης μιας ταινίας στο Mac και η ταινία παίζει στη συνδεδεμένη οθόνη. Μετά το παράθυρο γυρίζει μόνο του σπίτι και δεν χτυπάει ούτε την πόρτα. Ενεργοποιείται στις «Οθόνες». Χρειάζεται πλήρης πρόσβαση, και δεν λέω σε κανέναν τι βλέπετε."
+      },
+      {
+       "title": "Λέω ονόματα.",
+       "text": "Όταν τα παράθυρα δεν υπάκουαν, απλώς τα μετρούσα. Τώρα λέω ποιων εφαρμογών είναι. Δεν είναι κάρφωμα, είναι λογιστική."
+      }
+     ]
+    },
+    "tr": {
+     "intro": "İki pencere kimsenin koymadığı yerde duruyor ve suçu boyutlarına atıyordu. Bu bahaneyi artık kabul etmiyorum.",
+     "points": [
+      {
+       "title": "Yer dediğin yerdir.",
+       "text": "Bazı pencereler boyutunu hiç değiştirmez, örneğin Hesap Makinesi’ninki. Artık yine de koyduğunuz yerde duruyorlar: üst üsttür, sağ sağdır, tam olarak macOS’in kendi tuşlarıyla yaptığı gibi. Tam erişimle bunu macOS’in kendisi yapar: böyle bir pencereyi kenara çekin, eski boyutuna döner."
+      },
+      {
+       "title": "Kapı kapı.",
+       "text": "Tüm uygulamalar aynı anda açıkken Dock her zamanki boyutunda olmaz, pencereler de ona göre durur. Artık onları sırayla ziyaret edebilirim: aç, yerine koy, kapat, sıradaki kapı. Her pencere yerini hatırlar, Dock ise hiçbir şey fark etmez."
+      },
+      {
+       "title": "Ekranlarınız için bir sayfa.",
+       "text": "Hangi ekranda neyin açık olduğunu gösterir. Bir uygulamaya tıklayın veya onu sürükleyin, pencereleri taşınır, kolisiz ve kamyonsuz. Bir uygulamanın kendi ekranı da olabilir, ⌃⌥⌘M ise öndeki pencereyi tek sıçrayışta diğerine götürür."
+      },
+      {
+       "title": "Sinema kendiliğinden açılır.",
+       "text": "Bir kural, az önce bağladığınız ekranda bir sayfa açabilir. Televizyonu bağlayın, tarayıcı orada çoktan bekliyor. Patlamış mısır hâlâ sizin işiniz."
+      },
+      {
+       "title": "Filmler yolu bilir.",
+       "text": "Mac’te bir filmin tam ekran düğmesine tıklayın, film bağlı ekranda oynar. Sonra pencere eve kendi döner ve kapıyı bile çarpmaz. Bunu “Ekranlar” bölümünden açabilirsiniz. Bunun için tam erişim gerekir, ne izlediğinizi de kimseye söylemem."
+      },
+      {
+       "title": "İsim veriyorum.",
+       "text": "Pencereler söz dinlemediğinde onları yalnızca sayıyordum. Artık hangi uygulamaların olduğunu söylüyorum. Bu ispiyonculuk değil, muhasebe."
+      }
+     ]
+    },
+    "sv": {
+     "intro": "Två fönster stod där ingen hade ställt dem och skyllde på sin storlek. Den ursäkten godtar jag inte längre.",
+     "points": [
+      {
+       "title": "En plats är en plats.",
+       "text": "Vissa fönster ändrar aldrig storlek, Kalkylatorns till exempel. Nu ställer de sig ändå där du har satt dem: uppe är uppe, höger är höger, precis som macOS gör med sina egna tangenter. Med full åtkomst gör macOS det till och med självt: dra undan ett sådant fönster, så har det sin gamla storlek igen."
+      },
+      {
+       "title": "Från dörr till dörr.",
+       "text": "När alla appar är öppna på en gång är Dock inte lika stort som vanligt, och fönstren rättar sig efter det. Nu kan jag besöka dem en efter en: öppna, ställa på plats, avsluta, nästa dörr. Varje fönster minns sin plats, och Dock märker ingenting."
+      },
+      {
+       "title": "En sida för dina skärmar.",
+       "text": "Den visar vad som är öppet på vilken skärm. Klicka på en app eller dra över den, så flyttar dess fönster, utan kartonger och utan flyttbil. En app kan också ha en egen skärm, och ⌃⌥⌘M tar det främre fönstret till den andra i ett enda hopp."
+      },
+      {
+       "title": "Bion öppnar av sig själv.",
+       "text": "En regel kan öppna en sida på skärmen du just har anslutit. Koppla in tv:n, så väntar webbläsaren redan där. Popcornen får du fortfarande stå för."
+      },
+      {
+       "title": "Filmerna hittar vägen.",
+       "text": "Klicka på helskärmsknappen för en film på Macen, så visas den på den anslutna skärmen. Sedan kommer fönstret hem av sig självt och smäller inte ens i dörren. Du slår på det under ”Skärmar”. Det kräver full åtkomst, och jag berättar inte för någon vad du tittar på."
+      },
+      {
+       "title": "Jag nämner namn.",
+       "text": "När fönster inte lydde räknade jag dem bara. Nu säger jag vilka appar de tillhör. Det är inte skvaller, det är bokföring."
+      }
+     ]
+    },
+    "da": {
+     "intro": "To vinduer stod, hvor ingen havde stillet dem, og gav deres størrelse skylden. Den undskyldning køber jeg ikke længere.",
+     "points": [
+      {
+       "title": "En plads er en plads.",
+       "text": "Nogle vinduer ændrer aldrig størrelse, Lommeregners for eksempel. Nu stiller de sig alligevel der, hvor du har sat dem: øverst er øverst, højre er højre, præcis som macOS gør det med sine egne taster. Med fuld adgang gør macOS det endda selv: Træk sådan et vindue væk, og det har sin gamle størrelse igen."
+      },
+      {
+       "title": "Fra dør til dør.",
+       "text": "Når alle apps er åbne på én gang, er Dock ikke så stort som ellers, og vinduerne retter sig efter det. Nu kan jeg besøge dem en efter en: åbne, sætte på plads, slutte, næste dør. Hvert vindue husker sin plads, og Dock opdager ingenting."
+      },
+      {
+       "title": "En side til dine skærme.",
+       "text": "Den viser, hvad der er åbent på hvilken skærm. Klik på en app, eller træk den over, så flytter dens vinduer, uden papkasser og uden flyttebil. En app kan også have sin egen skærm, og ⌃⌥⌘M tager det forreste vindue til den anden i ét spring."
+      },
+      {
+       "title": "Biografen åbner af sig selv.",
+       "text": "En regel kan åbne en side på den skærm, du lige har tilsluttet. Tilslut fjernsynet, så venter browseren der allerede. Popcornene står du stadig selv for."
+      },
+      {
+       "title": "Filmene kender vejen.",
+       "text": "Klik på knappen til fuld skærm i en film på din Mac, så vises den på den tilsluttede skærm. Bagefter kommer vinduet hjem af sig selv og smækker ikke engang med døren. Du slår det til under “Skærme”. Det kræver fuld adgang, og jeg fortæller ingen, hvad du ser."
+      },
+      {
+       "title": "Jeg nævner navne.",
+       "text": "Når vinduer ikke ville høre, talte jeg dem bare. Nu siger jeg, hvilke apps de tilhører. Det er ikke sladder, det er bogholderi."
+      }
+     ]
+    },
+    "nb": {
+     "intro": "To vinduer sto der ingen hadde satt dem, og skyldte på størrelsen. Den unnskyldningen godtar jeg ikke lenger.",
+     "points": [
+      {
+       "title": "En plass er en plass.",
+       "text": "Noen vinduer endrer aldri størrelse, Kalkulatorens for eksempel. Nå stiller de seg likevel der du har satt dem: øverst er øverst, høyre er høyre, akkurat slik macOS gjør det med sine egne taster. Med full tilgang gjør macOS det til og med selv: dra et slikt vindu unna, og det har sin gamle størrelse igjen."
+      },
+      {
+       "title": "Fra dør til dør.",
+       "text": "Når alle appene er åpne samtidig, er ikke Dock så stort som ellers, og vinduene retter seg etter det. Nå kan jeg besøke dem én etter én: åpne, sette på plass, avslutte, neste dør. Hvert vindu husker plassen sin, og Dock merker ingenting."
+      },
+      {
+       "title": "En side for skjermene dine.",
+       "text": "Den viser hva som er åpent på hvilken skjerm. Klikk på en app eller dra den over, så flytter vinduene, uten pappesker og uten flyttebil. En app kan også ha sin egen skjerm, og ⌃⌥⌘M tar det fremste vinduet til den andre i ett hopp."
+      },
+      {
+       "title": "Kinoen åpner av seg selv.",
+       "text": "En regel kan åpne en side på skjermen du nettopp koblet til. Koble til TV-en, så venter nettleseren der allerede. Popkornet må du fortsatt stå for selv."
+      },
+      {
+       "title": "Filmene finner veien.",
+       "text": "Klikk på fullskjermknappen i en film på Macen, så vises den på den tilkoblede skjermen. Etterpå kommer vinduet hjem av seg selv og smeller ikke engang med døren. Du slår det på under «Skjermer». Det krever full tilgang, og jeg forteller ingen hva du ser på."
+      },
+      {
+       "title": "Jeg nevner navn.",
+       "text": "Når vinduer ikke ville høre, telte jeg dem bare. Nå sier jeg hvilke apper de tilhører. Det er ikke sladring, det er bokføring."
+      }
+     ]
+    },
+    "fi": {
+     "intro": "Kaksi ikkunaa seisoi siellä, minne kukaan ei ollut niitä pannut, ja syytti kokoaan. Sitä tekosyytä en enää hyväksy.",
+     "points": [
+      {
+       "title": "Paikka on paikka.",
+       "text": "Jotkin ikkunat eivät koskaan muuta kokoaan, esimerkiksi Laskimen ikkuna. Nyt ne asettuvat silti sinne, minne ne panit: ylhäällä on ylhäällä ja oikealla on oikealla, aivan kuten macOS tekee omilla näppäimillään. Täydellä pääsyllä macOS tekee sen jopa itse: vedä tällainen ikkuna sivuun, ja sillä on taas vanha kokonsa."
+      },
+      {
+       "title": "Ovelta ovelle.",
+       "text": "Kun kaikki apit ovat auki yhtä aikaa, Dock ei ole tavallisen kokoinen, ja ikkunat asettuvat sen mukaan. Nyt voin käydä ne läpi yksi kerrallaan: avaa, laita paikalleen, lopeta, seuraava ovi. Jokainen ikkuna muistaa paikkansa, eikä Dock huomaa mitään."
+      },
+      {
+       "title": "Sivu näytöillesi.",
+       "text": "Se kertoo, mitä milläkin näytöllä on auki. Klikkaa appia tai vedä se yli, niin sen ikkunat muuttavat, ilman laatikoita ja ilman pakettiautoa. Apilla voi olla myös oma näyttö, ja ⌃⌥⌘M vie etummaisen ikkunan toiselle yhdellä loikalla."
+      },
+      {
+       "title": "Elokuvateatteri aukeaa itsestään.",
+       "text": "Sääntö voi avata sivun näytöllä, jonka juuri liitit. Liitä televisio, ja selain odottaa siellä jo. Popcornit ovat yhä sinun hommasi."
+      },
+      {
+       "title": "Elokuvat tuntevat tien.",
+       "text": "Klikkaa elokuvan koko näytön painiketta Macissa, ja elokuva pyörii liitetyllä näytöllä. Sen jälkeen ikkuna tulee itse kotiin eikä edes paiskaa ovea. Sen saa päälle kohdasta ”Näytöt”. Siihen tarvitaan täysi pääsy, enkä kerro kenellekään, mitä katsot."
+      },
+      {
+       "title": "Kerron nimet.",
+       "text": "Kun ikkunat eivät totelleet, minä vain laskin ne. Nyt kerron, minkä appien ne ovat. Se ei ole kantelemista vaan kirjanpitoa."
+      }
+     ]
+    },
+    "et": {
+     "intro": "Kaks akent seisid seal, kuhu keegi neid polnud pannud, ja ajasid süü oma suuruse kaela. Seda vabandust ma enam ei usu.",
+     "points": [
+      {
+       "title": "Koht on koht.",
+       "text": "Mõni aken ei muuda kunagi oma suurust, näiteks Kalkulaatori oma. Nüüd asetuvad need ikkagi sinna, kuhu te need panite: üleval on üleval ja paremal on paremal, täpselt nii, nagu macOS seda oma klahvidega teeb. Täieliku juurdepääsuga teeb macOS seda koguni ise: tõmmake selline aken kõrvale ja sellel on jälle vana suurus."
+      },
+      {
+       "title": "Uksest ukseni.",
+       "text": "Kui kõik rakendused on korraga avatud, pole Dock sama suur kui tavaliselt, ja aknad võtavad mõõtu selle järgi. Nüüd saan neid külastada üksteise järel: avan, panen kohale, sulgen, järgmine uks. Iga aken mäletab oma kohta ja Dock ei märka midagi."
+      },
+      {
+       "title": "Leht teie ekraanidele.",
+       "text": "See näitab, mis on millisel ekraanil avatud. Klõpsake rakendust või lohistage see üle ja selle aknad kolivad, ilma kastide ja kolimisautota. Rakendusel võib olla ka oma ekraan ning ⌃⌥⌘M viib esimese akna teisele ekraanile ühe hüppega."
+      },
+      {
+       "title": "Kino avaneb ise.",
+       "text": "Reegel oskab avada lehe ekraanil, mille te just ühendasite. Ühendage teler ja brauser juba ootab seal. Popkorn on endiselt teie mure."
+      },
+      {
+       "title": "Filmid teavad teed.",
+       "text": "Klõpsake Macis filmi täisekraaninuppu ja film jookseb ühendatud ekraanil. Pärast tuleb aken ise koju ega paugata isegi uksega. Selle saab sisse lülitada jaotises „Ekraanid“. Selleks on vaja täielikku juurdepääsu ja ma ei räägi kellelegi, mida te vaatate."
+      },
+      {
+       "title": "Ütlen nimed.",
+       "text": "Kui aknad sõna ei kuulanud, siis ma ainult lugesin neid. Nüüd ütlen, milliste rakenduste omad need on. See pole kaebamine, see on raamatupidamine."
+      }
+     ]
+    },
+    "lv": {
+     "intro": "Divi logi stāvēja tur, kur neviens tos nebija licis, un vainoja savu izmēru. Šo attaisnojumu es vairs nepieņemu.",
+     "points": [
+      {
+       "title": "Vieta ir vieta.",
+       "text": "Daži logi nekad nemaina izmēru, piemēram, Kalkulatora logs. Tagad tie tik un tā nostājas tur, kur tos nolikāt: augšā ir augšā, pa labi ir pa labi, tieši tā, kā macOS to dara ar saviem taustiņiem. Ar pilnu piekļuvi macOS to izdara pat pats: pavelciet šādu logu malā, un tam atkal ir agrākais izmērs."
+      },
+      {
+       "title": "No durvīm līdz durvīm.",
+       "text": "Kad visas lietotnes ir atvērtas reizē, Dock nav tik liels kā parasti, un logi pielāgojas tam. Tagad varu tās apmeklēt citu pēc citas: atveru, nolieku vietā, aizveru, nākamās durvis. Katrs logs atceras savu vietu, un Dock neko nepamana."
+      },
+      {
+       "title": "Lapa jūsu displejiem.",
+       "text": "Tā rāda, kas kurā displejā ir atvērts. Noklikšķiniet uz lietotnes vai pārvelciet to, un tās logi pārvācas, bez kastēm un bez furgona. Lietotnei var būt arī savs displejs, un ⌃⌥⌘M ar vienu lēcienu aizved priekšējo logu uz otru."
+      },
+      {
+       "title": "Kino atveras pats.",
+       "text": "Noteikums var atvērt lapu displejā, kuru tikko pievienojāt. Pievienojiet televizoru, un pārlūks tur jau gaida. Popkorns joprojām ir jūsu ziņā."
+      },
+      {
+       "title": "Filmas zina ceļu.",
+       "text": "Noklikšķiniet uz filmas pilnekrāna pogas Mac displejā, un filma rādās pievienotajā displejā. Pēc tam logs pats atgriežas mājās un pat neaizcērt durvis. To ieslēdz sadaļā “Displeji”. Tam vajadzīga pilna piekļuve, un es nevienam nestāstu, ko skatāties."
+      },
+      {
+       "title": "Es saucu vārdus.",
+       "text": "Kad logi neklausīja, es tos tikai skaitīju. Tagad saku, kurām lietotnēm tie pieder. Tā nav sūdzēšanās, tā ir grāmatvedība."
+      }
+     ]
+    },
+    "lt": {
+     "intro": "Du langai stovėjo ten, kur jų niekas nestatė, ir kaltino savo dydį. Tokio pasiteisinimo daugiau nepriimu.",
+     "points": [
+      {
+       "title": "Vieta yra vieta.",
+       "text": "Kai kurie langai niekada nekeičia dydžio, pavyzdžiui, Skaičiuotuvo. Dabar jie vis tiek atsistoja ten, kur juos pastatėte: viršus yra viršus, dešinė yra dešinė, tiksliai taip, kaip tai daro „macOS“ savo klavišais. Turint visišką prieigą, „macOS“ tai padaro net pati: patraukite tokį langą į šalį, ir jis vėl bus ankstesnio dydžio."
+      },
+      {
+       "title": "Nuo durų prie durų.",
+       "text": "Kai visos programos atvertos vienu metu, „Dock“ nėra tokio dydžio kaip įprastai, o langai taikosi prie jo. Dabar galiu jas aplankyti vieną po kitos: atverti, pastatyti į vietą, uždaryti, kitos durys. Kiekvienas langas įsimena savo vietą, o „Dock“ nieko nepastebi."
+      },
+      {
+       "title": "Puslapis jūsų ekranams.",
+       "text": "Jis rodo, kas kuriame ekrane atverta. Spustelėkite programą arba ją nuvilkite, ir jos langai persikrausto, be dėžių ir be furgono. Programa gali turėti ir savo ekraną, o ⌃⌥⌘M vienu šuoliu nuneša priekinį langą į kitą."
+      },
+      {
+       "title": "Kinas atsidaro pats.",
+       "text": "Taisyklė gali atverti puslapį ekrane, kurį ką tik prijungėte. Prijunkite televizorių, ir naršyklė ten jau laukia. Kukurūzai vis dar jūsų rūpestis."
+      },
+      {
+       "title": "Filmai žino kelią.",
+       "text": "Spustelėkite filmo viso ekrano mygtuką „Mac“, ir filmas rodomas prijungtame ekrane. Po to langas pats grįžta namo ir net durimis netrenkia. Tai įjungiama skiltyje „Ekranai“. Tam reikia visiškos prieigos, o ką žiūrite, niekam nesakau."
+      },
+      {
+       "title": "Sakau vardus.",
+       "text": "Kai langai neklausė, aš juos tik skaičiavau. Dabar pasakau, kurių programų jie yra. Tai ne skundimas, tai buhalterija."
+      }
+     ]
+    },
+    "ca": {
+     "intro": "Dues finestres eren on ningú no les havia posat i deien que era per la mida. Aquesta excusa ja no me l’empasso.",
+     "points": [
+      {
+       "title": "Un lloc és un lloc.",
+       "text": "Algunes finestres no canvien mai de mida, la de la Calculadora, per exemple. Ara es posen igualment on els has dit: a dalt és a dalt i a la dreta és a la dreta, exactament com ho fa el macOS amb les seves tecles. Amb l’accés complet, ho fa fins i tot el mateix macOS: aparta una d’aquestes finestres, i torna a tenir la mida d’abans."
+      },
+      {
+       "title": "De porta en porta.",
+       "text": "Amb totes les apps obertes alhora, el Dock no té la mida de sempre, i les finestres es guien per ell. Ara les puc visitar una darrere l’altra: obrir, posar al seu lloc, tancar, porta següent. Cada finestra recorda el seu lloc, i el Dock no se n’adona."
+      },
+      {
+       "title": "Una pàgina per a les teves pantalles.",
+       "text": "Mostra què hi ha obert a cada pantalla. Fes clic en una app o arrossega‑la, i les seves finestres es muden, sense caixes ni furgoneta. Una app també pot tenir una pantalla pròpia, i ⌃⌥⌘M porta d’un salt la finestra del davant a l’altra."
+      },
+      {
+       "title": "El cinema obre sol.",
+       "text": "Una regla pot obrir una pàgina a la pantalla que acabes de connectar. Endolla la tele, i el navegador ja hi és esperant. Les crispetes encara són cosa teva."
+      },
+      {
+       "title": "Les pel·lícules saben el camí.",
+       "text": "Fes clic al botó de pantalla completa d’una pel·lícula al Mac, i es veurà a la pantalla connectada. Després, la finestra torna sola a casa i ni tan sols fa un cop de porta. S’activa a «Pantalles». Per a això cal l’accés complet, i no dic a ningú què mires."
+      },
+      {
+       "title": "Dic noms.",
+       "text": "Quan les finestres no feien cas, només les comptava. Ara dic de quines apps són. Això no és xivar‑se, és portar els comptes."
+      }
+     ]
+    },
+    "ja": {
+     "intro": "2つのウインドウが誰も置いていない場所に立っていて、サイズのせいだと言い張っていました。その言い訳はもう通しません。",
+     "points": [
+      {
+       "title": "場所は場所です。",
+       "text": "計算機のように、サイズを決して変えないウインドウがあります。そんなウインドウも、これからは決めた場所に立ちます。上と言えば上、右と言えば右。macOSが自分のキーで置く場所とぴったり同じです。フルアクセスがあれば、macOSが自分で並べてくれます。そのウインドウを引き離すと、元のサイズに戻ります。"
+      },
+      {
+       "title": "一軒ずつ回ります。",
+       "text": "すべてのアプリを同時に開くと、Dockはいつもの大きさではなくなり、ウインドウもそれに合わせて並んでしまいます。これからは1つずつ訪ねることができます。開いて、置いて、終了して、次のお宅へ。どのウインドウも自分の場所を覚え、Dockは何も気づきません。"
+      },
+      {
+       "title": "ディスプレイのためのページ。",
+       "text": "どのディスプレイで何が開いているかを表示します。アプリをクリックするかドラッグすると、ウインドウは引っ越します。段ボールもトラックもいりません。アプリに専用のディスプレイを決めることもできますし、⌃⌥⌘Mを押せば、手前のウインドウがひと跳びでもう一方へ移ります。"
+      },
+      {
+       "title": "映画館が自動で開きます。",
+       "text": "接続したばかりのディスプレイで、ルールがページを開けるようになりました。テレビをつなぐと、ブラウザがもう待っています。ポップコーンの担当は引き続きあなたです。"
+      },
+      {
+       "title": "映画は道を知っています。",
+       "text": "Macで映画のフルスクリーンボタンを押すと、接続したディスプレイで上映されます。終わるとウインドウは自分で家に帰り、ドアをバタンと閉めることもありません。「ディスプレイ」でオンにできます。これにはフルアクセスが必要です。何を見ているかは誰にも言いません。"
+      },
+      {
+       "title": "名前を挙げます。",
+       "text": "これまでは、言うことを聞かないウインドウの数を数えるだけでした。今はどのアプリのものかをお伝えします。告げ口ではなく、帳簿です。"
+      }
+     ]
+    },
+    "ko": {
+     "intro": "윈도우 두 개가 아무도 두지 않은 곳에 서서 크기 탓을 했습니다. 이제 그런 핑계는 받아 주지 않습니다.",
+     "points": [
+      {
+       "title": "자리는 자리입니다.",
+       "text": "계산기처럼 크기를 절대 바꾸지 않는 윈도우가 있습니다. 이제는 그런 윈도우도 정해 준 자리에 섭니다. 위는 위, 오른쪽은 오른쪽. macOS가 자기 키로 놓는 자리와 똑같습니다. 전체 접근 권한이 있으면 macOS가 직접 해 줍니다. 그런 윈도우를 끌어내면 예전 크기로 돌아옵니다."
+      },
+      {
+       "title": "집집마다 들릅니다.",
+       "text": "모든 앱을 한꺼번에 열면 Dock이 평소 크기가 아니고, 윈도우도 거기에 맞춰 섭니다. 이제는 하나씩 찾아갈 수 있습니다. 열고, 제자리에 놓고, 종료하고, 다음 집으로. 윈도우마다 자기 자리를 기억하고, Dock은 아무것도 눈치채지 못합니다."
+      },
+      {
+       "title": "디스플레이를 위한 페이지.",
+       "text": "어느 디스플레이에 무엇이 열려 있는지 보여 줍니다. 앱을 클릭하거나 끌어다 놓으면 윈도우가 이사합니다. 상자도 트럭도 필요 없습니다. 앱마다 전용 디스플레이를 정할 수도 있고, ⌃⌥⌘M을 누르면 맨 앞 윈도우가 다른 디스플레이로 한 번에 건너갑니다."
+      },
+      {
+       "title": "영화관이 저절로 문을 엽니다.",
+       "text": "방금 연결한 디스플레이에서 규칙이 페이지를 열 수 있습니다. TV를 연결하면 브라우저가 벌써 기다리고 있습니다. 팝콘은 여전히 직접 준비하셔야 합니다."
+      },
+      {
+       "title": "영화는 길을 압니다.",
+       "text": "Mac에서 영화의 전체 화면 버튼을 누르면 연결된 디스플레이에서 상영됩니다. 끝나면 윈도우가 알아서 집에 돌아오고, 문도 쾅 닫지 않습니다. ‘디스플레이’에서 켤 수 있습니다. 전체 접근 권한이 필요하며, 무엇을 보는지는 아무에게도 말하지 않습니다."
+      },
+      {
+       "title": "이름을 말합니다.",
+       "text": "윈도우가 말을 듣지 않으면 지금까지는 개수만 셌습니다. 이제는 어느 앱의 윈도우인지 말합니다. 고자질이 아니라 장부 정리입니다."
+      }
+     ]
+    },
+    "zh-Hans": {
+     "intro": "有两个窗口站在没人让它们站的地方，还说是因为自己的大小。这种借口我不再接受了。",
+     "points": [
+      {
+       "title": "位置就是位置。",
+       "text": "有些窗口从不改变大小，比如计算器的窗口。现在它们照样会站到你指定的地方：上面就是上面，右边就是右边，和 macOS 用自己的按键摆放的位置一模一样。有了完全访问，macOS 甚至会亲自来做：把这样的窗口拖开，它就恢复原来的大小。"
+      },
+      {
+       "title": "挨家挨户。",
+       "text": "所有 App 同时打开时，程序坞不是平时的大小，窗口也就跟着它站。现在我可以一个接一个地拜访：打开，放好，关闭，下一家。每个窗口都记得自己的位置，程序坞什么也没察觉。"
+      },
+      {
+       "title": "给显示器的页面。",
+       "text": "它显示每台显示器上打开了什么。点按某个 App 或将它拖过去，它的窗口就搬家了，不用纸箱，也不用货车。App 也可以有自己的显示器，而 ⌃⌥⌘M 会让最前面的窗口一步跳到另一台显示器。"
+      },
+      {
+       "title": "电影院自己开门。",
+       "text": "规则可以在你刚刚连接的显示器上打开页面。接上电视，浏览器已经在那里等着了。爆米花还是归你管。"
+      },
+      {
+       "title": "电影认得路。",
+       "text": "在 Mac 上点按电影的全屏幕按钮，电影就会在连接的显示器上播放。看完后，窗口自己回家，连门都不会摔。在“显示器”中打开。这需要完全访问，而你看了什么，我不会告诉任何人。"
+      },
+      {
+       "title": "我会点名。",
+       "text": "以前窗口不听话时，我只数一数有几个。现在我会说出它们属于哪些 App。这不是打小报告，这是记账。"
+      }
+     ]
+    },
+    "zh-Hant": {
+     "intro": "有兩個視窗站在沒人要它們站的地方，還說是因為自己的大小。這種藉口我不再接受了。",
+     "points": [
+      {
+       "title": "位置就是位置。",
+       "text": "有些視窗從不改變大小，例如計算機的視窗。現在它們照樣會站到你指定的地方：上面就是上面，右邊就是右邊，和 macOS 用自己的按鍵擺放的位置一模一樣。有了完整取用權限，macOS 甚至會親自來做：把這樣的視窗拖開，它就恢復原來的大小。"
+      },
+      {
+       "title": "挨家挨戶。",
+       "text": "所有 App 同時打開時，Dock 不是平常的大小，視窗也就跟著它站。現在我可以一個接一個地拜訪：打開，放好，結束，下一家。每個視窗都記得自己的位置，Dock 什麼也沒察覺。"
+      },
+      {
+       "title": "給顯示器的頁面。",
+       "text": "它顯示每台顯示器上打開了什麼。按一下某個 App 或將它拖過去，它的視窗就搬家了，不用紙箱，也不用貨車。App 也可以有自己的顯示器，而 ⌃⌥⌘M 會讓最前面的視窗一步跳到另一台顯示器。"
+      },
+      {
+       "title": "電影院自己開門。",
+       "text": "規則可以在你剛剛連接的顯示器上打開頁面。接上電視，瀏覽器已經在那裡等著了。爆米花還是歸你管。"
+      },
+      {
+       "title": "電影認得路。",
+       "text": "在 Mac 上按一下電影的全螢幕按鈕，電影就會在連接的顯示器上播放。看完後，視窗自己回家，連門都不會甩。在「顯示器」中開啟。這需要完整取用權限，而你看了什麼，我不會告訴任何人。"
+      },
+      {
+       "title": "我會點名。",
+       "text": "以前視窗不聽話時，我只數一數有幾個。現在我會說出它們屬於哪些 App。這不是打小報告，這是記帳。"
+      }
+     ]
+    },
+    "vi": {
+     "intro": "Hai cửa sổ đứng ở chỗ chẳng ai bảo chúng đứng và đổ lỗi cho kích thước của mình. Tôi không chấp nhận lý do đó nữa.",
+     "points": [
+      {
+       "title": "Chỗ nào ra chỗ đó.",
+       "text": "Một số cửa sổ không bao giờ đổi kích thước, ví dụ cửa sổ của Máy tính. Giờ đây chúng vẫn đứng đúng nơi bạn đặt: trên là trên, phải là phải, y như macOS làm bằng các phím của chính nó. Với toàn quyền truy cập, chính macOS còn tự làm việc đó: kéo một cửa sổ như vậy ra, và nó trở lại kích thước cũ."
+      },
+      {
+       "title": "Đi từng nhà.",
+       "text": "Khi mọi ứng dụng cùng mở một lúc, Dock không còn kích thước như thường ngày, và các cửa sổ cứ thế mà theo. Giờ tôi có thể ghé từng ứng dụng một: mở, đặt vào chỗ, thoát, sang nhà kế tiếp. Mỗi cửa sổ nhớ chỗ của mình, còn Dock chẳng hay biết gì."
+      },
+      {
+       "title": "Một trang cho các màn hình của bạn.",
+       "text": "Trang này cho thấy màn hình nào đang mở gì. Bấm vào một ứng dụng hoặc kéo nó sang, và các cửa sổ của nó dọn nhà, không cần thùng giấy, không cần xe tải. Một ứng dụng cũng có thể có màn hình riêng, còn ⌃⌥⌘M đưa cửa sổ phía trước sang màn hình kia chỉ bằng một cú nhảy."
+      },
+      {
+       "title": "Rạp phim tự mở cửa.",
+       "text": "Một quy tắc có thể mở một trang trên màn hình bạn vừa kết nối. Cắm tivi vào, và trình duyệt đã chờ sẵn ở đó. Bỏng ngô thì vẫn là việc của bạn."
+      },
+      {
+       "title": "Phim biết đường đi.",
+       "text": "Bấm nút toàn màn hình của một bộ phim trên máy Mac, và phim chạy trên màn hình được kết nối. Sau đó cửa sổ tự về nhà và còn chẳng đóng sầm cửa. Bật trong mục “Màn hình”. Việc này cần toàn quyền truy cập, và tôi không kể với ai bạn xem gì."
+      },
+      {
+       "title": "Tôi gọi đích danh.",
+       "text": "Khi các cửa sổ không nghe lời, trước đây tôi chỉ đếm chúng. Giờ tôi nói chúng thuộc ứng dụng nào. Đó không phải là mách lẻo, đó là sổ sách."
+      }
+     ]
+    },
+    "th": {
+     "intro": "หน้าต่างสองบานยืนอยู่ในที่ที่ไม่มีใครสั่ง แล้วอ้างว่าเป็นเพราะขนาดของตัวเอง ข้ออ้างนี้ใช้ไม่ได้อีกแล้ว",
+     "points": [
+      {
+       "title": "ที่ก็คือที่",
+       "text": "หน้าต่างบางบานไม่เคยเปลี่ยนขนาด เช่น หน้าต่างของเครื่องคิดเลข ตอนนี้ก็ยังไปยืนในที่ที่คุณกำหนดอยู่ดี บนก็คือบน ขวาก็คือขวา ตรงกับที่ macOS วางด้วยปุ่มของตัวเองทุกประการ เมื่อมีสิทธิ์เข้าถึงเต็มรูปแบบ macOS จะทำให้เองด้วยซ้ำ ลากหน้าต่างแบบนั้นออก แล้วมันก็กลับเป็นขนาดเดิม"
+      },
+      {
+       "title": "ไปทีละบ้าน",
+       "text": "เมื่อเปิดทุกแอปพร้อมกัน Dock จะไม่ได้มีขนาดเท่าปกติ และหน้าต่างก็วางตามนั้น ตอนนี้ไปเยี่ยมทีละแอปได้แล้ว เปิด วางให้เข้าที่ ออกจากแอป แล้วไปบ้านถัดไป ทุกหน้าต่างจำที่ของตัวเองได้ ส่วน Dock ไม่รู้เรื่องเลย"
+      },
+      {
+       "title": "หน้าสำหรับจอภาพของคุณ",
+       "text": "หน้านี้แสดงว่าจอภาพใดเปิดอะไรอยู่ คลิกแอปหรือลากข้ามไป แล้วหน้าต่างของแอปก็ย้ายบ้าน ไม่ต้องใช้กล่องและไม่ต้องใช้รถขนของ แอปจะมีจอภาพของตัวเองก็ได้ ส่วน ⌃⌥⌘M พาหน้าต่างด้านหน้าไปอีกจอในก้าวเดียว"
+      },
+      {
+       "title": "โรงหนังเปิดเอง",
+       "text": "กฎสามารถเปิดหน้าเว็บบนจอภาพที่คุณเพิ่งต่อได้ ต่อทีวี แล้วเบราว์เซอร์ก็รออยู่ที่นั่นแล้ว ส่วนป๊อปคอร์นยังเป็นหน้าที่ของคุณ"
+      },
+      {
+       "title": "หนังรู้ทาง",
+       "text": "คลิกปุ่มเต็มหน้าจอของหนังบน Mac แล้วหนังจะเล่นบนจอภาพที่ต่ออยู่ หลังจากนั้นหน้าต่างจะกลับบ้านเอง และไม่กระแทกประตูด้วยซ้ำ เปิดได้ใน “จอภาพ” ต้องมีสิทธิ์เข้าถึงเต็มรูปแบบ และจะไม่บอกใครว่าคุณดูอะไร"
+      },
+      {
+       "title": "บอกชื่อกันไปเลย",
+       "text": "เมื่อหน้าต่างไม่ยอมไป เมื่อก่อนทำได้แค่นับจำนวน ตอนนี้บอกได้ว่าเป็นของแอปไหน นี่ไม่ใช่การฟ้อง แต่เป็นการทำบัญชี"
+      }
+     ]
+    },
+    "id": {
+     "intro": "Dua jendela berdiri di tempat yang tidak ditentukan siapa pun dan menyalahkan ukurannya. Alasan itu tidak saya terima lagi.",
+     "points": [
+      {
+       "title": "Tempat adalah tempat.",
+       "text": "Beberapa jendela tidak pernah mengubah ukurannya, misalnya jendela Kalkulator. Sekarang jendela itu tetap berdiri di tempat yang Anda tentukan: atas ya atas, kanan ya kanan, persis seperti yang dilakukan macOS dengan tombolnya sendiri. Dengan akses penuh, macOS bahkan melakukannya sendiri: tarik jendela seperti itu, dan ukurannya kembali seperti semula."
+      },
+      {
+       "title": "Dari pintu ke pintu.",
+       "text": "Saat semua app terbuka sekaligus, Dock tidak seukuran biasanya, dan jendela mengikuti ukurannya. Sekarang saya bisa mengunjungi app satu per satu: buka, taruh di tempatnya, tutup, pintu berikutnya. Setiap jendela mengingat tempatnya, dan Dock tidak menyadari apa pun."
+      },
+      {
+       "title": "Halaman untuk layar Anda.",
+       "text": "Halaman ini menunjukkan apa yang terbuka di layar mana. Klik app atau seret ke sana, dan jendelanya pindah rumah, tanpa kardus dan tanpa truk. App juga bisa punya layar sendiri, dan ⌃⌥⌘M membawa jendela terdepan ke layar lain dalam sekali lompat."
+      },
+      {
+       "title": "Bioskop buka sendiri.",
+       "text": "Aturan dapat membuka halaman di layar yang baru saja Anda hubungkan. Sambungkan TV, dan browser sudah menunggu di sana. Popcorn tetap urusan Anda."
+      },
+      {
+       "title": "Film tahu jalannya.",
+       "text": "Klik tombol layar penuh sebuah film di Mac, dan film diputar di layar yang terhubung. Setelah itu jendelanya pulang sendiri dan bahkan tidak membanting pintu. Nyalakan di “Layar”. Ini memerlukan akses penuh, dan saya tidak memberi tahu siapa pun apa yang Anda tonton."
+      },
+      {
+       "title": "Saya sebut nama.",
+       "text": "Saat jendela tidak menurut, dulu saya hanya menghitungnya. Sekarang saya sebutkan milik app mana. Itu bukan mengadu, itu pembukuan."
+      }
+     ]
+    },
+    "ms": {
+     "intro": "Dua tetingkap berdiri di tempat yang tiada sesiapa suruh dan menyalahkan saiznya. Alasan itu saya tidak terima lagi.",
+     "points": [
+      {
+       "title": "Tempat ialah tempat.",
+       "text": "Sesetengah tetingkap tidak pernah menukar saiznya, contohnya tetingkap Kalkulator. Kini tetingkap itu tetap berdiri di tempat yang anda tetapkan: atas ialah atas, kanan ialah kanan, tepat seperti yang dilakukan macOS dengan kekuncinya sendiri. Dengan akses penuh, macOS sendiri yang melakukannya: tarik tetingkap seperti itu, dan saiznya kembali seperti dahulu."
+      },
+      {
+       "title": "Dari pintu ke pintu.",
+       "text": "Apabila semua app terbuka serentak, Dock tidak sebesar biasa, dan tetingkap mengikut saiznya. Kini saya boleh melawat app satu demi satu: buka, letak di tempatnya, tutup, pintu seterusnya. Setiap tetingkap mengingati tempatnya, dan Dock tidak perasan apa-apa."
+      },
+      {
+       "title": "Halaman untuk paparan anda.",
+       "text": "Halaman ini menunjukkan apa yang terbuka pada paparan mana. Klik app atau seretnya ke sana, dan tetingkapnya berpindah rumah, tanpa kotak dan tanpa lori. App juga boleh mempunyai paparan sendiri, dan ⌃⌥⌘M membawa tetingkap hadapan ke paparan lain dengan sekali lompat."
+      },
+      {
+       "title": "Pawagam buka sendiri.",
+       "text": "Peraturan boleh membuka halaman pada paparan yang baru anda sambungkan. Sambungkan TV, dan pelayar sudah menunggu di sana. Bertih jagung masih urusan anda."
+      },
+      {
+       "title": "Filem tahu jalannya.",
+       "text": "Klik butang skrin penuh filem pada Mac, dan filem dimainkan pada paparan yang disambungkan. Selepas itu tetingkapnya balik sendiri dan tidak pun menghempas pintu. Hidupkan dalam “Paparan”. Ini memerlukan akses penuh, dan saya tidak memberitahu sesiapa apa yang anda tonton."
+      },
+      {
+       "title": "Saya sebut nama.",
+       "text": "Apabila tetingkap tidak menurut, dahulu saya hanya mengiranya. Kini saya beritahu app mana pemiliknya. Itu bukan mengadu, itu simpan kira."
+      }
+     ]
+    },
+    "hi": {
+     "intro": "दो विंडो वहाँ खड़ी थीं जहाँ किसी ने उन्हें नहीं रखा था, और दोष अपने आकार को दे रही थीं। अब यह बहाना नहीं चलेगा।",
+     "points": [
+      {
+       "title": "जगह तो जगह है।",
+       "text": "कुछ विंडो अपना आकार कभी नहीं बदलतीं, जैसे कैल्क्युलेटर की। अब वे फिर भी वहीं लगती हैं जहाँ आपने रखा: ऊपर मतलब ऊपर, दाएँ मतलब दाएँ, ठीक वैसे ही जैसे macOS अपनी कुंजियों से करता है। पूरी ऐक्सेस हो तो यह काम macOS ख़ुद करता है: ऐसी विंडो को खींचकर हटाएँ, और उसका पुराना आकार लौट आता है।"
+      },
+      {
+       "title": "घर-घर जाकर।",
+       "text": "जब सारे ऐप्स एक साथ खुले हों, तो Dock रोज़ जितना बड़ा नहीं रहता, और विंडो उसी के हिसाब से लगती हैं। अब मैं एक-एक करके सबके यहाँ जा सकता हूँ: खोलो, जगह पर रखो, बंद करो, अगला घर। हर विंडो अपनी जगह याद रखती है, और Dock को पता भी नहीं चलता।"
+      },
+      {
+       "title": "आपके डिस्प्ले के लिए एक पेज।",
+       "text": "यह दिखाता है कि किस डिस्प्ले पर क्या खुला है। ऐप पर क्लिक करें या उसे खींचकर ले जाएँ, और उसकी विंडो घर बदल लेती हैं, बिना डिब्बों और बिना ट्रक के। ऐप का अपना डिस्प्ले भी हो सकता है, और ⌃⌥⌘M सामने वाली विंडो को एक ही छलाँग में दूसरे डिस्प्ले पर पहुँचा देता है।"
+      },
+      {
+       "title": "सिनेमा ख़ुद खुलता है।",
+       "text": "नियम उस डिस्प्ले पर पेज खोल सकता है जिसे आपने अभी जोड़ा है। टीवी जोड़ें, और ब्राउज़र वहाँ पहले से इंतज़ार कर रहा है। पॉपकॉर्न अब भी आपके ज़िम्मे है।"
+      },
+      {
+       "title": "फ़िल्में रास्ता जानती हैं।",
+       "text": "Mac पर फ़िल्म के फ़ुल-स्क्रीन बटन पर क्लिक करें, और फ़िल्म जुड़े हुए डिस्प्ले पर चलती है। उसके बाद विंडो ख़ुद घर लौट आती है और दरवाज़ा तक नहीं पटकती। इसे “डिस्प्ले” में चालू करें। इसके लिए पूरी ऐक्सेस चाहिए, और आप क्या देखते हैं, यह मैं किसी को नहीं बताता।"
+      },
+      {
+       "title": "मैं नाम बताता हूँ।",
+       "text": "जब विंडो नहीं मानती थीं, तो मैं बस उन्हें गिनता था। अब बताता हूँ कि वे किन ऐप्स की हैं। यह चुग़ली नहीं, हिसाब-किताब है।"
+      }
+     ]
+    },
+    "ar": {
+     "intro": "وقفت نافذتان حيث لم يضعهما أحد، وقالتا إن السبب هو حجمهما. لم أعد أقبل هذا العذر.",
+     "points": [
+      {
+       "title": "المكان هو المكان.",
+       "text": "بعض النوافذ لا تغيّر حجمها أبدًا، نافذة الحاسبة مثلًا. الآن تقف مع ذلك حيث وضعتها: الأعلى هو الأعلى واليمين هو اليمين، تمامًا كما يفعل macOS بمفاتيحه. ومع الوصول الكامل يفعل macOS ذلك بنفسه: اسحب نافذة كهذه بعيدًا، فتستعيد حجمها السابق."
+      },
+      {
+       "title": "من باب إلى باب.",
+       "text": "حين تكون كل التطبيقات مفتوحة معًا، لا يكون Dock بحجمه المعتاد، والنوافذ تقف بحسبه. الآن يمكنني زيارتها واحدًا تلو الآخر: أفتح، وأضع في المكان، وأنهي، ثم الباب التالي. كل نافذة تتذكر مكانها، ولا يلاحظ Dock شيئًا."
+      },
+      {
+       "title": "صفحة لشاشاتك.",
+       "text": "تُظهر ما هو مفتوح على كل شاشة. انقر تطبيقًا أو اسحبه، فتنتقل نوافذه إلى بيت جديد، بلا صناديق وبلا شاحنة. ويمكن أن تكون للتطبيق شاشته الخاصة، أما ⌃⌥⌘M فينقل النافذة الأمامية إلى الشاشة الأخرى بقفزة واحدة."
+      },
+      {
+       "title": "السينما تفتح وحدها.",
+       "text": "يمكن لقاعدة أن تفتح صفحة على الشاشة التي وصّلتها للتو. وصّل التلفاز، وستجد المتصفح ينتظر عليه. أما الفشار فما زال مسؤوليتك."
+      },
+      {
+       "title": "الأفلام تعرف الطريق.",
+       "text": "انقر زر ملء الشاشة في فيلم على Mac، فيُعرض على الشاشة الموصولة. وبعده تعود النافذة إلى البيت وحدها، ولا تصفق الباب حتى. يُشغَّل ذلك من “الشاشات”. يلزم لذلك وصول كامل، ولا أخبر أحدًا بما تشاهده."
+      },
+      {
+       "title": "أذكر الأسماء.",
+       "text": "حين لم تكن النوافذ تطيع، كنت أعدّها فقط. الآن أقول لأي تطبيقات هي. هذه ليست وشاية، بل مسك دفاتر."
+      }
+     ]
+    },
+    "he": {
+     "intro": "שני חלונות עמדו במקום שאיש לא שם אותם בו, והאשימו את הגודל שלהם. את התירוץ הזה אני כבר לא מקבל.",
+     "points": [
+      {
+       "title": "מקום זה מקום.",
+       "text": "יש חלונות שאף פעם לא משנים את גודלם, החלון של המחשבון למשל. עכשיו הם בכל זאת עומדים במקום שנקבע להם: למעלה זה למעלה, מימין זה מימין, בדיוק כמו ש‑macOS עושה במקשים שלו. עם גישה מלאה macOS אפילו עושה את זה בעצמו: מושכים חלון כזה הצידה, והגודל הקודם שלו חוזר."
+      },
+      {
+       "title": "מדלת לדלת.",
+       "text": "כשכל היישומים פתוחים בבת אחת, ה‑Dock לא בגודל הרגיל שלו, והחלונות מסתדרים לפיו. עכשיו אני יכול לבקר אותם בזה אחר זה: פותח, מניח במקום, סוגר, הדלת הבאה. כל חלון זוכר את המקום שלו, וה‑Dock לא שם לב לכלום."
+      },
+      {
+       "title": "עמוד למסכים.",
+       "text": "הוא מראה מה פתוח באיזה מסך. לוחצים על יישום או גוררים אותו, והחלונות שלו עוברים דירה, בלי ארגזים ובלי משאית. ליישום יכול להיות גם מסך משלו, ו‑⌃⌥⌘M מעביר את החלון הקדמי למסך השני בקפיצה אחת."
+      },
+      {
+       "title": "הקולנוע נפתח מעצמו.",
+       "text": "כלל יכול לפתוח עמוד במסך שחובר זה עתה. מחברים את הטלוויזיה, והדפדפן כבר מחכה שם. הפופקורן עדיין באחריות שלך."
+      },
+      {
+       "title": "הסרטים מכירים את הדרך.",
+       "text": "לוחצים על כפתור המסך המלא של סרט ב‑Mac, והוא מוקרן במסך המחובר. אחר כך החלון חוזר הביתה לבד ואפילו לא טורק את הדלת. מפעילים את זה תחת “מסכים”. לשם כך נדרשת גישה מלאה, ומה רואים, אני לא מספר לאף אחד."
+      },
+      {
+       "title": "אני נוקב בשמות.",
+       "text": "כשחלונות לא הקשיבו, רק ספרתי אותם. עכשיו אני אומר של אילו יישומים הם. זו לא הלשנה, זו הנהלת חשבונות."
+      }
+     ]
+    }
+   }
+  },
+  {
    "version": "3.3",
    "stories": {
     "en": {

@@ -16,7 +16,7 @@ struct ScenePreview: View {
 
     var body: some View {
         GeometryReader { area in
-            let displays = Array(scene.areas.prefix(3)), gap: CGFloat = 16
+            let displays = scene.displays.prefix(3).map(\.area), gap: CGFloat = 16
             let widths = displays.reduce(0) { $0 + $1.frame.width }, tallest = displays.map(\.frame.height).max() ?? 1
             let scale = displays.isEmpty ? 0.1 : min((area.size.width - gap * CGFloat(displays.count - 1)) / widths, area.size.height / tallest)
             HStack(alignment: .bottom, spacing: gap) {
@@ -34,7 +34,7 @@ struct ScenePreview: View {
     }
 
     private func groups(_ display: WorkArea, _ number: Int) -> [Group] {
-        let windows = scene.windows.filter { $0.display == number }
+        let windows = scene.windows.filter { (options.takesFullScreen || !$0.isWhole) && options.display($0.app, now: $0.display, scene.displays) == number }
         // Nothing is open: three empty windows show the layout all the same.
         let count = windows.isEmpty ? 3 : windows.count
         let places = options.places(windows.isEmpty ? Array(repeating: "", count: count) : windows.map(\.app), in: display.free)

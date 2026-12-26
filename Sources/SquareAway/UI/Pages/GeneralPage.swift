@@ -168,6 +168,7 @@ extension HotKeys.Command {
         case .hide: return L("Hide all")
         case .bringBack: return L("Show all")
         case .arrange: return L("Arrange windows")
+        case .move: return L("Window to the other display")
         case .swap: return L("Quick switch")
         }
     }

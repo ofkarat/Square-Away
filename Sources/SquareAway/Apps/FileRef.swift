@@ -56,7 +56,7 @@ enum Files {
             if !DryRun.isOn, !isScript(file) || !running.contains(url.path) {
                 let how = NSWorkspace.OpenConfiguration()
                 how.activates = isFirst
-                guard (try? await NSWorkspace.shared.open(url, configuration: how)) != nil else { outcome.missing.append(file.name); continue }
+                guard await NSWorkspace.shared.opens([url], how) else { outcome.missing.append(file.name); continue }
                 isFirst = false
             }
             outcome.done += 1

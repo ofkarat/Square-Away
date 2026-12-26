@@ -5,7 +5,7 @@ import SwiftUI
 
 /// The pages of the window: first what the app does, then its settings.
 enum Page: String, CaseIterable {
-    case apps, swap, windows, folders, removal, general, menu, support, about
+    case apps, swap, windows, displays, folders, removal, general, menu, support, about
 
     /// The first page of the settings: every way into them leads there, wherever they were left the last time.
     static let settings = Page.general
@@ -15,6 +15,7 @@ enum Page: String, CaseIterable {
         case .apps: return L("Apps")
         case .swap: return L("Quick switch")
         case .windows: return L("Windows")
+        case .displays: return L("Displays")
         case .folders: return L("Folders")
         case .removal: return L("Uninstall")
         case .menu: return L("Menu bar")
@@ -29,6 +30,7 @@ enum Page: String, CaseIterable {
         case .apps: return "square.grid.2x2"
         case .swap: return "arrow.left.arrow.right"
         case .windows: return "macwindow.on.rectangle"
+        case .displays: return "display.2"
         case .folders: return "folder"
         case .removal: return "trash"
         case .menu: return "menubar.rectangle"
@@ -82,7 +84,7 @@ struct MainView: View {
         }
     }
 
-    private var hasBar: Bool { [.apps, .swap, .windows, .folders, .removal].contains(navigation.page) }
+    private var hasBar: Bool { [.apps, .swap, .windows, .displays, .folders, .removal].contains(navigation.page) }
 
     @ViewBuilder private var content: some View {
         // This page scrolls only one of its halves.
@@ -93,7 +95,8 @@ struct MainView: View {
         switch navigation.page {
         case .apps: AppsPage(settings: settings, keeper: keeper, choice: keeper.choice)
         case .swap: SwapPage(settings: settings, keeper: keeper, choice: keeper.choice)
-        case .windows: WindowsPage(settings: settings, keeper: keeper, windows: keeper.windows)
+        case .windows: WindowsPage(settings: settings, keeper: keeper, windows: keeper.windows, tour: keeper.tour)
+        case .displays: DisplaysPage(settings: settings, keeper: keeper, windows: keeper.windows, planner: keeper.planner)
         case .folders: FoldersPage(settings: settings, folders: keeper.folders)
         case .removal: RemovalPage(keeper: keeper, apps: keeper.apps, remover: keeper.remover)
         case .general: GeneralPage(settings: settings, keeper: keeper)
@@ -107,7 +110,8 @@ struct MainView: View {
         switch navigation.page {
         case .apps: AppsBar(settings: settings, keeper: keeper, choice: keeper.choice)
         case .swap: SwapBar(settings: settings, keeper: keeper, switcher: keeper.switcher, choice: keeper.choice)
-        case .windows: WindowsBar(settings: settings, keeper: keeper, windows: keeper.windows, apps: keeper.apps, switcher: keeper.switcher)
+        case .windows: WindowsBar(settings: settings, keeper: keeper, windows: keeper.windows, apps: keeper.apps, switcher: keeper.switcher, tour: keeper.tour)
+        case .displays: DisplaysBar(keeper: keeper, windows: keeper.windows)
         case .folders: FoldersBar(settings: settings, folders: keeper.folders)
         case .removal: RemovalBar(remover: keeper.remover)
         default: EmptyView()

@@ -50,6 +50,9 @@ macOS tiles two or four windows at a time. Square Away arranges the windows of a
 - **18 layouts.** In the middle with the size you like, full size, halves, corners, left and right, columns, a grid, a cascade. The picture shows what will happen before you press.
 - **A place of its own for any app.** The chat always on the left, the notes always on the right, all the others as you like.
 - **Full-screen windows too.** They come back from the desktop of their own and stand with the others.
+- **Like the keys of macOS.** "Left", "Top", "Fill" and the corners are to the point what fn, Control and an arrow do. With full access macOS even does it itself: pull such a window away, and it has its old size again.
+- **One after another.** With all apps open at once the Dock is not as large as usual, and the windows go by it. So I can also go from door to door: open an app, put its window in its place, quit it, and on to the next. Every window remembers where it stood.
+- **Windows of one size too.** Calculator and its like never grow or shrink. They stand where they belong all the same: "Top" is the middle of the upper edge, "Right" is the right edge.
 - **Center means center.** The Dock is measured every time, so a window stands exactly where macOS itself would center it.
 - **My own window too.** Square Away stands in line with the others and can have a place of its own.
 - **Save a layout** and put it back with one click after a restart, or let it come back by itself when you connect or unplug a display.
@@ -58,6 +61,19 @@ macOS tiles two or four windows at a time. Square Away arranges the windows of a
 <p align="center">
   <img src="docs/images/windows.png" alt="Arranging all windows on a Mac at once: halves, corners, columns, grid" width="49%">
   <img src="docs/images/folders.png" alt="One Finder view for all folders on a Mac" width="49%">
+</p>
+
+## Displays: what is seen where
+
+You connect a monitor or a TV, and every time the same windows have to be dragged over by hand. Not any more.
+
+- **All displays on one page.** It shows what is open on which of them. Click an app or drag it over, and its windows go there. ⌃⌥⌘M sends the window in front.
+- **It opens by itself.** A rule can open an app or a page in the browser on the display you have just connected, for example the page where you watch films.
+- **Films on the big screen.** Choose a film in the browser on the Mac and press the full-screen button of its player: it appears on the connected display. After it the window comes back to the Mac. The same goes for players such as QuickTime Player or VLC.
+- **Apps with a display of their own.** The chat on the Mac, the player on the TV: they go there when the display is connected and when they open.
+
+<p align="center">
+  <img src="docs/images/displays.png" alt="Moving windows between the displays of a Mac, and a page that opens on the connected display by itself" width="82%">
 </p>
 
 ## Folders: one Finder view everywhere
@@ -83,7 +99,7 @@ Choose an app or drop it on the page. Square Away finds what it has left on the 
 
 ## The menu bar, put together by you
 
-The panel in the menu bar consists of blocks: hiding, quick switch, sets, open apps, windows, saved layouts, folders, the next rule. Switch on what you need, drag the blocks into your own order, choose how the sets look. The picture next to it changes at once.
+The panel in the menu bar consists of blocks: hiding, quick switch, sets, open apps, windows, displays, saved layouts, folders, the next rule. Switch on what you need, drag the blocks into your own order, choose how the sets look. The picture next to it changes at once.
 
 Blueprint, Light, Dark, Zen and Tall Ship: take one theme for the day and another for the night if you like. Each has an app icon to match.
 
@@ -97,7 +113,7 @@ Blueprint, Light, Dark, Zen and Tall Ship: take one theme for the day and anothe
 - Can open together with the Mac. It does so only when you turn it on.
 - One red button brings all settings back to how they were on the first day. It asks first, and it only works when something has been changed.
 - Three quiet sounds to choose from: for tidy folders, an uninstalled app, windows in their places, a rule that has worked. And a small note in the corner. All of it can be switched off.
-- ⌃⌥⌘H hides everything, ⌃⌥⌘B brings it back, ⌃⌥⌘A arranges the windows, ⌃⌥⌘S is the quick switch, ⌃⌥⌘D changes two apps. Choose another beginning or other keys, and one button puts them all back.
+- ⌃⌥⌘H hides everything, ⌃⌥⌘B brings it back, ⌃⌥⌘A arranges the windows, ⌃⌥⌘M sends one to the other display, ⌃⌥⌘S is the quick switch, ⌃⌥⌘D changes two apps. Choose another beginning or other keys, and one button puts them all back.
 - 40 languages. The app speaks the language of your Mac, or any other you choose.
 - Built with Swift for macOS. No subscriptions, ads, accounts or tracking.
 
@@ -122,7 +138,7 @@ You may say no to any of this: everything else goes on working.
 | Controlling Finder | To put the apps you uninstall into the Trash. |
 | Files on the desktop, in Documents, Downloads and on disks | To give the folders there the view you have chosen. The files are not read. |
 | Controlling an app that is in full screen | To bring its window back to the desktop: nobody can do that without your yes. It lasts a day at most. |
-| Accessibility | Only if you want it. Windows then jump to their places at once, minimized ones too, and macOS has no more questions about full screen. |
+| Accessibility | Only if you want it. Windows then jump to their places at once, minimized ones too, a film goes to the connected display, and macOS has no more questions about full screen. |
 
 The texts of macOS sound the same for every app, whatever it really does. Square Away works only on your Mac. I see neither your files nor your screen.
 
@@ -142,6 +158,15 @@ Open the Quick switch page, choose "Two apps" and name the pair. ⌃⌥⌘D hide
 
 **How do I arrange all windows on a Mac at once?**
 Open the Windows page, choose a layout and press "Arrange windows", or press ⌃⌥⌘A in any app. The first time, add the shortcut: one button here and one in Shortcuts.
+
+**How do I give every app on a Mac its window size and position, even the ones that are closed?**
+Open the Windows page, choose a place and a size, then press "Choose…" next to "All apps, one after another". I open each app, arrange its window and quit the app. The next time it opens where it stood.
+
+**How do I open a website on an external display as soon as I connect it to a Mac?**
+Open the Displays page, press "New rule", write the address of the page and press "Save". The browser opens it on the display by itself.
+
+**How do I watch a film in full screen on the second display while the browser stays on the Mac?**
+Open the Displays page, turn on "Full screen goes to the connected display" and press the full-screen button of the player with the mouse. It needs full access: macOS lets nobody else take a window out of full screen.
 
 **How do I make all Finder folders sort by kind or name?**
 Open the Folders page, choose the grouping and the sorting and press "Tidy up". Finder closes for a few seconds and opens again. Your files stay where they are.
@@ -213,10 +238,22 @@ macOS расставляет два или четыре окна за раз. Sq
 - **18 раскладок.** По центру с нужным размером, на весь экран, половины, углы, слева и справа, колонки, сетка, каскад. На рисунке видно, что получится, ещё до нажатия.
 - **Своё место для любой программы.** Чат всегда слева, заметки всегда справа, остальные как хочешь.
 - **Полноэкранные окна тоже.** Они возвращаются со своего рабочего стола и встают вместе с остальными.
+- **Как по клавишам macOS.** «Слева», «Вверху», «На весь экран» и углы точка в точку такие же, как по fn, Control и стрелке. С полным доступом macOS делает это даже сама: потяни такое окно в сторону, и к нему вернётся прежний размер.
+- **По очереди.** Когда открыты сразу все программы, Dock не такой, как обычно, а окна встают по нему. Поэтому я могу пройти от двери к двери: открыть программу, поставить её окно на место, закрыть и перейти к следующей. Каждое окно запомнит своё место.
+- **И окна одного размера.** Калькулятор и ему подобные не растягиваются и не сжимаются, но всё равно встают куда надо: «Вверху» значит посередине верхнего края, «Справа» значит у правого края.
 - **Центр есть центр.** Dock измеряется каждый раз, поэтому окно встаёт ровно туда, куда его поставила бы сама macOS.
 - **И моё окно тоже.** Square Away встаёт в строй вместе со всеми и может иметь своё место.
 - **Запомнить расстановку** и вернуть её одним нажатием после перезагрузки. Или пусть возвращается сама, когда подключил или отключил монитор.
 - **Без разрешения на каждую программу.** Окна двигают «Команды», программа самой Apple. Один раз добавь готовую команду, и всё.
+
+## Экраны: что и где показывать
+
+Подключаешь монитор или телевизор, и каждый раз одни и те же окна приходится тащить туда руками. Больше не придётся.
+
+- **Все экраны в одном разделе.** Видно, что на каком экране открыто. Нажми на программу или перетащи её, и её окна перейдут туда. ⌃⌥⌘M переносит переднее окно.
+- **Открывается само.** Правило откроет программу или страницу в браузере на мониторе, который ты только что подключил, например страницу, где ты смотришь фильмы.
+- **Фильмы на большом экране.** Выбери фильм в браузере на Маке и нажми в плеере кнопку полного экрана: он появится на подключённом мониторе. После него окно вернётся на Мак. То же и с плеерами вроде QuickTime Player и VLC.
+- **Программы со своим экраном.** Чат на Маке, плеер на телевизоре: они переходят туда, когда подключился монитор и когда открылись сами.
 
 ## Папки: один вид Finder везде
 
@@ -237,7 +274,7 @@ Finder помнит вид каждой папки отдельно, поэто�
 
 ## Строка меню: собери окошко сам
 
-Окошко в строке меню состоит из блоков: спрятать всё, быстрая смена, наборы, открытые программы, окна, расстановки, папки, ближайшее правило. Включи нужные, перетащи их в свой порядок, выбери, как выглядят наборы. Рисунок рядом меняется сразу.
+Окошко в строке меню состоит из блоков: спрятать всё, быстрая смена, наборы, открытые программы, окна, экраны, расстановки, папки, ближайшее правило. Включи нужные, перетащи их в свой порядок, выбери, как выглядят наборы. Рисунок рядом меняется сразу.
 
 Пять тем: «Чертёж», «Светлая», «Тёмная», «Дзен» и «Парусник», у каждой свой значок программы. Можно выбрать одну тему на день и другую на ночь.
 
@@ -247,7 +284,7 @@ Finder помнит вид каждой папки отдельно, поэто�
 - Программа может открываться вместе с Маком. Но только если ты сам это включишь.
 - Одна красная кнопка возвращает все настройки к первому дню. Сначала переспросит, а работает, только если что-то менялось.
 - Три тихих звука на выбор: для порядка в папках, удаления, окон по местам и правил. И небольшая табличка в углу. Всё это можно выключить.
-- ⌃⌥⌘H прячет всё, ⌃⌥⌘B возвращает, ⌃⌥⌘A выравнивает окна, ⌃⌥⌘S включает быструю смену, ⌃⌥⌘D меняет местами две программы. Выбери другое начало или другие клавиши, а одна кнопка вернёт всё как было.
+- ⌃⌥⌘H прячет всё, ⌃⌥⌘B возвращает, ⌃⌥⌘A выравнивает окна, ⌃⌥⌘M переносит окно на другой экран, ⌃⌥⌘S включает быструю смену, ⌃⌥⌘D меняет местами две программы. Выбери другое начало или другие клавиши, а одна кнопка вернёт всё как было.
 - 40 языков. Никаких подписок, рекламы, аккаунтов и слежки.
 
 ## Как установить
@@ -269,7 +306,7 @@ Finder помнит вид каждой папки отдельно, поэто�
 - **Управление Finder** нужно, чтобы убрать удаляемые программы в Корзину.
 - **Файлы на рабочем столе, в «Документах», «Загрузках» и на дисках**: задать папкам выбранный вид. Сами файлы я не читаю.
 - **Управление программой, которая открыта на весь экран**: вернуть её окно на рабочий стол. Без твоего «да» этого не может никто, и действует оно не дольше дня.
-- **Универсальный доступ** только по желанию. С ним окна встают на места мгновенно, и свёрнутые тоже, а про полный экран macOS больше не спрашивает.
+- **Универсальный доступ** только по желанию. С ним окна встают на места мгновенно, и свёрнутые тоже, фильм переходит на подключённый монитор, а про полный экран macOS больше не спрашивает.
 
 macOS говорит одно и то же о любой программе, что бы та ни делала на самом деле. Square Away работает только на твоём Маке. Ни файлов, ни экрана я не вижу.
 
@@ -289,6 +326,15 @@ macOS говорит одно и то же о любой программе, ч�
 
 **Как расставить все окна на Маке сразу?**
 Открой раздел «Окна», выбери раскладку и нажми «Выровнять окна» или ⌃⌥⌘A в любой программе. В первый раз добавь команду: одна кнопка у меня и одна в «Командах».
+
+**Как задать размер и место окна всем программам на Маке, даже закрытым?**
+Открой раздел «Окна», выбери место и размер и нажми «Выбрать…» рядом с надписью «Все программы по очереди». Я открою каждую программу, расставлю её окно и закрою программу. В следующий раз она откроется там, где стояла.
+
+**Как открыть сайт на втором мониторе сразу, как только подключил его к Маку?**
+Открой раздел «Экраны», нажми «Новое правило», напиши адрес страницы и нажми «Сохранить». Браузер сам откроет её на мониторе.
+
+**Как смотреть фильм во весь экран на мониторе, если браузер на Маке?**
+Открой раздел «Экраны», включи «Полный экран показывать на мониторе» и нажми мышкой в плеере кнопку полного экрана. Для этого нужен полный доступ: никому другому macOS не даёт вывести окно из полного экрана.
 
 **Как сделать сортировку по типу во всех папках Finder?**
 Открой раздел «Папки», выбери группировку и сортировку и нажми «Навести порядок». Finder закроется на несколько секунд и откроется снова. Файлы останутся на своих местах.
@@ -344,10 +390,22 @@ macOS розставляє два або чотири вікна за раз. Sq
 - **18 розкладок.** По центру з потрібним розміром, на весь екран, половини, кути, ліворуч і праворуч, колонки, сітка, каскад. На малюнку видно, що вийде, ще до натискання.
 - **Своє місце для будь-якої програми.** Чат завжди ліворуч, нотатки завжди праворуч, решта як хочеш.
 - **Повноекранні вікна теж.** Вони повертаються зі свого робочого столу й стають разом з іншими.
+- **Як за клавішами macOS.** «Ліворуч», «Угорі», «На весь екран» і кути точка в точку такі самі, як за fn, Control і стрілкою. З повним доступом macOS робить це навіть сама: потягни таке вікно вбік, і до нього повернеться попередній розмір.
+- **По черзі.** Коли відкрито одразу всі програми, Dock не такий, як зазвичай, а вікна стають за ним. Тому я можу пройти від дверей до дверей: відкрити програму, поставити її вікно на місце, закрити й перейти до наступної. Кожне вікно запам’ятає своє місце.
+- **І вікна одного розміру.** Калькулятор і йому подібні не розтягуються й не стискаються, але все одно стають куди треба: «Угорі» означає посередині верхнього краю, «Праворуч» означає біля правого краю.
 - **Центр є центр.** Dock вимірюється щоразу, тому вікно стає рівно туди, куди його поставила б сама macOS.
 - **І моє вікно теж.** Square Away стає в стрій разом з усіма й може мати своє місце.
 - **Запам’ятати розташування** й повернути його одним натисканням після перезавантаження. Або хай повертається саме, коли під’єднав чи від’єднав монітор.
 - **Без дозволу на кожну програму.** Вікна рухають «Швидкі команди», програма самої Apple. Один раз додай готову команду, і все.
+
+## Екрани: що й де показувати
+
+Під’єднуєш монітор або телевізор, і щоразу ті самі вікна доводиться тягнути туди руками. Більше не доведеться.
+
+- **Усі екрани в одному розділі.** Видно, що на якому екрані відкрито. Натисни на програму або перетягни її, і її вікна перейдуть туди. ⌃⌥⌘M переносить переднє вікно.
+- **Відкривається саме.** Правило відкриє програму або сторінку в браузері на моніторі, який ти щойно під’єднав, наприклад сторінку, де ти дивишся фільми.
+- **Фільми на великому екрані.** Вибери фільм у браузері на Маку й натисни у плеєрі кнопку повного екрана: він з’явиться на під’єднаному моніторі. Після нього вікно повернеться на Мак. Те саме з плеєрами на кшталт QuickTime Player і VLC.
+- **Програми зі своїм екраном.** Чат на Маку, плеєр на телевізорі: вони переходять туди, коли під’єднався монітор і коли відкрилися самі.
 
 ## Теки: один вигляд Finder усюди
 
@@ -368,7 +426,7 @@ Finder пам’ятає вигляд кожної теки окремо, том
 
 ## Рядок меню: збери віконце сам
 
-Віконце в рядку меню складається з блоків: сховати все, швидка зміна, набори, відкриті програми, вікна, розташування, теки, найближче правило. Увімкни потрібні, перетягни їх у свій порядок, вибери, як виглядають набори. Малюнок поруч змінюється одразу.
+Віконце в рядку меню складається з блоків: сховати все, швидка зміна, набори, відкриті програми, вікна, екрани, розташування, теки, найближче правило. Увімкни потрібні, перетягни їх у свій порядок, вибери, як виглядають набори. Малюнок поруч змінюється одразу.
 
 П’ять тем: «Креслення», «Світла», «Темна», «Дзен» і «Вітрильник», у кожної своя іконка програми. Можна вибрати одну тему на день та іншу на ніч.
 
@@ -378,7 +436,7 @@ Finder пам’ятає вигляд кожної теки окремо, том
 - Програма може відкриватися разом із Маком. Але тільки якщо ти сам це ввімкнеш.
 - Одна червона кнопка повертає всі налаштування до першого дня. Спершу перепитає, а працює, тільки якщо щось змінювалося.
 - Три тихі звуки на вибір: для ладу в теках, видалення, вікон на місцях і правил. І невелика табличка в кутку. Усе це можна вимкнути.
-- ⌃⌥⌘H ховає все, ⌃⌥⌘B повертає, ⌃⌥⌘A вирівнює вікна, ⌃⌥⌘S вмикає швидку зміну, ⌃⌥⌘D міняє місцями дві програми. Вибери інший початок чи інші клавіші, а одна кнопка поверне все як було.
+- ⌃⌥⌘H ховає все, ⌃⌥⌘B повертає, ⌃⌥⌘A вирівнює вікна, ⌃⌥⌘M переносить вікно на інший екран, ⌃⌥⌘S вмикає швидку зміну, ⌃⌥⌘D міняє місцями дві програми. Вибери інший початок чи інші клавіші, а одна кнопка поверне все як було.
 - 40 мов. Жодних підписок, реклами, акаунтів і стеження.
 
 ## Як установити
@@ -400,7 +458,7 @@ Finder пам’ятає вигляд кожної теки окремо, том
 - **Керування Finder** потрібне, щоб переміщати у Смітник програми, які ти видаляєш.
 - **Файли на робочому столі, у «Документах», «Завантаженнях» і на дисках**: задати текам вибраний вигляд. Самі файли я не читаю.
 - **Керування програмою, яку відкрито на весь екран**: повернути її вікно на робочий стіл. Без твого «так» цього не може ніхто, і діє воно не довше дня.
-- **Доступність** тільки за бажанням. З нею вікна стають на місця миттєво, і згорнуті теж, а про повний екран macOS більше не запитує.
+- **Доступність** тільки за бажанням. З нею вікна стають на місця миттєво, і згорнуті теж, фільм переходить на під’єднаний монітор, а про повний екран macOS більше не запитує.
 
 macOS каже те саме про будь-яку програму, хоч що б та робила насправді. Square Away працює тільки на твоєму Маку. Ні файлів, ні екрана я не бачу.
 
@@ -420,6 +478,15 @@ macOS каже те саме про будь-яку програму, хоч щ�
 
 **Як розставити всі вікна на Маку одразу?**
 Відкрий розділ «Вікна», вибери розкладку й натисни «Вирівняти вікна» або ⌃⌥⌘A в будь-якій програмі. Першого разу додай команду: одна кнопка в мене й одна у «Швидких командах».
+
+**Як задати розмір і місце вікна всім програмам на Маку, навіть закритим?**
+Відкрий розділ «Вікна», вибери місце й розмір і натисни «Вибрати…» поруч із написом «Усі програми по черзі». Я відкрию кожну програму, розставлю її вікно й закрию програму. Наступного разу вона відкриється там, де стояла.
+
+**Як відкрити сайт на другому моніторі одразу, щойно під’єднав його до Мака?**
+Відкрий розділ «Екрани», натисни «Нове правило», напиши адресу сторінки й натисни «Зберегти». Браузер сам відкриє її на моніторі.
+
+**Як дивитися фільм на весь екран на моніторі, якщо браузер на Маку?**
+Відкрий розділ «Екрани», увімкни «Повний екран показувати на моніторі» й натисни мишкою у плеєрі кнопку повного екрана. Для цього потрібен повний доступ: нікому іншому macOS не дає вивести вікно з повного екрана.
 
 **Як зробити сортування за типом у всіх теках Finder?**
 Відкрий розділ «Теки», вибери групування й сортування та натисни «Навести лад». Finder закриється на кілька секунд і відкриється знову. Файли залишаться на своїх місцях.

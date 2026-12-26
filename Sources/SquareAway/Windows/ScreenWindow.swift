@@ -11,7 +11,10 @@ struct ScreenWindow: Equatable, Sendable {
     let frame: CGRect
 
     /// The windows on the desktop in front, from the front to the back.
-    static func all() -> [ScreenWindow] { list(.optionOnScreenOnly).filter { $0.frame.width >= 150 && $0.frame.height >= 100 } }
+    static func all() -> [ScreenWindow] { front().filter { $0.frame.width >= 150 && $0.frame.height >= 100 } }
+
+    /// The same with the smallest ones: strips, palettes.
+    static func front() -> [ScreenWindow] { list(.optionOnScreenOnly) }
 
     /// The windows of all desktops, the smallest ones too. Those in the Dock and those of hidden programs are not among them.
     @MainActor
@@ -20,14 +23,26 @@ struct ScreenWindow: Equatable, Sendable {
         return list(.optionAll).filter { shown.contains($0.id) }
     }
 
-    private static func list(_ which: CGWindowListOption) -> [ScreenWindow] {
+    /// The window under a point. Nil: there is none, or something of its own program lies over it, like a menu.
+    static func under(_ point: CGPoint) -> ScreenWindow? {
+        var above: Set<pid_t> = []
+        for (window, layer) in read(.optionOnScreenOnly) where window.frame.contains(point) {
+            if layer == 0 { return above.contains(window.pid) ? nil : window }
+            above.insert(window.pid)
+        }
+        return nil
+    }
+
+    /// The menu bar, the Dock, panels and the like are on other layers.
+    private static func list(_ which: CGWindowListOption) -> [ScreenWindow] { read(which).filter { $0.layer == 0 }.map(\.window) }
+
+    private static func read(_ which: CGWindowListOption) -> [(window: ScreenWindow, layer: Int)] {
         let list = CGWindowListCopyWindowInfo([which, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
         return list.compactMap { window in
-            // The menu bar, the Dock, panels and the like are on other layers.
-            guard window[kCGWindowLayer as String] as? Int == 0, (window[kCGWindowAlpha as String] as? Double ?? 1) > 0,
+            guard let layer = window[kCGWindowLayer as String] as? Int, (window[kCGWindowAlpha as String] as? Double ?? 1) > 0,
                   let id = window[kCGWindowNumber as String] as? CGWindowID, let pid = window[kCGWindowOwnerPID as String] as? pid_t,
                   let bounds = window[kCGWindowBounds as String] as? NSDictionary, let frame = CGRect(dictionaryRepresentation: bounds) else { return nil }
-            return ScreenWindow(id: id, pid: pid, frame: frame)
+            return (ScreenWindow(id: id, pid: pid, frame: frame), layer)
         }
     }
 }

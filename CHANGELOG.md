@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.4
+
+Two windows stood where nobody had put them and said it was because of their size. I do not take that excuse any more.
+
+- **A place is a place.** Some windows never change their size, the one of Calculator for example. Now they stand where you put them all the same: the top is the top, the right is the right, exactly as macOS does it with its own keys. With full access macOS even does it itself: pull such a window away, and it has its old size again.
+- **From door to door.** With all apps open at once the Dock is not as large as usual, and the windows go by it. Now I can visit them one after another: open, put in place, quit, next door. Every window remembers its spot, and the Dock notices nothing.
+- **A page for your displays.** It shows what is open on which display. Click an app or drag it over, and its windows move house, without boxes and without a van. An app can also have a display of its own, and ⌃⌥⌘M takes the window in front to the other one in a single jump.
+- **The cinema opens by itself.** A rule can open a page on the display you have just connected. Plug in the TV, and the browser is waiting there already. The popcorn is still up to you.
+- **Films know the way.** Press the full-screen button of a film on the Mac, and it plays on the connected display. After it the window comes home by itself and does not even slam the door. The switch for it is in “Displays”. This needs full access, and I tell nobody what you watch.
+- **I name names.** When windows did not go where they were told, I only counted them. Now I say which apps they belong to. That is not telling tales, that is bookkeeping.
+
 ## 3.3
 
 I was checked for dust, white glove and all. Five corners were found. They shine now.

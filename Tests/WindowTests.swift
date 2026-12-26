@@ -9,7 +9,7 @@ import SwiftUI
     await test("the windows stay on the display and do not cover each other") {
         for layout in WindowLayout.allCases {
             for count in 1...12 {
-                for gap in WindowLayout.gaps {
+                for gap in WindowLayout.gaps.compactMap({ $0 }) {
                     let frames = layout.frames(count, in: area, size: .init(), gap: gap)
                     equal(frames.count, count)
                     expect(frames.allSatisfy(area.contains), "\(layout) \(count)")
@@ -34,12 +34,73 @@ import SwiftUI
         equal(frames(.topBottom, 2).map(\.minY), [33, 463]); equal(frames(.bottomTop, 2).map(\.minY), [463, 33])
         equal(frames(.corners, 4).map(\.origin), [CGPoint(x: 0, y: 33), CGPoint(x: 756, y: 33), CGPoint(x: 0, y: 463), CGPoint(x: 756, y: 463)])
     }
+    await test("the places are those of macOS, and it knows them by its own names") {
+        // Measured on macOS 27.3 with fn, Control and the arrows; the margins were off.
+        let area = CGRect(x: 0, y: 33, width: 1512, height: 869), seen: [(WindowLayout, CGRect, String)] = [
+            (.fill, area, "_zoomFill:"), (.left, CGRect(x: 0, y: 33, width: 756, height: 869), "_zoomLeft:"), (.right, CGRect(x: 756, y: 33, width: 756, height: 869), "_zoomRight:"),
+            (.top, CGRect(x: 0, y: 33, width: 1512, height: 434), "_zoomTop:"), (.bottom, CGRect(x: 0, y: 467, width: 1512, height: 435), "_zoomBottom:"),
+            (.topLeft, CGRect(x: 0, y: 33, width: 756, height: 434), "_zoomTopLeft:"), (.topRight, CGRect(x: 756, y: 33, width: 756, height: 434), "_zoomTopRight:"),
+            (.bottomLeft, CGRect(x: 0, y: 467, width: 756, height: 435), "_zoomBottomLeft:"), (.bottomRight, CGRect(x: 756, y: 467, width: 756, height: 435), "_zoomBottomRight:"),
+        ]
+        for (layout, place, name) in seen {
+            equal(layout.frames(1, in: area, size: .init(), gap: 0), [place], "\(layout)"); equal(WindowLayout.single(place, in: area, gap: 0), layout); equal(SystemTiles.command(layout), name)
+            equal(WindowLayout.single(layout.frames(1, in: area, size: .init(), gap: 8)[0], in: area, gap: 8), layout); expect(WindowLayout.single(place, in: area, gap: 8) == nil)
+        }
+        equal(Set(seen.map(\.0)), Set(WindowLayout.same).subtracting([.center])); expect(([.center] + WindowLayout.shared).allSatisfy { SystemTiles.command($0) == nil }); expect([0, 8].contains(SystemTiles.gap))
+        // Next to one another it is the same: two columns are "Left" and "Right".
+        func names(_ layout: WindowLayout, _ count: Int) -> [WindowLayout?] { layout.frames(count, in: area, size: .init(), gap: 0).map { WindowLayout.single($0, in: area, gap: 0) } }
+        equal(names(.leftRight, 3), [.left, .right, .left]); equal(names(.columns, 2), [.left, .right]); equal(names(.corners, 4), [.topLeft, .topRight, .bottomLeft, .bottomRight]); equal(names(.columns, 1), [.fill]); equal(names(.columns, 3), [nil, nil, nil]); equal(names(.center, 1), [nil])
+    }
+    await test("macOS does it itself only where the space is its own") {
+        let mail = ScreenWindow(id: 1, pid: 1, frame: area), left = WindowLayout.left.frames(1, in: area, size: .init(), gap: 0)[0]
+        equal(WindowKeeper.Options(isLikeSystem: true, own: ["mail": .left]).goal(mail, "mail", left, in: area), WindowGoal(window: mail, place: left, area: area, hold: Hold(x: .start, y: .middle), command: "_zoomLeft:"))
+        expect(WindowKeeper.Options(own: ["mail": .left]).goal(mail, "mail", left, in: area).command == nil); expect(WindowKeeper.Options(isLikeSystem: true).goal(mail, "mail", WindowLayout.center.frames(1, in: area, size: .init(), gap: 0)[0], in: area).command == nil)
+        // Next to a narrow window macOS makes the other one wider than a half.
+        let goal = WindowGoal(window: mail, place: left, area: area, hold: Hold(x: .start, y: .middle))
+        expect(goal.isFilled(by: left) && goal.isFilled(by: CGRect(x: 0, y: 33, width: 1282, height: 860))); expect(!goal.isFilled(by: CGRect(x: 0, y: 33, width: 700, height: 860))); expect(!goal.isFilled(by: CGRect(x: 40, y: 33, width: 900, height: 860)))
+    }
+    await test("one program after another: windows that share the display take their places in turn") {
+        func x(_ layout: WindowLayout, _ turn: Int, _ apps: [String] = ["a"]) -> [CGPoint?] { WindowKeeper.Options(layout: layout, own: ["chat": .right], turn: turn).places(apps, in: area).map { $0?.origin } }
+        equal((0..<3).map { x(.leftRight, $0)[0]?.x }, [0, 756, 0]); equal((0..<5).map { x(.grid, $0)[0] }, [CGPoint(x: 0, y: 33), CGPoint(x: 756, y: 33), CGPoint(x: 0, y: 463), CGPoint(x: 756, y: 463), CGPoint(x: 0, y: 33)])
+        equal(x(.columns, 3)[0]?.x, 1134, "four of them, however many programs there are"); equal(x(.leftRight, 1, ["chat"])[0]?.x, 756, "a place of its own"); equal(x(.leftRight, 1, ["a", "a"]).map { $0?.x }, [756, 0], "a program with two windows")
+        equal(WindowKeeper.Options(turn: 7).places(["a"], in: area), WindowKeeper.Options().places(["a"], in: area))
+    }
     await test("programs with a place of their own, and those that are left alone") {
         let options = WindowKeeper.Options(layout: .leftRight, gap: 0, own: ["chat": .topRight], untouched: ["film"])
         let places = options.places(["notes", "chat", "film", "mail"], in: area)
         equal(places.map { $0?.origin }, [CGPoint(x: 0, y: 33), CGPoint(x: 756, y: 33), nil, CGPoint(x: 756, y: 33)])
         equal(places[1]?.height, 430); equal(places[3]?.height, 860, "the others share the display as if those were not there")
-        expect(!options.isCentered("chat")); expect(WindowKeeper.Options(own: ["chat": .left]).isCentered("mail")); expect(!WindowKeeper.Options(own: ["chat": .left]).isCentered("chat"))
+        equal(options.hold("chat", places[1] ?? .zero, in: area), Hold(x: .end, y: .start)); equal(options.hold("mail", places[3] ?? .zero, in: area), Hold(x: .end, y: .middle)); equal(WindowKeeper.Options(own: ["chat": .left]).hold("mail", .zero, in: area), .middle)
+    }
+    await test("a window that never changes its size stands where macOS puts it with its own keys") {
+        // Measured on macOS 27.3 with fn, Control and the arrows: how far from the left and from the top.
+        let area = CGRect(x: 0, y: 33, width: 1512, height: 869), layouts: [WindowLayout] = [.top, .bottom, .left, .right, .topLeft, .topRight, .bottomLeft, .bottomRight, .fill]
+        let seen: [(CGSize, [[CGFloat]])] = [
+            (CGSize(width: 230, height: 408), [[641, 0], [641, 461], [0, 231], [1282, 231], [0, 0], [1282, 0], [0, 461], [1282, 461], [641, 231]]),
+            (CGSize(width: 326, height: 720), [[593, 0], [593, 149], [0, 75], [1186, 75], [0, 0], [1186, 0], [0, 149], [1186, 149], [593, 75]]),
+            (CGSize(width: 1226, height: 553), [[143, 0], [143, 316], [0, 158], [286, 158], [0, 0], [286, 0], [0, 316], [286, 316], [143, 158]]),
+            // Higher than the free area: it hangs over the lower edge and never over the upper one.
+            (CGSize(width: 900, height: 940), [[306, 0], [306, 0], [0, 0], [612, 0], [0, 0], [612, 0], [0, 0], [612, 0], [306, 0]]),
+        ]
+        for (size, places) in seen {
+            for (layout, place) in zip(layouts, places) {
+                for gap in WindowLayout.gaps.compactMap({ $0 }) {
+                    let frame = layout.frames(1, in: area, size: .init(), gap: gap)[0], hold = layout.hold(frame, in: area, gap: gap)
+                    let start = WindowGoal(window: ScreenWindow(id: 1, pid: 1, frame: .zero), place: frame, area: area, hold: hold).origin(for: size), far = CGFloat(gap)
+                    // With a space between the windows it keeps as far from the edges as the others.
+                    let x = hold.x == .start ? place[0] + far : hold.x == .end ? place[0] - far : place[0], y = size.height > 869 - 2 * far ? nil : 33 + (hold.y == .start ? place[1] + far : hold.y == .end ? place[1] - far : place[1])
+                    equal(start.x, x, "\(layout), \(size), \(gap)")
+                    if let y { equal(start.y, y, "\(layout), \(size), \(gap)") } else { equal(start.y, 33, "\(layout)") }
+                }
+            }
+        }
+        // Next to one another: at its own edge, and one between two others in the middle of its place.
+        let thirds = WindowLayout.columns.frames(3, in: area, size: .init(), gap: 0)
+        equal(thirds.map { WindowLayout.columns.hold($0, in: area, gap: 0) }, [Hold(x: .start, y: .middle), .middle, Hold(x: .end, y: .middle)])
+        equal(WindowLayout.cascade.hold(thirds[1], in: area, gap: 0), .corner, "every title bar is to be seen")
+        // The same on a display to the left of the Mac's.
+        let left = CGRect(x: -1920, y: 25, width: 1920, height: 1055), place = WindowLayout.right.frames(1, in: left, size: .init(), gap: 0)[0]
+        equal(WindowGoal(window: ScreenWindow(id: 1, pid: 1, frame: .zero), place: place, area: left, hold: WindowLayout.right.hold(place, in: left, gap: 0)).origin(for: CGSize(width: 300, height: 655)), CGPoint(x: -300, y: 225))
     }
     await test("a saved layout finds its windows by title and then by order") {
         func record(_ app: String, _ title: String) -> WindowRecord { WindowRecord(app: app, title: title, number: 0, frame: area, area: area) }
@@ -64,7 +125,7 @@ import SwiftUI
                 equal(place.minY, macOS(place.height), "\(real), \(share)")
                 expect(abs(place.height - room.height * share) <= 1.5)
                 guard real.truncatingRemainder(dividingBy: 1) > 0.05 else { continue }
-                for height in [CGFloat(401), 640, 743] { equal(WindowGoal(window: ScreenWindow(id: 1, pid: 1, frame: room), place: place, isCentered: true).origin(for: CGSize(width: 700, height: height)).y, macOS(height), "\(real), \(height)") }
+                for height in [CGFloat(401), 640, 743] { equal(WindowGoal(window: ScreenWindow(id: 1, pid: 1, frame: room), place: place, area: room, hold: .middle).origin(for: CGSize(width: 700, height: height)).y, macOS(height), "\(real), \(height)") }
             }
         }
     }
@@ -105,18 +166,22 @@ import SwiftUI
         expect(main.visible.contains(alone), "the other display is gone: \(alone)")
         expect(main.visible.contains(WindowPlace.frame(saved: CGRect(x: 100, y: -300, width: 900, height: 660), size: size, displays: [main], main: main)), "never behind the Dock")
     }
-    await test("our own window at a place too small for it: at the corner of the place, and always as a whole on the display") {
+    await test("our own window at a place too small for it: where it belongs in it, and always as a whole on the display") {
+        func isRight(_ side: Hold.Side, _ frame: (first: CGFloat, last: CGFloat), _ place: (first: CGFloat, last: CGFloat), _ area: (first: CGFloat, last: CGFloat)) -> Bool {
+            // To be there as a whole comes first.
+            if frame.first == area.first || frame.last == area.last { return true }
+            return side == .start ? frame.first == place.first : side == .end ? frame.last == place.last : abs(frame.first + frame.last - place.first - place.last) <= 1
+        }
         for size in [CGSize(width: 1512, height: 860), CGSize(width: 1100, height: 620), CGSize(width: 700, height: 420)] {
             let area = CGRect(origin: CGPoint(x: 0, y: 33), size: size)
             for layout in WindowLayout.allCases {
                 for count in 1...4 {
                     for place in layout.frames(count, in: area, size: .init(width: 0.3, height: 0.3), gap: 8) {
-                        let goal = WindowGoal(window: ScreenWindow(id: 1, pid: 1, frame: area), place: place, isCentered: layout == .center), frame = goal.frame(atLeast: Metrics.smallest, in: area)
+                        let hold = layout.hold(place, in: area, gap: 8), goal = WindowGoal(window: ScreenWindow(id: 1, pid: 1, frame: area), place: place, area: area, hold: hold), frame = goal.frame(atLeast: Metrics.smallest, in: area)
                         expect(area.contains(frame), "\(layout): \(frame)")
                         equal(frame.size, CGSize(width: max(place.width, 684), height: max(place.height, 400)), "\(layout)")
-                        if layout != .center {
-                            expect(frame.minX == place.minX || frame.maxX == area.maxX, "\(layout)"); expect(frame.minY == place.minY || frame.maxY == area.maxY, "\(layout)")
-                        } else if area.width - 684 > 2, area.height - 400 > 2 { expect(abs(frame.midX - place.midX) <= 1 && abs(frame.midY - place.midY) <= 1, "in the middle") }
+                        expect(isRight(hold.x, (frame.minX, frame.maxX), (place.minX, place.maxX), (area.minX, area.maxX)), "\(layout): \(frame) in \(place)")
+                        expect(isRight(hold.y, (frame.minY, frame.maxY), (place.minY, place.maxY), (area.minY, area.maxY)), "\(layout): \(frame) in \(place)")
                     }
                 }
             }
@@ -135,9 +200,11 @@ import SwiftUI
         defaults.removePersistentDomain(forName: Self.name)
         settings = Settings(defaults: defaults)
         keeper = Housekeeper(settings: settings, defaults: defaults)
-        window = WindowFactory.main(MainView(settings: settings, navigation: navigation, updates: UpdateController(defaults: defaults, current: Version("3.3")!, installer: nil), keeper: keeper))
+        window = WindowFactory.main(MainView(settings: settings, navigation: navigation, updates: UpdateController(defaults: defaults, current: Version("3.4")!, installer: nil), keeper: keeper))
         window.alphaValue = 0.01
         window.ignoresMouseEvents = true
+        // Whoever sits at the Mac may be looking at a program in full screen meanwhile.
+        window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         keeper.windows.own = { [window] in window.isVisible ? window : nil }
     }
 
@@ -212,7 +279,7 @@ import SwiftUI
             var options = WindowKeeper.Options(layout: layout, gap: 8)
             equal(await windows.arrange(options), .init(done: 1), "\(layout)")
             let place = layout.frames(1, in: area, size: .init(), gap: 8)[0], size = CGSize(width: max(684, place.width), height: max(400, place.height))
-            equal(own.place, WindowGoal(window: ScreenWindow(id: 0, pid: 0, frame: place), place: place, isCentered: layout == .center).frame(atLeast: Metrics.smallest, in: area), "\(layout)")
+            equal(own.place, WindowGoal(window: ScreenWindow(id: 0, pid: 0, frame: place), place: place, area: area, hold: layout.hold(place, in: area, gap: 8)).frame(atLeast: Metrics.smallest, in: area), "\(layout)")
             equal(own.place.size, size, "\(layout)"); expect(area.contains(own.place))
             expect(windows.canUndo); equal(await windows.undo(), .init(done: 1)); equal(window.frame, before, "back from \(layout)")
             // A place of its own counts more than the common one.
@@ -245,12 +312,14 @@ import SwiftUI
 /// A display with windows, and a shortcut that moves them like the real one.
 private final class Desk {
     var windows: [ScreenWindow]
-    var smallest: [CGWindowID: CGSize] = [:]
+    var smallest: [CGWindowID: CGSize] = [:], largest: [CGWindowID: CGSize] = [:]
     /// Windows that never move.
     var stuck: Set<CGWindowID> = []
     /// Near an edge a window does not grow over it. Whether it may hang over it when it is moved, nobody has promised.
     var staysInside = false
     let screen = CGRect(x: 0, y: 33, width: 1512, height: 872)
+    /// Another display. Until the steps are over macOS takes a window for one of the display it comes from.
+    var other = CGRect.zero
     var runs = 0
     var isGone = false
     /// Somebody clicks a window while the steps are on their way.
@@ -269,15 +338,16 @@ private final class Desk {
         guard !isGone else { return nil }
         runs += 1
         if runs == 2, let click, let index = windows.firstIndex(where: { $0.id == click }) { windows.insert(windows.remove(at: index), at: 0) }
+        let homes = Dictionary(uniqueKeysWithValues: windows.map { ($0.id, other.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) ? other : screen) })
         for step in steps {
             guard windows.indices.contains(step.n - 1), line(windows[step.n - 1]) == step.at, !stuck.contains(windows[step.n - 1].id) else { continue }
-            let old = windows[step.n - 1], least = smallest[old.id] ?? .zero
+            let old = windows[step.n - 1], screen = homes[old.id] ?? screen, least = smallest[old.id] ?? .zero, most = largest[old.id] ?? screen.size
             var frame = old.frame
             if step.what == .move {
                 frame.origin = CGPoint(x: step.x, y: step.y)
                 if staysInside { frame.origin = CGPoint(x: min(frame.minX, max(0, screen.maxX - frame.width)), y: min(frame.minY, max(33, screen.maxY - frame.height))) }
             } else {
-                frame.size = CGSize(width: max(least.width, min(CGFloat(step.w), screen.maxX - frame.minX)), height: max(least.height, min(CGFloat(step.h), screen.maxY - frame.minY)))
+                frame.size = CGSize(width: max(least.width, min(CGFloat(step.w), most.width, screen.maxX - frame.minX)), height: max(least.height, min(CGFloat(step.h), most.height, screen.maxY - frame.minY)))
             }
             windows[step.n - 1] = ScreenWindow(id: old.id, pid: old.pid, frame: frame)
         }
@@ -292,7 +362,7 @@ private final class Desk {
     let area = CGRect(x: 0, y: 33, width: 1512, height: 872)
     func goals(_ desk: Desk, _ layout: WindowLayout) -> [WindowGoal] {
         let places = layout.frames(desk.windows.count, in: area, size: .init(), gap: 8)
-        return zip(desk.windows, places).map { WindowGoal(window: $0, place: $1, isCentered: layout == .center) }
+        return zip(desk.windows, places).map { WindowGoal(window: $0, place: $1, area: area, hold: layout.hold($1, in: area, gap: 8)) }
     }
 
     await test("many windows go to their places with two questions") {
@@ -316,12 +386,35 @@ private final class Desk {
         equal(desk.mover.move(goals)?.count, 3)
         for goal in goals { equal(desk.frame(goal.window.id), goal.place) }
     }
-    await test("a window that cannot be so small stands in the middle, or at its corner") {
+    await test("a window that cannot be so small stands in the middle, or at its edge") {
         let desk = Desk([CGRect(x: 100, y: 100, width: 1400, height: 860)])
         desk.smallest[1] = CGSize(width: 1300, height: 800)
-        equal(desk.mover.move([WindowGoal(window: desk.windows[0], place: CGRect(x: 356, y: 169, width: 800, height: 600), isCentered: true)]), [1])
+        equal(desk.mover.move([WindowGoal(window: desk.windows[0], place: CGRect(x: 356, y: 169, width: 800, height: 600), area: area, hold: .middle)]), [1])
         equal(desk.frame(1), CGRect(x: 106, y: 69, width: 1300, height: 800))
         equal(desk.mover.move([WindowGoal(window: desk.windows[0], place: CGRect(x: 0, y: 33, width: 756, height: 872))]), [1]); equal(desk.frame(1)?.origin, CGPoint(x: 0, y: 33))
+    }
+    await test("a window that keeps its size gets its place all the same, and it is not asked for another size for long") {
+        let size = CGSize(width: 230, height: 408)
+        for (layout, place) in [(WindowLayout.top, CGPoint(x: 641, y: 41)), (.right, CGPoint(x: 1274, y: 265)), (.bottomLeft, CGPoint(x: 8, y: 489)), (.fill, CGPoint(x: 641, y: 265))] {
+            for staysInside in [false, true] {
+                let desk = Desk([CGRect(origin: CGPoint(x: 300, y: 200), size: size)])
+                (desk.largest[1], desk.smallest[1], desk.staysInside) = (size, size, staysInside)
+                equal(desk.mover.move(goals(desk, layout)), [1]); equal(desk.frame(1), CGRect(origin: place, size: size), "\(layout)"); expect(desk.runs <= 5, "\(layout): \(desk.runs)")
+            }
+        }
+    }
+    await test("a window goes to a larger display and has its size there, although macOS cuts it at the borders of the old one") {
+        let there = CGRect(x: 1512, y: 30, width: 2560, height: 1410)
+        for layout in [WindowLayout.fill, .left, .bottomRight, .center] {
+            let desk = Desk([CGRect(x: 200, y: 100, width: 900, height: 600), CGRect(x: 700, y: 300, width: 230, height: 408)])
+            (desk.other, desk.largest[2], desk.smallest[2]) = (there, CGSize(width: 230, height: 408), CGSize(width: 230, height: 408))
+            let goals = desk.windows.map { window -> WindowGoal in
+                let place = layout.frames(1, in: there, size: .init(), gap: 0)[0]
+                return WindowGoal(window: window, place: place, area: there, hold: layout.hold(place, in: there, gap: 0))
+            }
+            expect(goals.allSatisfy(\.isAbroad)); equal(desk.mover.move(goals), [1, 2]); equal(desk.frame(1), goals[0].place, "\(layout)")
+            equal(desk.frame(2), CGRect(origin: goals[1].origin(for: CGSize(width: 230, height: 408)), size: CGSize(width: 230, height: 408)), "\(layout)"); expect(desk.runs < 7, "\(desk.runs)")
+        }
     }
     await test("somebody clicks a window meanwhile: no other one is taken for it") {
         let desk = Desk((0..<4).map { (index: Int) -> CGRect in CGRect(x: 60 * index, y: 40 + 50 * index, width: 600 + 10 * index, height: 400) }), goals = goals(desk, .corners)

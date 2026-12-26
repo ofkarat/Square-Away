@@ -30,6 +30,64 @@
         }
       }
     },
+    "A film did not go to full screen on the display: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A film did not go to full screen on the display: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una película no pasó a pantalla completa en la pantalla: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фильм не развернулся на экране: %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фільм не розгорнувся на екрані: %@"
+          }
+        }
+      }
+    },
+    "A film is shown on the display: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A film is shown on the display: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una película se muestra en la pantalla: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фильм показан на экране: %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фільм показано на екрані: %@"
+          }
+        }
+      }
+    },
     "A planned task was missed: the Mac was asleep or Square Away was closed": {
       "extractionState": "manual",
       "localizations": {
@@ -88,31 +146,31 @@
         }
       }
     },
-    "Arranged windows: %1$ld, would not go: %2$ld": {
+    "Arranged windows: %1$ld, would not go: %2$@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arranged windows: %1$ld, would not go: %2$ld"
+            "value": "Arranged windows: %1$ld, would not go: %2$@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ventanas organizadas: %1$ld, no obedecieron: %2$ld"
+            "value": "Ventanas organizadas: %1$ld, no obedecieron: %2$@"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Выровнено окон: %1$ld, не послушались: %2$ld"
+            "value": "Выровнено окон: %1$ld, не послушались: %2$@"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вирівняно вікон: %1$ld, не послухалися: %2$ld"
+            "value": "Вирівняно вікон: %1$ld, не послухалися: %2$@"
           }
         }
       }
@@ -461,6 +519,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Розташування збережено, вікон: %ld"
+          }
+        }
+      }
+    },
+    "One after another: %1$ld of %2$ld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One after another: %1$ld of %2$ld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una tras otra: %1$ld de %2$ld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По очереди: %1$ld из %2$ld"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По черзі: %1$ld з %2$ld"
           }
         }
       }

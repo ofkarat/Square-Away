@@ -49,11 +49,52 @@ enum Browsers {
             let shown = await Task.detached { Tabs(browser, asks: false)?.show(pages) ?? [] }.value
             let new = pages.filter { !shown.contains($0.id) }.compactMap(\.url), how = NSWorkspace.OpenConfiguration()
             how.activates = false
-            if !new.isEmpty, (try? await NSWorkspace.shared.open(new, withApplicationAt: browser, configuration: how)) == nil { outcome.refused.append(AppTraits.shown(browser)); continue }
+            if !new.isEmpty, !(await NSWorkspace.shared.opens(new, in: browser, how)) { outcome.refused.append(AppTraits.shown(browser)); continue }
             outcome.done += pages.count
         }
         journal(J("Opened pages: %ld", outcome.done))
         return outcome
+    }
+
+    /// What has shown some pages, and the windows its program had before.
+    struct Shown: Sendable {
+        let browser: String
+        /// There may be a new window with nothing but these pages.
+        let isApart: Bool
+        let before: Set<CGWindowID>
+    }
+
+    /// Opens the pages to be shown on a display: in a window of their own where the browser knows how, so that the others stay where they are.
+    /// Otherwise in the window in front.
+    @MainActor
+    static func openApart(_ pages: [PageRef]) async -> (shown: [Shown], outcome: Outcome) {
+        var shown: [Shown] = [], outcome = Outcome()
+        for (browser, pages) in Dictionary(grouping: pages.filter { $0.url != nil }, by: app) {
+            guard let browser, let id = Bundle(url: browser)?.bundleIdentifier else { continue }
+            if DryRun.isOn { outcome.done += pages.count; continue }
+            let pids = Set(NSRunningApplication.runningApplications(withBundleIdentifier: id).map(\.processIdentifier)), before = Set(ScreenWindow.everywhere().filter { pids.contains($0.pid) }.map(\.id))
+            let open = await Task.detached { Tabs(browser, asks: false)?.show(pages, comesForward: true) ?? [] }.value
+            if open.count == pages.count {
+                outcome.done += pages.count
+                shown.append(Shown(browser: id, isApart: false, before: before))
+                continue
+            }
+            let urls = pages.compactMap(\.url), how = NSWorkspace.OpenConfiguration(), isApart = Words(browser)?.isLikeChrome == true
+            how.activates = true
+            how.addsToRecentItems = false
+            let isDone: Bool
+            if isApart {
+                // A second copy hands the words over to the first one and is gone at once.
+                how.createsNewApplicationInstance = !pids.isEmpty
+                how.arguments = ["--new-window"] + urls.map(\.absoluteString)
+                isDone = await NSWorkspace.shared.opens(in: browser, how)
+            } else { isDone = await NSWorkspace.shared.opens(urls, in: browser, how) }
+            guard isDone else { outcome.refused.append(AppTraits.shown(browser)); continue }
+            outcome.done += pages.count
+            shown.append(Shown(browser: id, isApart: isApart, before: before))
+        }
+        journal(J("Opened pages: %ld", outcome.done))
+        return (shown, outcome)
     }
 
     /// Whether all pages are open. Nil: the browser may not be asked, and this is no reason to ask the user.
@@ -99,6 +140,8 @@ enum Browsers {
     struct Words: Equatable, Sendable {
         let tab: String
         let address: String
+        /// Chrome and its relatives: they understand the same words at the launch too.
+        var isLikeChrome: Bool { tab == "CrTb" }
 
         init?(_ app: URL) {
             guard let bundle = Bundle(url: app), let name = bundle.infoDictionary?["OSAScriptingDefinition"] as? String,
@@ -161,8 +204,8 @@ enum Browsers {
             return done
         }
 
-        /// Brings the pages that are open already to the front of their windows.
-        func show(_ pages: [PageRef]) -> Set<UUID> {
+        /// Brings the pages that are open already to the front of their windows. "comesForward": and their windows before the others of the browser.
+        func show(_ pages: [PageRef], comesForward: Bool = false) -> Set<UUID> {
             let all = addresses()
             var shown: Set<UUID> = []
             for page in pages {
@@ -173,6 +216,7 @@ enum Browsers {
                     if (try? browser.set(ScriptedApp.property("acTI", of: window), to: NSAppleEventDescriptor(int32: Int32(place + 1)))) == nil {
                         try? browser.set(ScriptedApp.property("cTab", of: window), to: tab(place + 1, window))
                     }
+                    if comesForward { try? browser.set(ScriptedApp.property("pidx", of: window), to: NSAppleEventDescriptor(int32: 1)) }
                     shown.insert(page.id)
                     break
                 }

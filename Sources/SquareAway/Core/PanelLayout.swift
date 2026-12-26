@@ -4,7 +4,7 @@ import Foundation
 
 /// A part of the panel in the menu bar. The open programs stand below the sets: they need more room as soon as a set is opened, and what was pressed must stay in its place.
 enum PanelBlock: String, Codable, CaseIterable {
-    case hiding, swap, sets, open, windows, layouts, folders, closing, next
+    case hiding, swap, sets, open, windows, displays, layouts, folders, closing, next
 }
 
 /// What the panel consists of: the blocks in their order, which of them are shown, and how it looks.
@@ -18,7 +18,7 @@ struct PanelLayout: Codable, Equatable {
         var blocks: [PanelBlock] {
             switch self {
             case .quick: return [.hiding, .sets]
-            case .usual: return [.hiding, .sets, .windows, .closing, .next]
+            case .usual: return [.hiding, .sets, .windows, .displays, .closing, .next]
             case .full: return PanelBlock.allCases
             }
         }
@@ -84,7 +84,13 @@ struct PanelLayout: Codable, Equatable {
         var seen: Set<PanelBlock> = []
         let known = read(.order, [String]()).compactMap(PanelBlock.init).filter { seen.insert($0).inserted }
         order = known == Self.before ? PanelBlock.allCases : known + PanelBlock.allCases.filter { !known.contains($0) }
-        let kept = Set(read(.on, [String]()).compactMap(PanelBlock.init))
+        var kept = Set(read(.on, [String]()).compactMap(PanelBlock.init))
+        // Up to version 3.3 there was no block for the displays. It is to be seen only while there are several, so it joins the one for the windows.
+        if !known.contains(.displays), let windows = order.firstIndex(of: .windows), known.contains(.windows) {
+            order.removeAll { $0 == .displays }
+            order.insert(.displays, at: windows + 1)
+            if kept.contains(.windows) { kept.insert(.displays) }
+        }
         if !kept.isEmpty { on = kept }
         let layouts = read(.tiles, [String]()).compactMap(WindowLayout.init)
         if !layouts.isEmpty { tiles = Array(layouts.prefix(Self.mostTiles)) }

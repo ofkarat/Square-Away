@@ -9,39 +9,66 @@ final class WindowKeeper: ObservableObject {
         var layout = WindowLayout.center
         var size = WindowLayout.Size()
         var gap = 0
+        /// The space is the one of macOS, and where it has a command for a place, it does the rest itself.
+        var isLikeSystem = false
         /// Programs with a place of their own.
         var own: [String: WindowLayout] = [:]
         /// Programs whose windows stay where they are.
         var untouched: Set<String> = []
+        /// Programs with a display of their own.
+        var homes: [String: DisplayTarget] = [:]
         /// Minimized windows are brought back and arranged as well. Only with the full permission.
         var takesMinimized = false
         /// Windows in full screen come back to the desktop first. Only where macOS lets me touch their programs.
         var takesFullScreen = false
+        /// One program after another: how many were there before. Windows that share the display take four places in turn. Nil: all windows are there at once.
+        var turn: Int?
 
         /// Where the windows of one display belong, from the front to the back. Nil: the window stays as it is.
         func places(_ apps: [String], in area: CGRect) -> [CGRect?] {
             let common = apps.indices.filter { own[apps[$0]] == nil && !untouched.contains(apps[$0]) }
             var places = [CGRect?](repeating: nil, count: apps.count)
-            for (index, place) in zip(common, layout.frames(common.count, in: area, size: size, gap: gap)) { places[index] = place }
+            let shared = layout.frames(turn == nil ? common.count : 4, in: area, size: size, gap: gap)
+            for (number, index) in common.enumerated() { places[index] = shared[(number + (turn ?? 0)) % shared.count] }
             for (index, app) in apps.enumerated() { if let layout = own[app] { places[index] = layout.frames(1, in: area, size: size, gap: gap).first } }
             return places
         }
 
-        func isCentered(_ app: String) -> Bool { (own[app] ?? layout) == .center }
+        /// How a window stands in its place when it cannot fill it.
+        func hold(_ app: String, _ place: CGRect, in area: CGRect) -> Hold { (own[app] ?? layout).hold(place, in: area, gap: gap) }
+
+        func goal(_ window: ScreenWindow, _ app: String, _ place: CGRect, in area: CGRect) -> WindowGoal {
+            let command = isLikeSystem ? WindowLayout.single(place, in: area, gap: gap).flatMap(SystemTiles.command) : nil
+            return WindowGoal(window: window, place: place, area: area, hold: hold(app, place, in: area), command: command)
+        }
+
+        /// On which of the displays a window belongs. "now": where it stands.
+        func display(_ app: String, now: Int, _ displays: [Display]) -> Int {
+            guard !untouched.contains(app), let home = homes[app]?.find(displays) else { return now }
+            return displays.firstIndex { $0.id == home.id } ?? now
+        }
     }
 
     struct Outcome: Equatable, Sendable {
         var done = 0
-        /// Windows that would not go where they were told.
-        var stubborn = 0
+        /// Programs with windows that would not go where they were told.
+        var stubborn: [String] = []
         /// Programs whose windows have stayed in full screen, mostly because macOS does not let me touch them.
         var fullScreen: [String] = []
+        /// Some places are on a display where Apple's app Shortcuts does not go.
+        var isOutOfReach = false
     }
 
     /// The displays and what stands on them, for the picture on the page.
     struct Scene: Equatable, Sendable {
-        struct Window: Equatable, Sendable { let app: String; let frame: CGRect; let display: Int }
-        var areas: [WorkArea] = []
+        struct Window: Equatable, Sendable {
+            let app: String
+            let frame: CGRect
+            let display: Int
+            /// In full screen, maybe on a desktop of its own that is not in front just now.
+            var isWhole = false
+        }
+        var displays: [Display] = []
         var windows: [Window] = []
     }
 
@@ -65,6 +92,8 @@ final class WindowKeeper: ObservableObject {
     /// The window of Square Away, if it is to be seen. It is moved here and not by the way the others are.
     var own: () -> NSWindow? = { nil }
     private var before: [WindowGoal] = []
+    /// Where windows stood on the display of the Mac before they went to another one: there they come back to.
+    private var origins: [CGWindowID: CGRect] = [:]
     private var adding: Task<Void, Never>?
     /// Until when macOS is not asked about a program again.
     private var answered: [String: Date] = [:]
@@ -158,6 +187,7 @@ final class WindowKeeper: ObservableObject {
         let own: ScreenWindow?
 
         func name(_ window: ScreenWindow) -> String? { window.id == own?.id ? AppsKeeper.own : programs[window.pid] }
+        func only(_ apps: Set<String>) -> Crowd { Crowd(programs: programs.filter { apps.contains($0.value) }, own: apps.contains(AppsKeeper.own) ? own : nil) }
         /// The list of macOS is a moment behind: where the own window stands is known better here.
         var windows: [ScreenWindow] { ScreenWindow.all().filter { name($0) != nil }.map { $0.id == own?.id ? own ?? $0 : $0 } }
     }
@@ -176,14 +206,23 @@ final class WindowKeeper: ObservableObject {
         return crowd
     }
 
-    /// The windows as they stand now, for the picture.
+    /// The windows as they stand now, for the picture. Those in full screen are there too, on whatever desktop they are.
     func look() async {
-        let crowd = crowd, displays = WorkArea.all()
+        let crowd = crowd, displays = Display.all(), areas = displays.map(\.area), everywhere = ScreenWindow.everywhere()
         guard !displays.isEmpty else { return }
-        let scene = await work {
-            Scene(areas: displays, windows: crowd.windows.map { .init(app: crowd.name($0) ?? "", frame: $0.frame, display: WorkArea.home(of: $0.frame, displays)) })
+        let scene = await work { () -> Scene in
+            let windows = crowd.windows, large = FullScreen(everywhere, front: ScreenWindow.all(), areas), whole = Set(large.windows.map(\.id)), front = Set(windows.map(\.id))
+            // The strips above them are no windows of their own.
+            let shown = windows.filter { !large.fixed.contains($0.id) || whole.contains($0.id) } + large.windows.filter { !front.contains($0.id) && crowd.name($0) != nil }
+            return Scene(displays: displays, windows: shown.map { .init(app: crowd.name($0) ?? "", frame: $0.frame, display: WorkArea.home(of: $0.frame, areas), isWhole: whole.contains($0.id)) })
         }
         if scene != self.scene { self.scene = scene }
+    }
+
+    /// The window the user is working in, one of Square Away included.
+    var front: ScreenWindow? {
+        let crowd = crowd, pid = NSWorkspace.shared.frontmostApplication?.processIdentifier, windows = crowd.windows
+        return windows.first { $0.pid == pid } ?? windows.first
     }
 
     /// The size of the front window of another program, as parts of the free area.
@@ -197,29 +236,33 @@ final class WindowKeeper: ObservableObject {
 
     // MARK: Arranging
 
-    /// Nil: the windows cannot be reached any more.
-    func arrange(_ options: Options) async -> Outcome? {
-        let rest = options.takesFullScreen ? await leaveFullScreen { !options.untouched.contains($0) } : []
+    /// "apps": only the windows of these programs, without a way back and without a line in the log. Nil: the windows cannot be reached any more.
+    func arrange(_ options: Options, only apps: Set<String>? = nil) async -> Outcome? {
+        func isMeant(_ app: String) -> Bool { !options.untouched.contains(app) && apps?.contains(app) != false }
+        let rest = options.takesFullScreen ? await leaveFullScreen(isMeant) : []
         if access == .full, options.takesMinimized {
-            let pids = movable.programs.filter { !options.untouched.contains($0.value) }.map(\.key)
+            let pids = movable.programs.filter { isMeant($0.value) }.map(\.key)
             await busy { DirectMover.bringBack(pids) }
         }
         // Only now: with fewer windows in it the Dock may be higher than before.
-        let crowd = movable, displays = WorkArea.all(), fixed = FullScreen(ScreenWindow.everywhere(), front: ScreenWindow.all(), displays).fixed
+        let crowd = apps.map(movable.only) ?? movable, displays = Display.all(), areas = displays.map(\.area), fixed = FullScreen(ScreenWindow.everywhere(), front: ScreenWindow.all(), areas).fixed
         guard !displays.isEmpty else { return Outcome() }
         let goals = await busy { () -> [WindowGoal] in
             var goals: [WindowGoal] = []
             // What is still in full screen stays there.
-            let windows = crowd.windows.filter { !fixed.contains($0.id) }
-            for (number, area) in displays.enumerated() {
-                let here = windows.filter { WorkArea.home(of: $0.frame, displays) == number }, apps = here.map { crowd.name($0) ?? "" }
-                for ((window, app), place) in zip(zip(here, apps), options.places(apps, in: area.free)) {
-                    if let place { goals.append(WindowGoal(window: window, place: place, isCentered: options.isCentered(app))) }
+            let windows = crowd.windows.filter { !fixed.contains($0.id) }.map { window -> (window: ScreenWindow, app: String, display: Int) in
+                let app = crowd.name(window) ?? ""
+                return (window, app, options.display(app, now: WorkArea.home(of: window.frame, areas), displays))
+            }
+            for (number, area) in areas.map(\.free).enumerated() {
+                let here = windows.filter { $0.display == number }
+                for (item, place) in zip(here, options.places(here.map(\.app), in: area)) {
+                    if let place { goals.append(options.goal(item.window, item.app, place, in: area)) }
                 }
             }
             return goals
         }
-        var outcome = await carry(out: goals, remembers: true)
+        var outcome = await carry(out: goals, remembers: apps == nil, isQuiet: apps != nil)
         outcome?.fullScreen = rest
         return outcome
     }
@@ -234,7 +277,7 @@ final class WindowKeeper: ObservableObject {
         func whole() -> Set<pid_t> { Set(FullScreen(ScreenWindow.everywhere(), front: ScreenWindow.all(), areas).windows.map(\.pid)).filter { programs[$0] != nil } }
         let open = whole().filter { WindowRights.reaches(programs[$0] ?? "") }
         if !open.isEmpty {
-            let count = await busy { DirectMover.leaveFullScreen(open, on: areas) }
+            let count = await busy { DirectMover.leaveFullScreen(open) }
             journal(J("Windows back from full screen: %ld", count))
         }
         return Set(whole().compactMap { programs[$0] }).sorted()
@@ -242,6 +285,9 @@ final class WindowKeeper: ObservableObject {
 
     /// Every window goes back to where it stood before the last arranging.
     func undo() async -> Outcome? {
+        // One that has gone over in full screen is in full screen there too.
+        let ids = Set(before.map(\.window.id)), areas = WorkArea.all(), whole = FullScreen(ScreenWindow.everywhere(), front: ScreenWindow.all(), areas).windows.filter { ids.contains($0.id) }
+        if !whole.isEmpty { _ = await busy { DirectMover.leaveFullScreen(Set(whole.map(\.pid)), only: ids) } }
         let now = await work { ScreenWindow.all() }, own = movable.own?.id
         // The window is somewhere else by now, and that is where it is looked for. One of Square Away may have been closed.
         let goals = before.filter { $0.window.pid != getpid() || $0.window.id == own }.map { goal in
@@ -250,10 +296,11 @@ final class WindowKeeper: ObservableObject {
         return await carry(out: goals, remembers: false)
     }
 
-    private func carry(out goals: [WindowGoal], remembers: Bool) async -> Outcome? {
-        let access = access, mine = goals.filter { $0.window.pid == getpid() }, others = goals.filter { $0.window.pid != getpid() }
+    private func carry(out goals: [WindowGoal], remembers: Bool, isQuiet: Bool = false) async -> Outcome? {
+        let access = access, mine = goals.filter { $0.window.pid == getpid() }, rest = goals.filter { $0.window.pid != getpid() }
+        let others = access == .full ? rest : rest.filter { $0.place.minX >= 0 && $0.place.minY >= 0 }
         for goal in mine { place(goal) }
-        guard let there = others.isEmpty ? [] : await busy({ access == .full ? DirectMover.move(others) : ShortcutMover().move(others) }) else {
+        guard let moved = others.isEmpty ? Moved() : await busy({ access == .full ? DirectMover.move(others) : ShortcutMover().move(others).map { Moved(there: $0) } }) else {
             self.access = .none
             return nil
         }
@@ -263,8 +310,11 @@ final class WindowKeeper: ObservableObject {
             return isThere ? before.first { $0.window.id == goal.window.id } ?? WindowGoal(window: goal.window, place: stood) : WindowGoal(window: goal.window, place: stood)
         } : []
         canUndo = !before.isEmpty
-        let outcome = Outcome(done: mine.count + there.count, stubborn: others.count - there.count)
-        journal(J("Arranged windows: %1$ld, would not go: %2$ld", outcome.done, outcome.stubborn))
+        // One that was closed meanwhile has nothing to go for.
+        let open = Set(ScreenWindow.all().map(\.id)), left = others.filter { open.contains($0.window.id) && !moved.there.contains($0.window.id) && !moved.spared.contains($0.window.id) }
+        let programs = Set(left.map(\.window.pid)).compactMap(NSRunningApplication.init(processIdentifier:))
+        let outcome = Outcome(done: mine.count + moved.there.count, stubborn: Set(programs.compactMap(\.bundleIdentifier)).sorted(), isOutOfReach: others.count < rest.count)
+        if !isQuiet { journal(J("Arranged windows: %1$ld, would not go: %2$@", outcome.done, left.isEmpty ? "0" : Fmt.list(Set(programs.compactMap(\.localizedName)).sorted()))) }
         Task { await look() }
         return outcome
     }
@@ -274,8 +324,98 @@ final class WindowKeeper: ObservableObject {
         guard let window = own(), let height = NSScreen.screens.first?.frame.maxY else { return }
         let displays = WorkArea.all()
         guard !displays.isEmpty else { return }
-        let frame = goal.frame(atLeast: window.minSize, in: displays[WorkArea.home(of: goal.place, displays)].free)
+        let frame = goal.frame(atLeast: window.minSize, in: goal.area ?? displays[WorkArea.home(of: goal.place, displays)].free)
         window.setFrame(CGRect(x: frame.minX, y: height - frame.maxY, width: frame.width, height: frame.height), display: true)
+    }
+
+    // MARK: Between displays
+
+    /// Which windows are to go to another display.
+    enum Load: Equatable, Sendable {
+        /// All windows of these programs. "from": only those on this display.
+        case programs(Set<String>, from: String? = nil)
+        /// All windows on a display but the one of Square Away: somebody is pressing a button in it.
+        case everything(from: String)
+        case window(CGWindowID)
+
+        func includes(_ window: ScreenWindow, _ app: String, on display: String) -> Bool {
+            switch self {
+            case .programs(let apps, let from): return apps.contains(app) && (from == nil || from == display)
+            case .everything(let from): return from == display && app != AppsKeeper.own
+            case .window(let id): return window.id == id
+            }
+        }
+    }
+
+    /// Brings windows to another display; what is there already stays as it is. A window in full screen comes back from it, goes over
+    /// and is in full screen again. Nil: the windows cannot be reached any more.
+    func send(_ loads: [(load: Load, to: DisplayTarget)], as arrival: Arrival, _ options: Options) async -> Outcome? {
+        let displays = Display.all(), areas = displays.map(\.area), crowd = movable
+        let ways = loads.compactMap { item in item.to.find(displays).flatMap { display in displays.firstIndex { $0.id == display.id } }.map { (load: item.load, to: $0) } }
+        guard displays.count > 1, !ways.isEmpty else { return Outcome() }
+        /// Nil: the window stays.
+        @Sendable func way(_ window: ScreenWindow) -> (from: Int, to: Int)? {
+            let home = WorkArea.home(of: window.frame, areas)
+            guard let app = crowd.name(window), let way = ways.first(where: { $0.load.includes(window, app, on: displays[home].id) }), way.to != home else { return nil }
+            return (home, way.to)
+        }
+        let whole = FullScreen(ScreenWindow.everywhere(), front: ScreenWindow.all(), areas).windows.filter { way($0) != nil }
+        let open = whole.filter { WindowRights.reaches(crowd.name($0) ?? "") }, rest = Set(whole.compactMap(crowd.name)).subtracting(open.compactMap(crowd.name))
+        if !open.isEmpty {
+            let count = await busy { DirectMover.leaveFullScreen(Set(open.map(\.pid)), only: Set(open.map(\.id))) }
+            journal(J("Windows back from full screen: %ld", count))
+        }
+        let fixed = FullScreen(ScreenWindow.everywhere(), front: ScreenWindow.all(), areas).fixed, windows = crowd.windows.filter { !fixed.contains($0.id) }
+        let alive = Set(ScreenWindow.everywhere().map(\.id))
+        origins = origins.filter { alive.contains($0.key) }
+        let goals = windows.compactMap { window -> WindowGoal? in
+            guard let way = way(window), let app = crowd.name(window) else { return nil }
+            let old = areas[way.from].free, new = areas[way.to].free
+            if displays[way.from].isOwn { origins[window.id] = window.frame }
+            // Back on the Mac a window stands where it stood before. Everywhere a place of its own counts more.
+            if displays[way.to].isOwn { return origins[window.id].map { WindowGoal(window: window, place: $0, area: new) } ?? Arrival.same.goal(window, from: old, to: new, size: options.size, gap: options.gap) }
+            guard let place = options.own[app]?.frames(1, in: new, size: options.size, gap: options.gap).first else { return arrival.goal(window, from: old, to: new, size: options.size, gap: options.gap) }
+            return options.goal(window, app, place, in: new)
+        }
+        var outcome = await carry(out: goals, remembers: true)
+        if outcome != nil, !open.isEmpty { await busy { DirectMover.goFullScreen(open) } }
+        outcome?.fullScreen = rest.sorted()
+        return outcome
+    }
+
+    /// The front window of these programs, as soon as there is one and it stands still. "others": windows that do not count.
+    func window(of apps: Set<String>, besides others: Set<CGWindowID> = [], within seconds: Double) async -> ScreenWindow? {
+        var last: ScreenWindow?
+        for _ in 0..<Int(seconds / 0.2) {
+            let pids = Set(Self.programs.filter { apps.contains($0.value) }.map(\.key))
+            // Splash screens and the like are small.
+            let now = ScreenWindow.all().first { pids.contains($0.pid) && !others.contains($0.id) && $0.frame.width >= 300 && $0.frame.height >= 200 }
+            if let now, now == last { return now }
+            last = now
+            try? await Task.sleep(nanoseconds: 200_000_000)
+        }
+        return last
+    }
+
+    /// The window of a program that has just been opened, as soon as it stands still and the Dock has made room for one more icon.
+    /// "seconds": from when the program is ready, and some take their time until then.
+    func settled(_ app: String, besides others: Set<CGWindowID>, within seconds: Double) async -> ScreenWindow? {
+        var last: ScreenWindow?, areas: [WorkArea] = [], still = 0
+        let start = Date()
+        var end = start.addingTimeInterval(seconds)
+        while Date() < end {
+            let programs = NSWorkspace.shared.runningApplications.filter { $0.bundleIdentifier == app && !$0.isTerminated }, pids = Set(programs.map(\.processIdentifier))
+            if programs.contains(where: { !$0.isFinishedLaunching }) { end = min(Date().addingTimeInterval(seconds), start.addingTimeInterval(60)) }
+            let front = ScreenWindow.all(), free = WorkArea.all()
+            func isIts(_ window: ScreenWindow) -> Bool { pids.contains(window.pid) && !others.contains(window.id) }
+            // It may have opened in full screen, where it was the last time.
+            let now = front.first(where: isIts) ?? FullScreen(ScreenWindow.everywhere(), front: front, free).windows.first(where: isIts)
+            still = now != nil && now == last && free == areas ? still + 1 : 0
+            if still > 3 { return now }
+            (last, areas) = (now, free)
+            try? await Task.sleep(nanoseconds: 150_000_000)
+        }
+        return last
     }
 
     // MARK: Saved layouts
@@ -310,8 +450,9 @@ final class WindowKeeper: ObservableObject {
         guard !displays.isEmpty else { return Outcome() }
         let goals = await busy { [crowd] () -> [WindowGoal] in
             let windows = crowd.windows, titles = Self.titles(windows, crowd, access)
-            return zip(windows, layout.match(windows.map { (crowd.name($0) ?? "", titles[$0.id] ?? "") })).compactMap { window, place in
-                place.map { WindowGoal(window: window, place: layout.frame(of: layout.windows[$0], on: displays)) }
+            return zip(windows, layout.match(windows.map { (crowd.name($0) ?? "", titles[$0.id] ?? "") })).compactMap { window, number in
+                guard let place = number.map({ layout.frame(of: layout.windows[$0], on: displays) }) else { return nil }
+                return WindowGoal(window: window, place: place, area: displays[WorkArea.home(of: place, displays)].free)
             }
         }
         var outcome = await carry(out: goals, remembers: true)

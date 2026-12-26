@@ -193,7 +193,7 @@ private func answer(_ tag: String, file: URL? = nil, data: Data = Data(), digest
     await test("the description from Scripts/release_notes.py: the news in each of the 40 languages") {
         let script = CommandLineTool.run("/usr/bin/python3", [repository.appendingPathComponent("Scripts/release_notes.py").path])
         equal(script.status, 0)
-        let release = Release(answer: answer("3.3", notes: script.output)), stories = VersionNews.load().first?.stories ?? [:]
+        let release = Release(answer: answer("3.4", notes: script.output)), stories = VersionNews.load().first?.stories ?? [:]
         equal(stories.count, 40)
         for (language, story) in stories {
             equal(release?.news(in: language), [story.intro] + story.points.map { "• \($0.title) \($0.text)" }, language)

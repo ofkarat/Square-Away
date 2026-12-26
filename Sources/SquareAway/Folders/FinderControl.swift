@@ -25,7 +25,7 @@ enum FinderControl {
         guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: id) else { return }
         let how = NSWorkspace.OpenConfiguration()
         how.activates = false
-        _ = try? await NSWorkspace.shared.openApplication(at: url, configuration: how)
+        _ = await NSWorkspace.shared.opens(in: url, how)
     }
 
     private static func wait(_ seconds: Double, until isDone: () -> Bool) async -> Bool {

@@ -19,22 +19,12 @@ struct PlanTab: View {
                 Rows {
                     ForEach(planner.tasks) { task in
                         if task.id != planner.tasks.first?.id { Divide() }
-                        row(task)
+                        RuleRow(task: task, keeper: keeper) { edited = task }
                     }
                 }
             }
         }
         .sheet(item: $edited) { task in Themed(settings: settings) { RuleEditor(settings: settings, keeper: keeper, task: task) { edited = nil } } }
-    }
-
-    private func row(_ task: PlannedTask) -> some View {
-        SettingsRow(title: Self.title(task, keeper), note: Self.note(task), sign: { SignTile { Image(systemName: task.action.symbol).font(.system(size: 13, weight: .medium)) } }) {
-            HStack(spacing: Metrics.signGap) {
-                RowSign(symbol: "pencil", title: L("Change")) { edited = task }
-                RowSign(symbol: "trash", title: L("Delete")) { planner.remove(task.id) }
-                RowToggle(title: Self.title(task, keeper), isOn: Binding(get: { task.isOn }, set: { planner.set(task.id, isOn: $0) })).padding(.leading, Metrics.signGap)
-            }
-        }
     }
 
     /// "Quit: Mail, Notes and 3 more", "Quit all apps", "Quit all except: Music".
@@ -52,8 +42,26 @@ struct PlanTab: View {
     }
 
     static func note(_ task: PlannedTask) -> String {
-        if let event = task.event { return event.title }
-        return task.repetition == .never ? Fmt.moment(task.date) : task.repetition.title + ", " + Fmt.time(task.date)
+        let time = task.event?.title ?? (task.repetition == .never ? Fmt.moment(task.date) : task.repetition.title + ", " + Fmt.time(task.date))
+        return time + (task.display.map { " · " + L("Display: %@", $0.title) } ?? "")
+    }
+}
+
+/// One rule in a list, with its switch.
+struct RuleRow: View {
+    let task: PlannedTask
+    let keeper: Housekeeper
+    let edit: () -> Void
+
+    var body: some View {
+        let title = PlanTab.title(task, keeper)
+        SettingsRow(title: title, note: PlanTab.note(task), sign: { SignTile { Image(systemName: task.action.symbol).font(.system(size: 13, weight: .medium)) } }) {
+            HStack(spacing: Metrics.signGap) {
+                RowSign(symbol: "pencil", title: L("Change"), action: edit)
+                RowSign(symbol: "trash", title: L("Delete")) { keeper.planner.remove(task.id) }
+                RowToggle(title: title, isOn: Binding(get: { task.isOn }, set: { keeper.planner.set(task.id, isOn: $0) })).padding(.leading, Metrics.signGap)
+            }
+        }
     }
 }
 

@@ -7,7 +7,9 @@ struct WindowsPage: View {
     @ObservedObject var settings: Settings
     let keeper: Housekeeper
     @ObservedObject var windows: WindowKeeper
+    @ObservedObject var tour: Tour
     @UIState private var group: [WindowLayout] = WindowLayout.same
+    @UIState private var choosesTour = false
     @UIState private var renaming: SavedLayout?
     @UIState private var addsApps = false
     @UIState private var showsFullAccess = false
@@ -17,7 +19,11 @@ struct WindowsPage: View {
         VStack(alignment: .leading, spacing: Metrics.part) {
             if windows.access == .none { AccessCard(windows: windows) { showsFullAccess = true } }
             arranging
-            fullScreen
+            Rows {
+                oneByOne
+                Divide()
+                fullScreen
+            }
             places
             layouts
             fullAccess
@@ -39,6 +45,7 @@ struct WindowsPage: View {
                 }
             }
         }
+        .sheet(isPresented: $choosesTour) { TourEditor(settings: settings, keeper: keeper, apps: keeper.apps) { choosesTour = false } }
         .sheet(isPresented: $addsApps) { PlacesEditor(settings: settings, keeper: keeper) { addsApps = false } }
         .sheet(isPresented: $showsFullAccess, onDismiss: { Task { await windows.checkAccess() } }) { Themed(settings: settings) { FullAccessSheet(settings: settings) { showsFullAccess = false } } }
     }
@@ -61,7 +68,7 @@ struct WindowsPage: View {
                 HStack(spacing: 12) {
                     Text(verbatim: L("Space between the windows")).font(.system(size: 13, weight: .medium)).fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 0)
-                    Segments(label: L("Space between the windows"), choices: WindowLayout.gaps.map { ($0, String($0)) }, selection: $settings.gap).frame(width: Metrics.rowSegments)
+                    PopUp(label: L("Space between the windows"), choices: WindowLayout.gaps.map { ($0, $0.map(String.init) ?? L("As in macOS")) }, selection: $settings.gap).frame(width: Metrics.rowSegments)
                 }
             }
         }
@@ -88,17 +95,23 @@ struct WindowsPage: View {
         }
     }
 
+    /// The Dock gets lower with every program that opens, and so do the places. One at a time leaves it as it is.
+    private var oneByOne: some View {
+        let note = L("I open each app, put its window in its place, quit the app and go on to the next. The Dock stays as it always is, and every window remembers the right place.")
+        return SettingsRow(title: L("All apps, one after another"), note: tour.stop.map { L("%1$ld of %2$ld", $0.number, $0.count) + " · " + $0.app.name } ?? note, others: [note]) {
+            if tour.stop == nil { RowEnd(L("Choose…"), isReady: !windows.isBusy) { choosesTour = true } } else { RowEnd(L("Stop"), isReady: !tour.isEnding) { tour.end() } }
+        }
+    }
+
     /// Nobody but macOS brings such a window back, and it wants to hear a yes first.
     private var fullScreen: some View {
         let note = windows.access == .full ? L("They come back to the desktop and stand with the others.")
             : WindowRights.isDivided ? L("They come back to the desktop and stand with the others. macOS asks about each such app first, and its permission lasts a day at most. With full access it never asks.")
             : L("They come back to the desktop and stand with the others. macOS allows it only with full access.")
-        return Rows {
-            ToggleRow(L("Full-screen windows too"), note, isOn: Binding(get: { settings.takesFullScreen }, set: { new in
-                settings.takesFullScreen = new
-                windows.forgetAnswers()
-            }))
-        }
+        return ToggleRow(L("Full-screen windows too"), note, isOn: Binding(get: { settings.takesFullScreen }, set: { new in
+            settings.takesFullScreen = new
+            windows.forgetAnswers()
+        }))
     }
 
     // MARK: Programs with a place of their own
@@ -164,6 +177,35 @@ struct WindowsPage: View {
     }
 }
 
+/// Which programs get their places one after another. The choice is there again the next time, and a new program is among them by itself.
+private struct TourEditor: View {
+    let settings: Settings
+    let keeper: Housekeeper
+    @ObservedObject var apps: AppsKeeper
+    let close: () -> Void
+    @UIState private var left: Set<String>
+
+    init(settings: Settings, keeper: Housekeeper, apps: AppsKeeper, close: @escaping () -> Void) {
+        (self.settings, self.keeper, self.apps, self.close) = (settings, keeper, apps, close)
+        _left = UIState(wrappedValue: settings.leftOut ?? Tour.strange.subtracting(settings.windowOptions.own.keys).union(settings.untouched))
+    }
+
+    var body: some View {
+        let all = Set(apps.installed.map(\.id)), chosen = all.subtracting(left)
+        Themed(settings: settings) {
+            SheetFace(title: L("All apps, one after another"), width: Metrics.editor) {
+                Text(verbatim: L("Every app takes a few seconds, and you see its window for a moment. What is open now stays open.")).font(.system(size: 12.5)).fixedSize(horizontal: false, vertical: true)
+                ProgramPicker(apps: apps, chosen: Binding(get: { chosen }, set: { left = left.subtracting($0).union(all.subtracting($0)) })).frame(height: Metrics.tabHeight).padding(.top, 12)
+                SheetButtons(action: L("Arrange: %ld", chosen.count), isReady: !chosen.isEmpty, cancel: close) {
+                    settings.leftOut = left
+                    close()
+                    keeper.takeTour(ProgramPicker.refs(chosen, apps))
+                }
+            }
+        }
+    }
+}
+
 /// One place for several programs at once.
 private struct PlacesEditor: View {
     @ObservedObject var settings: Settings
@@ -196,12 +238,14 @@ struct WindowsBar: View {
     @ObservedObject var windows: WindowKeeper
     @ObservedObject var apps: AppsKeeper
     @ObservedObject var switcher: Switcher
+    @ObservedObject var tour: Tour
 
     var body: some View {
+        let isBusy = windows.isBusy || tour.stop != nil
         BottomBar(buttons: [
             apps.canBringBack || switcher.isAway ? Push(symbol: "eye", title: L("Show all")) { keeper.bringBack() } : Push(symbol: "eye.slash", title: L("Hide all"), isReady: !apps.open.subtracting(settings.untouched).isEmpty) { keeper.hideAll() },
-            Push(symbol: "arrow.uturn.backward", title: L("Put back as it was"), isReady: windows.canUndo && !windows.isBusy) { keeper.undoArranging() },
-            Push(symbol: "rectangle.3.group", title: L("Arrange windows"), isMain: true, isReady: !windows.isBusy) { keeper.arrange() },
+            Push(symbol: "arrow.uturn.backward", title: L("Put back as it was"), isReady: windows.canUndo && !isBusy) { keeper.undoArranging() },
+            Push(symbol: "rectangle.3.group", title: L("Arrange windows"), isMain: true, isReady: !isBusy) { keeper.arrange() },
         ])
     }
 }

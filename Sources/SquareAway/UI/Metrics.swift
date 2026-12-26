@@ -24,7 +24,7 @@ enum Metrics {
 
         init(_ size: CGSize = window) {
             if size.width < 800 { (menu, margin) = (168, 20) }
-            if size.height < 480 { (item, itemGap, divide, foot) = (30, 2, 5, 8) }
+            if size.height < 480 { (item, itemGap, divide, foot) = (28, 1, 4, 8) }
         }
 
         /// What the menu leaves for its words beside the signs.
@@ -74,6 +74,8 @@ enum Metrics {
     static let badge: CGFloat = 38, setIcon: CGFloat = 32, panelBadge: CGFloat = 32, nameBadge: CGFloat = 26, bareBadge: CGFloat = 34
     /// The signs to choose for a set, and the circles with its colors.
     static let symbol: CGFloat = 36, tint: CGFloat = 24, tintPlace: CGFloat = 34
+    /// A display with the programs on it.
+    static let board: CGFloat = 196, boardTile: CGFloat = 70, boardIcon: CGFloat = 38, boardName: CGFloat = 28
     /// The displays in small, and a layout: on the page, on a sheet, as a button without a name.
     static let scene: CGFloat = 176, layout: CGFloat = 40, sheetLayout: CGFloat = 36, smallLayout: CGFloat = 32, layoutsInRow = 5
     /// What quick switch does: the keys, and what goes and comes.

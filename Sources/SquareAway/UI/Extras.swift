@@ -275,6 +275,22 @@ struct SheetButtons: View {
     }
 }
 
+/// How much of something long is done.
+struct Meter: View {
+    let share: Double
+    @Environment(\.palette) private var palette
+
+    var body: some View {
+        GeometryReader { area in
+            ZStack(alignment: .leading) {
+                Capsule().fill(palette.switchOff.color)
+                Capsule().fill(palette.onFill).frame(width: max(Metrics.progress, area.size.width * share))
+            }
+        }
+        .frame(height: Metrics.progress)
+    }
+}
+
 /// One line to write a name in.
 struct NameField: View {
     let label: String

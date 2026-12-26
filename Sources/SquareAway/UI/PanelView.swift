@@ -64,6 +64,13 @@ struct PanelView: View {
             .overlay(shape.strokeBorder(palette.line.color, lineWidth: 1))
             .background(shape.inset(by: 1).fill(.black).shadow(color: .black.opacity(0.4), radius: 16, y: 8))
             .onAppear { if apps.installed.isEmpty { apps.lookAtInstalled() } }
+            .task {
+                // Only the block with the displays wants to know where the windows are.
+                while !Task.isCancelled, settings.panel.on.contains(.displays) {
+                    if NSScreen.screens.count > 1 || windows.scene.displays.count > 1, !windows.isBusy { await windows.look() }
+                    try? await Task.sleep(nanoseconds: 1_500_000_000)
+                }
+            }
         }
 
         private var blocks: some View {
@@ -121,6 +128,7 @@ struct PanelView: View {
                 PanelCard(title: L("Arrange windows")) {
                     LayoutTiles(layouts: settings.panel.tiles, height: Metrics.smallLayout, isNamed: false, isChosen: { $0 == settings.layout }) { close(); keeper.arrange($0) }.disabled(windows.isBusy)
                 }
+            case .displays: if windows.scene.displays.count > 1 { displays }
             case .layouts:
                 if !settings.layouts.isEmpty {
                     PanelCard(title: L("Saved layouts")) {
@@ -185,6 +193,39 @@ struct PanelView: View {
                 .overlay(alignment: .topLeading) { if apps.open.isEmpty { Text(verbatim: L("No apps are open. Silence")).font(.system(size: 12.5)).foregroundStyle(palette.secondary.color).frame(minHeight: Metrics.panelProgram) } }
             }
             .onChange(of: list.count, initial: true) { programLines = max(programLines, (list.count + inLine - 1) / inLine) }
+        }
+
+        /// What stands on which display: a click sends a program to the next one.
+        private var displays: some View {
+            let all = windows.scene.displays
+            return PanelCard(title: L("Displays")) {
+                VStack(alignment: .leading, spacing: 10) {
+                    ForEach(all) { display in
+                        let programs = windows.scene.programs(on: display.id) { apps.name($0) ?? $0 }, next = Display.next(after: display.id, all)
+                        VStack(alignment: .leading, spacing: 5) {
+                            HStack(spacing: 7) {
+                                Image(systemName: display.symbol).font(.system(size: 11.5, weight: .medium)).foregroundStyle(palette.accent.color).frame(width: Metrics.mark)
+                                Text(verbatim: display.title).font(.system(size: 12.5, weight: .medium)).lineLimit(1)
+                            }
+                            if programs.isEmpty {
+                                Text(verbatim: L("Nothing is open here")).font(.system(size: 12)).foregroundStyle(palette.secondary.color).frame(minHeight: Metrics.panelProgram)
+                            } else {
+                                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 6) {
+                                    ForEach(programs) { program in
+                                        Button { if let next { keeper.send([(.programs([program.id], from: display.id), next.target)]) } } label: {
+                                            ProgramIcon(image: apps.icon(program.id), side: Metrics.icon).frame(maxWidth: .infinity, minHeight: Metrics.panelProgram).contentShape(Rectangle())
+                                        }
+                                        .buttonStyle(.plain)
+                                        .help(program.name + ". " + (next.map { L("Move to: %@", $0.title) } ?? ""))
+                                        .accessibilityLabel(Text(verbatim: program.name))
+                                    }
+                                }
+                                .disabled(windows.isBusy)
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         // MARK: Sets

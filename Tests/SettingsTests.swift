@@ -11,26 +11,29 @@ import Carbon.HIToolbox
         let settings = Settings(defaults: defaults)
         equal(settings.theme, .blueprint); equal(settings.icon, .blueprint); equal(settings.language, .system); expect(!settings.followsSystem)
         expect(settings.showsInMenuBar); expect(settings.usesHotKeys); expect(settings.isWindowOpen); expect(!settings.hasSaidWhereItIs)
-        equal(settings.closing, .dock); equal(CloseAction.allCases, [.dock, .menuBar, .quit]); equal(Page.settings, .general); equal(Page.allCases, [.apps, .swap, .windows, .folders, .removal, .general, .menu, .support, .about]); expect(settings.playsSounds); expect(settings.tellsWhenDone); equal(settings.sounds, [.tidied: .blocks, .removed: .broom])
-        equal(settings.keyStart.text, "⌃⌥⌘"); equal(["hide", "bringBack", "arrange", "swap"].map { settings.combo($0)?.text }, ["⌃⌥⌘H", "⌃⌥⌘B", "⌃⌥⌘A", "⌃⌥⌘S"]); equal(settings.keys.count, 4)
-        equal(settings.layout, .center); equal(settings.gap, 8); expect(settings.restoresLayouts); expect(!settings.takesMinimized); expect(settings.takesFullScreen)
+        equal(settings.closing, .dock); equal(CloseAction.allCases, [.dock, .menuBar, .quit]); equal(Page.settings, .general); equal(Page.allCases, [.apps, .swap, .windows, .displays, .folders, .removal, .general, .menu, .support, .about]); expect(settings.playsSounds); expect(settings.tellsWhenDone); equal(settings.sounds, [.tidied: .blocks, .removed: .broom])
+        equal(settings.keyStart.text, "⌃⌥⌘"); equal(["hide", "bringBack", "arrange", "move", "swap"].map { settings.combo($0)?.text }, ["⌃⌥⌘H", "⌃⌥⌘B", "⌃⌥⌘A", "⌃⌥⌘M", "⌃⌥⌘S"]); equal(settings.keys.count, 5)
+        equal(settings.layout, .center); equal(settings.gap, nil, "as in macOS"); equal(settings.leftOut, nil); expect(settings.windowOptions.isLikeSystem); equal(settings.windowOptions.gap, SystemTiles.gap); expect(settings.restoresLayouts); expect(!settings.takesMinimized); expect(settings.takesFullScreen); expect(settings.homes.isEmpty && settings.film == nil); equal(settings.arrival, .fill)
         equal(settings.folderView, FolderView(group: .kind, sort: .name)); expect(settings.places.projects && !settings.places.library); expect(!settings.places.isEmpty)
         expect(settings.sets.isEmpty && settings.layouts.isEmpty && settings.appPlaces.isEmpty && settings.rules.isEmpty && settings.pairs.isEmpty); equal(settings.swap, QuickSwitch()); expect(settings.swap.mutes && !settings.swap.closes)
     }
     await test("what is chosen is there again after the next launch") {
         defaults.removePersistentDomain(forName: name)
         let settings = Settings(defaults: defaults), app = AppRef(id: "com.example.app", name: "Example")
-        settings.theme = .ship; settings.icon = .ship; settings.gap = 16; settings.showsInMenuBar = false; settings.places.library = true; settings.appPlaces = [AppPlace(app: app, layout: .left), AppPlace(app: AppRef(id: "com.example.film", name: "Film"), layout: nil)]
+        settings.theme = .ship; settings.icon = .ship; settings.gap = 16; settings.leftOut = ["b", "a"]; settings.showsInMenuBar = false; settings.places.library = true; settings.appPlaces = [AppPlace(app: app, layout: .left), AppPlace(app: AppRef(id: "com.example.film", name: "Film"), layout: nil)]
         settings.sets = [AppSet(name: "Work", apps: [app], pages: [PageRef(address: "example.com")], files: [FileRef(repository.appendingPathComponent("README.md"))], look: SetLook(symbol: "book", tint: .green, hasFrame: true))]; settings.isWindowOpen = false
         settings.closing = .quit; settings.swap = QuickSwitch(away: .chosen, apps: [app], closes: true, mutes: false); settings.keys["arrange"] = nil; settings.keys[settings.sets[0].id.uuidString] = 18
         settings.keyStart = KeyStart(marks: UInt32(controlKey | shiftKey)); settings.pairs = [AppPair(first: app, second: nil)]; settings.sounds = [.tidied: .bell, .rule: .blocks]
         settings.panel.move(from: 0, to: 3); settings.panel.setStyle = .icon
+        settings.homes = [AppHome(app: app, display: .connected), AppHome(app: AppRef(id: "com.example.film", name: "Film"), display: .named(id: "1-2-3", name: "TV"))]; settings.arrival = .same; settings.film = .named(id: "1-2-3", name: "TV")
         let again = Settings(defaults: defaults)
-        equal(again.theme, .ship); equal(again.icon, .ship); equal(again.gap, 16); expect(!again.showsInMenuBar); expect(again.places.library); equal(again.appPlaces, settings.appPlaces); equal(again.sets, settings.sets); expect(!again.isWindowOpen)
+        equal(again.theme, .ship); equal(again.icon, .ship); equal(again.gap, 16); equal(again.leftOut, ["a", "b"]); expect(!again.windowOptions.isLikeSystem && again.windowOptions.gap == 16); expect(!again.showsInMenuBar); expect(again.places.library); equal(again.appPlaces, settings.appPlaces); equal(again.sets, settings.sets); expect(!again.isWindowOpen)
         equal(again.closing, .quit); equal(again.swap, settings.swap); expect(again.keys["arrange"] == nil); equal(again.combo(again.sets[0].id.uuidString)?.text, "⌃⇧1"); equal(again.pairs, settings.pairs); equal(again.sounds, settings.sounds, "silence too"); equal(again.panel, settings.panel)
         equal(again.untouched, ["com.example.film"]); equal(again.windowOptions.own, ["com.example.app": .left])
+        equal(again.homes, settings.homes); equal(again.arrival, .same); equal(again.film, settings.film); equal(again.windowOptions.homes, ["com.example.app": .connected, "com.example.film": .named(id: "1-2-3", name: "TV")])
+        again.film = nil; expect(Settings(defaults: defaults).film == nil)
         defaults.set("neon", forKey: "theme"); defaults.set(13, forKey: "gap"); defaults.set(optionKey | shiftKey, forKey: "keyStart"); defaults.set(["tidied": "gong"], forKey: "soundChoices")
-        equal(Settings(defaults: defaults).theme, .blueprint, "unknown words are of no harm"); equal(Settings(defaults: defaults).gap, 8)
+        equal(Settings(defaults: defaults).theme, .blueprint, "unknown words are of no harm"); equal(Settings(defaults: defaults).gap, nil); again.gap = 0; equal(Settings(defaults: defaults).gap, 0); again.gap = nil; equal(Settings(defaults: defaults).gap, nil)
         equal(Settings(defaults: defaults).keyStart, .standard, "these two are for typing"); expect(Settings(defaults: defaults).sounds[.tidied] == nil)
         defaults.removePersistentDomain(forName: name)
     }
@@ -53,11 +56,22 @@ import Carbon.HIToolbox
         defaults.set(Data(#"{"home":true,"iCloud":true,"applications":false,"disks":true,"library":true,"sparesProjects":true}"#.utf8), forKey: "tidiedPlaces")
         for _ in 0..<2 {
             let settings = Settings(defaults: defaults)
-            equal(settings.keyStart, .standard); equal(settings.keys, ["hide": 4, "bringBack": 36, "swap": 122, work: 18])
+            equal(settings.keyStart, .standard); equal(settings.keys, ["hide": 4, "bringBack": 36, "swap": 122, work: 18, "move": 46], "the command of version 3.4 gets its key")
             equal(settings.combo("hide")?.text, "⌃⌥⌘H"); equal(settings.combo("bringBack")?.text, "⌃⌥⌘↩"); equal(settings.combo("swap")?.text, "⌃⌥⌘F1")
             expect(!settings.playsSounds, "switched off is switched off"); equal(settings.sounds[.tidied], .blocks); equal(settings.sets.map(\.name), ["Work", "Film", "Play"])
             expect(settings.places.projects, "the old choice does not count"); expect(settings.places.library && !settings.places.applications)
             expect(defaults.object(forKey: "keys") == nil)
+        }
+        defaults.removePersistentDomain(forName: name)
+    }
+    await test("what version 3.3 has saved: the command for the displays gets its key once, and only if nobody has it") {
+        let code = try JSONEncoder().encode(["hide": UInt32(4)]), taken = try JSONEncoder().encode(["hide": UInt32(46)])
+        for (saved, keys) in [(code, ["hide": UInt32(4), "move": 46]), (taken, ["hide": 46])] {
+            defaults.removePersistentDomain(forName: name)
+            defaults.set(saved, forKey: "keyCodes")
+            let settings = Settings(defaults: defaults)
+            equal(settings.keys, keys); settings.keys["move"] = nil; settings.keys["hide"] = 4
+            equal(Settings(defaults: defaults).keys, ["hide": 4], "taken away is taken away")
         }
         defaults.removePersistentDomain(forName: name)
     }
@@ -92,6 +106,11 @@ import Carbon.HIToolbox
         // Up to version 3.1 the open programs stood above the sets and pushed them away.
         let old = try JSONDecoder().decode(PanelLayout.self, from: Data(#"{"order":["hiding","swap","open","sets","windows","layouts","folders","closing","next"],"on":["sets","open"]}"#.utf8))
         equal(old.order, PanelBlock.allCases); equal(old.shown, [.sets, .open])
+        // Up to version 3.3 there was no block for the displays: it comes right after the windows, and it is to be seen where they are.
+        for (on, shown) in [(#"["hiding","sets","windows","closing","next"]"#, PanelLayout.Scheme.usual.blocks), (#"["hiding","sets"]"#, PanelLayout.Scheme.quick.blocks)] {
+            let old = try JSONDecoder().decode(PanelLayout.self, from: Data(#"{"order":["hiding","swap","sets","open","windows","layouts","folders","closing","next"],"on":\#(on)}"#.utf8))
+            equal(old.order, PanelBlock.allCases); equal(old.shown, shown); expect(old.scheme != nil)
+        }
     }
     await test("a dragged row goes past its neighbours") {
         let rows: [CGFloat] = [50, 50, 80, 50]
@@ -103,15 +122,15 @@ import Carbon.HIToolbox
     /// Everything that can be chosen, one line for each published property.
     @MainActor func choices(_ s: Settings) -> [Choice] {
         ([s.theme, s.followsSystem, s.dayTheme, s.nightTheme, s.language, s.icon, s.showsInMenuBar, s.panel, s.closing, s.playsSounds, s.sounds, s.tellsWhenDone, s.usesHotKeys, s.keyStart, s.keys, s.sets, s.swap, s.pairs,
-          s.layout, s.windowSize, s.gap, s.takesMinimized, s.takesFullScreen, s.appPlaces, s.layouts, s.restoresLayouts, s.folderView, s.places, s.rules] as [any Equatable]).map(Choice.init)
+          s.layout, s.windowSize, s.gap, s.leftOut, s.takesMinimized, s.takesFullScreen, s.appPlaces, s.layouts, s.restoresLayouts, s.homes, s.arrival, s.film, s.folderView, s.places, s.rules] as [any Equatable]).map(Choice.init)
     }
     let app = AppRef(id: "com.example.app", name: "Example")
     /// One change of each kind that is more than a matter of taste.
     let changes: [@MainActor (Settings) -> Void] = [
         { $0.language = .de }, { $0.showsInMenuBar = false }, { $0.panel.choose(.quick) }, { $0.closing = .quit }, { $0.playsSounds = false }, { $0.sounds[.rule] = .bell }, { $0.tellsWhenDone = false },
         { $0.usesHotKeys = false }, { $0.keyStart = KeyStart(marks: UInt32(controlKey | shiftKey)) }, { $0.keys["swap"] = nil }, { $0.sets = [AppSet(name: "Work", apps: [app])] }, { $0.swap.closes = true }, { $0.pairs = [AppPair()] },
-        { $0.windowSize.width = 0.5 }, { $0.gap = 0 }, { $0.takesMinimized = true }, { $0.takesFullScreen = false }, { $0.appPlaces = [AppPlace(app: app, layout: .left)] },
-        { $0.layouts = [SavedLayout(name: "Layout 1", date: Date(), displays: [], windows: [])] }, { $0.restoresLayouts = false }, { $0.folderView.sort = .size }, { $0.places.library = true }, { $0.rules = [FolderRule(path: "/tmp", view: FolderView())] }]
+        { $0.windowSize.width = 0.5 }, { $0.gap = 0 }, { $0.leftOut = [] }, { $0.takesMinimized = true }, { $0.takesFullScreen = false }, { $0.appPlaces = [AppPlace(app: app, layout: .left)] },
+        { $0.layouts = [SavedLayout(name: "Layout 1", date: Date(), displays: [], windows: [])] }, { $0.restoresLayouts = false }, { $0.homes = [AppHome(app: app, display: .connected)] }, { $0.arrival = .center }, { $0.film = .connected }, { $0.folderView.sort = .size }, { $0.places.library = true }, { $0.rules = [FolderRule(path: "/tmp", view: FolderView())] }]
     let taste: [@MainActor (Settings) -> Void] = [{ $0.theme = .ship }, { $0.followsSystem = true }, { $0.dayTheme = .zen }, { $0.nightTheme = .ship }, { $0.icon = .ship }, { $0.panel.theme = "light" }, { $0.layout = .grid }]
 
     await test("reset: every choice is as on the first day, and what has happened is not a choice") {
@@ -174,7 +193,7 @@ import Carbon.HIToolbox
 
     await test("keys as they are written on the keyboard") {
         equal(KeyCombo(122, everything).text, "⌃⌥⇧⌘F1"); equal(KeyCombo(36, .standard).text, "⌃⌥⌘↩"); equal(KeyCombo.name(49), "␣")
-        equal(Set(HotKeys.Command.allCases.map(\.standard) + [HotKeys.pair]).count, 5)
+        equal(Set(HotKeys.Command.allCases.map(\.standard) + [HotKeys.pair]).count, 6)
     }
     await test("the beginning of the shortcuts: two modifiers at least, and one of them Control or Command") {
         for marks in 0..<16 {
@@ -191,7 +210,7 @@ import Carbon.HIToolbox
         Loc.apply(.en)
         defer { Loc.apply(.system) }
         keeper.setKey(HotKeys.Command.hide.standard, for: "swap")
-        equal(settings.keys["swap"], HotKeys.Command.hide.standard); expect(settings.keys["hide"] == nil); equal(settings.keys.count, 3)
+        equal(settings.keys["swap"], HotKeys.Command.hide.standard); expect(settings.keys["hide"] == nil); equal(settings.keys.count, 4)
         equal(keeper.notices.notice?.text, "⌃⌥⌘H was taken: “\(HotKeys.Command.hide.title)”. Now it works here"); equal(keeper.notices.notice?.isTrouble, false)
         keeper.setKey(nil, for: "swap"); expect(settings.keys["swap"] == nil); equal(settings.keys["arrange"], HotKeys.Command.arrange.standard)
         keeper.resetKeys(); equal(settings.keys, Dictionary(uniqueKeysWithValues: HotKeys.Command.allCases.map { ($0.rawValue, $0.standard) }))

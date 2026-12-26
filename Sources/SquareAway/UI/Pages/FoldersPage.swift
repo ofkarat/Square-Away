@@ -137,19 +137,11 @@ struct FoldersBar: View {
     private struct Progress: View {
         let title: String
         let share: Double
-        @Environment(\.palette) private var palette
 
         var body: some View {
             VStack(alignment: .leading, spacing: 7) {
                 BarState(title: title)
-                GeometryReader { area in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(palette.switchOff.color)
-                        Capsule().fill(palette.onFill).frame(width: max(Metrics.progress, area.size.width * share))
-                    }
-                }
-                .frame(height: Metrics.progress)
-                .padding(.trailing, 12)
+                Meter(share: share).padding(.trailing, 12)
             }
             .accessibilityElement(children: .combine)
             .accessibilityValue(Text(verbatim: Fmt.percent(Int(share * 100))))

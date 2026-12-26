@@ -26,6 +26,7 @@ struct RuleEditor: View {
     @UIState private var repetition: PlannedTask.Repetition
     /// The program the rule waits for.
     @UIState private var trigger: String
+    @UIState private var display: DisplayTarget?
     @Environment(\.palette) private var palette
 
     private static let delays = [1, 5, 10, 15, 30, 45, 60, 90, 120, 180, 240, 360, 480].map { $0 * 60 }
@@ -55,10 +56,11 @@ struct RuleEditor: View {
         _time = UIState(initialValue: task.flatMap { $0.event == nil ? $0.date : nil } ?? Calendar.current.date(bySettingHour: 23, minute: 0, second: 0, of: Date()) ?? Date())
         _repetition = UIState(initialValue: task?.repetition ?? .never)
         _trigger = UIState(initialValue: task?.event?.app?.id ?? "")
+        _display = UIState(initialValue: task?.display)
     }
 
     var body: some View {
-        SheetFace(title: task == nil ? L("New rule") : L("Change"), width: Metrics.editor) {
+        SheetFace(title: keeper.planner.tasks.contains { $0.id == task?.id } ? L("Change") : L("New rule"), width: Metrics.editor) {
             HStack(spacing: 10) {
                 VStack(spacing: Metrics.gap) { ForEach(Step.allCases, id: \.self) { card($0) } }.frame(width: Metrics.step.width)
                 Well { panel }
@@ -222,6 +224,17 @@ struct RuleEditor: View {
                     .padding(.horizontal, 12)
                 }
             }
+            if deed == .open {
+                Spacer(minLength: 0)
+                HStack(spacing: Metrics.rowGap) {
+                    Text(verbatim: L("Which display")).font(.system(size: 13, weight: .medium)).lineLimit(2).minimumScaleFactor(0.75)
+                    Spacer(minLength: 0)
+                    PopUp(label: L("Which display"), choices: [(DisplayTarget?.none, L("Where it opens"))] + DisplayTarget.choices(Display.all(), with: display).map { ($0, $0.title) }, selection: $display).frame(width: Metrics.browser + Metrics.field.width / 2)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .overlay(alignment: .top) { Divide() }
+            }
         }
         .padding(.top, 12)
     }
@@ -271,6 +284,7 @@ struct RuleEditor: View {
         let now = Date()
         var new = task ?? PlannedTask(action: .close, apps: [], date: now)
         (new.set, new.pages, new.apps, new.event, new.repetition, new.isOn) = (nil, nil, [], nil, .never, true)
+        new.display = deed == .open ? display : nil
         if deed != .arrange {
             switch scope {
             case .all: break
@@ -386,7 +400,7 @@ private struct StepCard: View {
                         .background { if card.isChosen { tile.fill(palette.onFill) } else { tile.fill(palette.button.color) } }
                     VStack(alignment: .leading, spacing: 1) {
                         title
-                        if let note = card.note { Text(verbatim: note).font(.system(size: 11.5)).foregroundStyle((card.isMissing ? palette.accent : palette.secondary).color).lineLimit(2).minimumScaleFactor(0.8) }
+                        if let note = card.note { Text(verbatim: note).font(.system(size: 11.5)).foregroundStyle((card.isMissing ? palette.accent : palette.secondary).color).lineLimit(lines.note).minimumScaleFactor(0.75) }
                     }
                     Spacer(minLength: 0)
                 }
@@ -403,15 +417,20 @@ private struct StepCard: View {
             .onHover { isHovered = $0 }
         }
 
-        /// A card has three lines: a long note takes two of them, and otherwise a long title does. Only a word too long for its line gets smaller letters.
         private var title: some View {
-            let isShort = card.note.map { Fit.width($0, 11.5, .regular) > Metrics.stepTitle } ?? false
-            let words = isShort ? [card.title] : card.title.split(separator: " ").map(String.init)
-            return Text(verbatim: card.title)
-                .font(.system(size: 13 * Fit.scale(words.map { Fit.width($0) }, in: Metrics.stepTitle), weight: .semibold))
-                .lineLimit(isShort ? 1 : 2)
+            Text(verbatim: card.title)
+                .font(.system(size: 13 * lines.scale, weight: .semibold))
+                .lineLimit(lines.title)
                 .minimumScaleFactor(0.65)
                 .layoutPriority(1)
+        }
+
+        /// A card has three lines: the title takes two of them or the note does, whichever leaves the smallest letters larger.
+        private var lines: (title: Int, note: Int, scale: CGFloat) {
+            let room = Metrics.stepTitle, note = card.note.map { Fit.width($0, 11.5, .regular) } ?? 0
+            let one = Fit.scale([Fit.width(card.title)], in: room), two = Fit.scale(card.title.split(separator: " ").map { Fit.width(String($0)) }, in: room)
+            if note <= room { return (2, 1, two) }
+            return one < min(two, room / note) ? (2, 1, two) : (1, 2, one)
         }
     }
 }

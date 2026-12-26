@@ -24,6 +24,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var systemLook: NSKeyValueObservation?
     private var updateSheet: NSWindow?
     private var displays = NSScreen.screens.map(\.frame)
+    /// How many there were when they had settled the last time.
+    private var displayCount = NSScreen.screens.count
     private var hasOtherDisplays = false
     private var settling: Task<Void, Never>?
     private var power: Power?
@@ -102,9 +104,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         react(to: settings.$keys.dropFirst()) { $0.updateKeys() }
         react(to: settings.$sets.dropFirst()) { $0.updateKeys() }
         react(to: settings.$pairs.dropFirst()) { $0.updateKeys() }
+        react(to: settings.$film) { $0.keeper.cinema.target = $0.settings.film }
         react(to: navigation.$page) { $0.window?.title = $0.navigation.page.title }
         react(to: keeper.planner.$upcoming) { $0.askBeforeClosing() }
         react(to: keeper.folders.$outcome.dropFirst()) { $0.foldersAreDone() }
+        react(to: keeper.tour.$stop.map { $0 != nil }.removeDuplicates().dropFirst()) { $0.tourHasChanged() }
+        react(to: keeper.tour.$report.dropFirst()) { $0.tourIsDone() }
         react(to: keeper.remover.$phase.dropFirst()) { $0.removalIsDone() }
         power = Power { [weak self] in self?.keeper.planner.happened($0 ? .pluggedIn : .onBattery) }
 
@@ -135,7 +140,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     /// Nothing is being done that an update or the panel would interrupt.
-    private var isIdle: Bool { !keeper.folders.isBusy && !keeper.windows.isBusy && !keeper.remover.isBusy }
+    private var isIdle: Bool { !keeper.folders.isBusy && !keeper.windows.isBusy && !keeper.remover.isBusy && keeper.tour.stop == nil }
 
     /// macOS tells about a new display several times and moves the windows itself: I wait until it is done.
     /// It tells about the Dock in the same way, and then the windows stay where they are.
@@ -144,7 +149,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         places.displaysChanged()
         let now = NSScreen.screens.map(\.frame)
         if now != displays { hasOtherDisplays = true }
-        if now.count != displays.count { keeper.planner.happened(now.count > displays.count ? .displayAdded : .displayRemoved) }
         displays = now
         settling?.cancel()
         guard hasOtherDisplays else { return }
@@ -152,7 +156,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             try? await Task.sleep(nanoseconds: 2_500_000_000)
             guard !Task.isCancelled else { return }
             hasOtherDisplays = false
-            keeper.displaysChanged()
+            let before = displayCount
+            displayCount = NSScreen.screens.count
+            await keeper.displaysChanged()
+            // The rules come last, so that nothing takes away what they have opened.
+            if displayCount != before { keeper.planner.happened(displayCount > before ? .displayAdded : .displayRemoved) }
         }
     }
 
@@ -304,6 +312,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 case .hide: keeper.hideAll(me: true)
                 case .bringBack: keeper.bringBack()
                 case .arrange: keeper.arrange()
+                case .move: keeper.moveFront()
                 case .swap: keeper.swap()
                 }
             })
@@ -332,6 +341,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         keeper.notices.show(FoldersBar.text(outcome), isTrouble: outcome.isTrouble)
         guard outcome != .stopped else { return }
         tell(isGood ? L("The folders are in order") : L("The folders are as they were"), FoldersBar.text(outcome), isGood ? .tidied : nil, .folders)
+    }
+
+    private func tourHasChanged() {
+        guard keeper.tour.stop != nil else { return plates.hide(.tour) }
+        plates.show(.tour, TourPlate(tour: keeper.tour, icon: keeper.icon))
+    }
+
+    private func tourIsDone() {
+        guard let report = keeper.tour.report else { return }
+        let text = [L("Windows in their places: %ld. Beautiful", report.done), report.missed.isEmpty ? nil : L("Nothing to arrange: %@", Fmt.list(report.missed))].compactMap { $0 }.joined(separator: ". ")
+        keeper.notices.show(text, isTrouble: report.done == 0)
+        tell(L("The windows are in their places"), text, .arranged, .windows)
     }
 
     private func removalIsDone() {

@@ -84,6 +84,8 @@ struct PlannedTask: Codable, Equatable, Identifiable {
     var pages: [PageRef]?
     /// The set the programs come from: what is changed in it later holds here too.
     var set: UUID?
+    /// What is opened goes to this display. Nil: it stays where it opens.
+    var display: DisplayTarget?
     /// The next time. It does not matter when the task waits for an event.
     var date: Date
     var repetition = Repetition.never

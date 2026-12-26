@@ -24,7 +24,8 @@ enum WindowLayout: String, Codable, CaseIterable {
 
     var hasSize: Bool { self == .center || self == .cascade }
 
-    static let gaps = [0, 8, 16, 24]
+    /// The space between the windows. Nil: as macOS does it with its own keys.
+    static let gaps: [Int?] = [nil, 0, 8, 16, 24]
     /// In "Columns" no window is narrower than a quarter of the display.
     static let mostColumns = 4
     private static let step: CGFloat = 30
@@ -67,6 +68,20 @@ enum WindowLayout: String, Codable, CaseIterable {
         }
     }
 
+    /// Which place of its own this is, if it is one: one of two next to each other is "Left".
+    static func single(_ place: CGRect, in area: CGRect, gap: Int) -> WindowLayout? {
+        same.first { $0 != .center && $0.frames(1, in: area, size: .init(), gap: gap)[0] == place }
+    }
+
+    /// Where in one of these places a window stands that cannot fill it. In the cascade the title bars show one after another.
+    func hold(_ place: CGRect, in area: CGRect, gap: Int) -> Hold {
+        switch self {
+        case .center: return .middle
+        case .cascade: return .corner
+        default: return Hold(place, in: area.insetBy(dx: CGFloat(gap), dy: CGFloat(gap)))
+        }
+    }
+
     /// Exactly where "Center" of macOS puts a window, so that nothing moves when both are used. The Dock is seldom as high as a whole
     /// number of points, and macOS counts with the rest: when an odd number is left over, it comes to the same place with it and without.
     static func middle(_ room: CGRect, _ size: Size) -> CGRect {
@@ -92,11 +107,11 @@ enum WindowLayout: String, Codable, CaseIterable {
         return (0..<count).map { index in
             let row = index / columns, column = index % columns
             let inRow = row == rows - 1 ? count - row * columns : columns
-            func edge(_ number: Int, _ parts: Int, _ start: CGFloat, _ length: CGFloat) -> CGFloat {
-                (start + (length + gap) * CGFloat(number) / CGFloat(parts)).rounded()
-            }
-            let x = edge(column, inRow, room.minX, room.width), y = edge(row, rows, room.minY, room.height)
-            return CGRect(x: x, y: y, width: edge(column + 1, inRow, room.minX, room.width) - gap - x, height: edge(row + 1, rows, room.minY, room.height) - gap - y)
+            func across(_ number: Int) -> CGFloat { (room.minX + (room.width + gap) * CGFloat(number) / CGFloat(inRow)).rounded() }
+            // An odd point more goes to the lower row, as in macOS.
+            func down(_ number: Int) -> CGFloat { (room.minY + (room.height + gap) * CGFloat(number) / CGFloat(rows) - 0.5).rounded(.up) }
+            let x = across(column), y = down(row)
+            return CGRect(x: x, y: y, width: across(column + 1) - gap - x, height: down(row + 1) - gap - y)
         }
     }
 }

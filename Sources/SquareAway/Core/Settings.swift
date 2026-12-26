@@ -65,7 +65,10 @@ final class Settings: ObservableObject {
 
     @Published var layout: WindowLayout { didSet { defaults.set(layout.rawValue, forKey: "layout") } }
     @Published var windowSize: WindowLayout.Size { didSet { store(windowSize, "windowSize") } }
-    @Published var gap: Int { didSet { defaults.set(gap, forKey: "gap") } }
+    /// The space between the windows. Nil: as in macOS.
+    @Published var gap: Int? { didSet { if let gap { defaults.set(gap, forKey: "gap") } else { defaults.removeObject(forKey: "gap") } } }
+    /// Programs that are not among those arranged one after another. Nil: nobody has chosen yet.
+    @Published var leftOut: Set<String>? { didSet { if let leftOut { store(leftOut.sorted(), "leftOut") } else { defaults.removeObject(forKey: "leftOut") } } }
     @Published var takesMinimized: Bool { didSet { defaults.set(takesMinimized, forKey: "takesMinimized") } }
     @Published var takesFullScreen: Bool { didSet { defaults.set(takesFullScreen, forKey: "takesFullScreen") } }
     /// Programs with a place of their own.
@@ -73,6 +76,15 @@ final class Settings: ObservableObject {
     @Published var layouts: [SavedLayout] { didSet { store(layouts, "layouts") } }
     /// Puts the windows back when a display is connected or taken away.
     @Published var restoresLayouts: Bool { didSet { defaults.set(restoresLayouts, forKey: "restoresLayouts") } }
+
+    // MARK: Displays
+
+    /// Programs with a display of their own.
+    @Published var homes: [AppHome] { didSet { store(homes, "homes") } }
+    /// How windows stand on a connected display.
+    @Published var arrival: Arrival { didSet { defaults.set(arrival.rawValue, forKey: "arrival") } }
+    /// Where a film is shown that goes to full screen on the Mac. Nil: it stays there.
+    @Published var film: DisplayTarget? { didSet { defaults.set(film.flatMap { try? JSONEncoder().encode($0) }, forKey: "film") } }
 
     // MARK: Folders
 
@@ -116,11 +128,15 @@ final class Settings: ObservableObject {
         layout = saved.layout
         windowSize = saved.windowSize
         gap = saved.gap
+        leftOut = saved.leftOut
         takesMinimized = saved.takesMinimized
         takesFullScreen = saved.takesFullScreen
         appPlaces = saved.appPlaces
         layouts = saved.layouts
         restoresLayouts = saved.restoresLayouts
+        homes = saved.homes
+        arrival = saved.arrival
+        film = saved.film
         folderView = saved.folderView
         places = saved.places
         rules = saved.rules
@@ -129,7 +145,12 @@ final class Settings: ObservableObject {
         if let old: [String: KeyCombo] = Saved.read(defaults, "keys") { keys = Self.moved(old, HotKeys.Command.allCases.map(\.rawValue) + sets.map(\.id.uuidString)) }
         if defaults.object(forKey: "excluded") != nil { store(appPlaces, "appPlaces") }
         for key in ["keys", "excluded", "dock"] { defaults.removeObject(forKey: key) }
+        // The command for the displays came with version 3.4: it gets its key, unless something else has it already.
+        if defaults.object(forKey: "keyCodes") != nil, !defaults.bool(forKey: Self.knowsDisplays), !keys.values.contains(HotKeys.Command.move.standard) { keys[HotKeys.Command.move.rawValue] = HotKeys.Command.move.standard }
+        defaults.set(true, forKey: Self.knowsDisplays)
     }
+
+    private static let knowsDisplays = "knowsDisplays"
 
     /// Two shortcuts may have the same key now: the first in the order keeps it.
     static func moved(_ old: [String: KeyCombo], _ order: [String]) -> [String: UInt32] {
@@ -142,7 +163,7 @@ final class Settings: ObservableObject {
 
     /// What the user has chosen. Whether the window is open is not a choice.
     static let names = ["theme", "followsSystem", "dayTheme", "nightTheme", "language", "icon", "menuBar", "panel", "closing", "sounds", "soundChoices", "tells", "hotKeys", "keyStart", "keyCodes", "sets", "swap", "pairs",
-                        "layout", "windowSize", "gap", "takesMinimized", "takesFullScreen", "appPlaces", "layouts", "restoresLayouts", "folderView", "tidiedPlaces", "folderRules", "saidWhereItIs"]
+                        "layout", "windowSize", "gap", "leftOut", "takesMinimized", "takesFullScreen", "appPlaces", "layouts", "restoresLayouts", "homes", "arrival", "film", "folderView", "tidiedPlaces", "folderRules", "saidWhereItIs"]
 
     /// Something that "Reset" would put back. Themes and icons are a matter of taste and do not count, and neither does the way the windows stand just now.
     var isChanged: Bool {
@@ -153,10 +174,11 @@ final class Settings: ObservableObject {
         let areSignalsUsual = playsSounds == usual.playsSounds && sounds == usual.sounds && tellsWhenDone == usual.tellsWhenDone
         let areKeysUsual = usesHotKeys == usual.usesHotKeys && keyStart == usual.keyStart && keys == usual.keys
         let areAppsUsual = sets == usual.sets && swap == usual.swap && pairs == usual.pairs
-        let areWindowsUsual = windowSize == usual.windowSize && gap == usual.gap && takesMinimized == usual.takesMinimized && takesFullScreen == usual.takesFullScreen
+        let areWindowsUsual = windowSize == usual.windowSize && gap == usual.gap && leftOut == usual.leftOut && takesMinimized == usual.takesMinimized && takesFullScreen == usual.takesFullScreen
             && appPlaces == usual.appPlaces && layouts == usual.layouts && restoresLayouts == usual.restoresLayouts
+        let areDisplaysUsual = homes == usual.homes && arrival == usual.arrival && film == usual.film
         let areFoldersUsual = folderView == usual.folderView && places == usual.places && rules == usual.rules
-        return !(isLookUsual && areSignalsUsual && areKeysUsual && areAppsUsual && areWindowsUsual && areFoldersUsual)
+        return !(isLookUsual && areSignalsUsual && areKeysUsual && areAppsUsual && areWindowsUsual && areDisplaysUsual && areFoldersUsual)
     }
 
     /// Everything as on the first day, at once in all windows.
@@ -183,11 +205,15 @@ final class Settings: ObservableObject {
         layout = usual.layout
         windowSize = usual.windowSize
         gap = usual.gap
+        leftOut = usual.leftOut
         takesMinimized = usual.takesMinimized
         takesFullScreen = usual.takesFullScreen
         appPlaces = usual.appPlaces
         layouts = usual.layouts
         restoresLayouts = usual.restoresLayouts
+        homes = usual.homes
+        arrival = usual.arrival
+        film = usual.film
         folderView = usual.folderView
         places = usual.places
         rules = usual.rules
@@ -201,7 +227,8 @@ final class Settings: ObservableObject {
 
     var windowOptions: WindowKeeper.Options {
         let own = appPlaces.compactMap { place in place.layout.map { (place.app.id, $0) } }
-        return .init(layout: layout, size: windowSize, gap: gap, own: Dictionary(own) { one, _ in one }, untouched: untouched, takesMinimized: takesMinimized, takesFullScreen: takesFullScreen)
+        return .init(layout: layout, size: windowSize, gap: gap ?? SystemTiles.gap, isLikeSystem: gap == nil, own: Dictionary(own) { one, _ in one }, untouched: untouched, homes: Dictionary(homes.map { ($0.id, $0.display) }) { one, _ in one },
+                     takesMinimized: takesMinimized, takesFullScreen: takesFullScreen)
     }
 
     /// Programs whose windows are neither moved nor hidden with the others.
@@ -229,7 +256,8 @@ private struct Saved {
     let showsInMenuBar: Bool, panel: PanelLayout, closing: CloseAction, playsSounds: Bool, sounds: [SoundEvent: Sounds.Sound], tellsWhenDone: Bool
     let usesHotKeys: Bool, keyStart: KeyStart, keys: [String: UInt32]
     let sets: [AppSet], pairs: [AppPair], swap: QuickSwitch
-    let layout: WindowLayout, windowSize: WindowLayout.Size, gap: Int, takesMinimized: Bool, takesFullScreen: Bool, appPlaces: [AppPlace], layouts: [SavedLayout], restoresLayouts: Bool
+    let layout: WindowLayout, windowSize: WindowLayout.Size, gap: Int?, leftOut: Set<String>?, takesMinimized: Bool, takesFullScreen: Bool, appPlaces: [AppPlace], layouts: [SavedLayout], restoresLayouts: Bool
+    let homes: [AppHome], arrival: Arrival, film: DisplayTarget?
     let folderView: FolderView, places: FolderPlaces, rules: [FolderRule]
 
     init(_ defaults: UserDefaults?) {
@@ -258,13 +286,17 @@ private struct Saved {
         keys = load("keyCodes") ?? Dictionary(uniqueKeysWithValues: HotKeys.Command.allCases.map { ($0.rawValue, $0.standard) })
         layout = choice("layout", .center)
         windowSize = load("windowSize") ?? WindowLayout.Size()
-        gap = (defaults?.object(forKey: "gap") as? Int).flatMap { WindowLayout.gaps.contains($0) ? $0 : nil } ?? 8
+        gap = (defaults?.object(forKey: "gap") as? Int).flatMap { WindowLayout.gaps.contains($0) ? $0 : nil }
+        leftOut = load("leftOut")
         takesMinimized = flag("takesMinimized", false)
         takesFullScreen = flag("takesFullScreen", true)
         // Version 2.0 knew only programs that are left alone.
         appPlaces = load("appPlaces") ?? (load("excluded") as [AppRef]? ?? []).map { AppPlace(app: $0, layout: nil) }
         layouts = load("layouts") ?? []
         restoresLayouts = flag("restoresLayouts", true)
+        homes = load("homes") ?? []
+        arrival = choice("arrival", .fill)
+        film = load("film")
         folderView = load("folderView") ?? FolderView()
         places = load("tidiedPlaces") ?? FolderPlaces()
         rules = load("folderRules") ?? []

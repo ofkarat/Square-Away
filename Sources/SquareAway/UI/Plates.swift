@@ -3,11 +3,12 @@
 import AppKit
 import SwiftUI
 
-/// Small plates in the corner of the screen: the question before programs are closed, and the report when something long is done.
-/// They never take the keyboard focus.
+/// Small plates in the corner of the screen: the question before programs are closed, how far one after another is, and the report when
+/// something long is done. They never take the keyboard focus.
 @MainActor
 final class Plates {
-    enum Slot { case question, report }
+    /// From top to bottom.
+    enum Slot: CaseIterable { case question, tour, report }
 
     private let settings: Settings
     private var panels: [Slot: NSPanel] = [:]
@@ -42,14 +43,14 @@ final class Plates {
         let view = FirstClickHostingView(rootView: Themed(settings: settings) { content })
         panel.contentView = view
         panel.setContentSize(view.fittingSize)
-        let area = screen.visibleFrame
-        // The report stands under the question.
-        let top = slot == .report ? panels[.question].map { $0.frame.minY - Metrics.plateGap } ?? area.maxY - Metrics.plateEdge : area.maxY - Metrics.plateEdge
-        panel.setFrameOrigin(NSPoint(x: Loc.isRightToLeft ? area.minX + Metrics.plateEdge : area.maxX - panel.frame.width - Metrics.plateEdge, y: top - panel.frame.height))
-        // A report that is there already moves under the question.
-        if slot == .question, let report = panels[.report] { report.setFrameTopLeftPoint(NSPoint(x: report.frame.minX, y: panel.frame.minY - Metrics.plateGap)) }
-        panel.orderFrontRegardless()
         panels[slot] = panel
+        // Those that are there already make room.
+        var top = screen.visibleFrame.maxY - Metrics.plateEdge
+        for panel in Slot.allCases.compactMap({ panels[$0] }) {
+            panel.setFrameTopLeftPoint(NSPoint(x: Loc.isRightToLeft ? screen.visibleFrame.minX + Metrics.plateEdge : screen.visibleFrame.maxX - panel.frame.width - Metrics.plateEdge, y: top))
+            top = panel.frame.minY - Metrics.plateGap
+        }
+        panel.orderFrontRegardless()
         guard let seconds else { return }
         end = Task {
             try? await Task.sleep(nanoseconds: UInt64(seconds * 1e9))
@@ -114,6 +115,31 @@ struct ClosingPlate: View {
         PlateFace {
             PlateText(title: L("In a minute I will quit apps"), text: title)
             ButtonRow(buttons: [Push(title: L("In %@", Fmt.exact(900))) { planner.postpone(task) }, Push(title: L("Don't Quit")) { planner.skip(task) }])
+        }
+    }
+}
+
+/// Where I am while one program after another gets its place.
+struct TourPlate: View {
+    @ObservedObject var tour: Tour
+    let icon: (String) -> NSImage
+    @Environment(\.palette) private var palette
+
+    var body: some View {
+        // It is gone a moment before the plate is.
+        let stop = tour.stop
+        PlateFace {
+            HStack(spacing: 10) {
+                ProgramPicture(image: icon(stop?.app.id ?? AppsKeeper.own), side: Metrics.icon)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(verbatim: stop?.app.name ?? "Square Away").font(.system(size: 14, weight: .semibold)).lineLimit(1)
+                    Text(verbatim: L("%1$ld of %2$ld", stop?.number ?? 0, stop?.count ?? 0)).font(.system(size: 12.5)).monospacedDigit().foregroundStyle(palette.secondary.color)
+                }
+                Spacer(minLength: 0)
+            }
+            .accessibilityElement(children: .combine)
+            Meter(share: stop.map { Double($0.number) / Double($0.count) } ?? 1).accessibilityHidden(true)
+            ButtonRow(buttons: [Push(title: L("Stop"), isReady: !tour.isEnding) { tour.end() }])
         }
     }
 }
